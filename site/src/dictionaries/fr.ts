@@ -243,7 +243,7 @@ export const fr = {
     more: "Lire l'histoire",
   },
   cta: {
-    title: "Open source, versionné, disponible dès aujourd'hui.",
+    title: "Open source, et mis à l'épreuve sur de vraies apps.",
     productTitle: "Pour les équipes produit et les founders",
     productText:
       "Mettez-vous d'accord sur les objectifs de chaque pilier et leurs KPI, puis donnez à vos développeurs un plan de tracking qui répond à vos questions.",
@@ -251,23 +251,14 @@ export const fr = {
     studioTitle: "Pour les studios et les agences",
     studioText:
       "Le même plan de tracking dans toutes les apps du portefeuille : des KPI qui portent le même nom et la même définition d'une app à l'autre, et un registre versionné qui dit quelle version chaque app suit. Le plan ne se réécrit plus à chaque client.",
-    studioLink: "Voir le registre",
     devTitle: "Pour les développeurs",
     devText:
-      "Donnez llms.txt à votre agent de code : il pointe vers le registre YAML des events, des propriétés et des KPI, et vers la spec, figés sur cette version. Puis demandez-lui, par exemple :",
-    devPrompt:
-      "Lis https://igniters-studio.github.io/area-framework/llms.txt et le registre AREA qu'il cite. Puis pose-moi d'abord les questions sur l'action cœur et l'aha moment de cette app, sans les deviner. Ensuite liste ses mécaniques, écris son plan de tracking selon le Minimum Viable Tracking, et implémente-le derrière le wrapper analytics de l'app s'il en a un.",
-    copy: "Copier",
-    copied: "Copié",
-    devLink: "Voir sur GitHub",
-    nextLabel: "En préparation :",
-    next: [
-      {
-        name: "area-core",
-        status: " :",
-        text: "une boîte à outils open source (Apache 2.0) qui applique AREA au repo d'une app React Native ou Expo, en local, avec l'agent de code du développeur : checks déterministes (conventions de nommage, Minimum Viable Tracking et son score), skills d'audit et de recommandations, et un serveur MCP qui sert le framework aux agents de code.",
-      },
-    ],
+      "L'outillage pour appliquer AREA dans le code arrive, en open source.",
+    next: {
+      name: "area-core",
+      status: " (en préparation) :",
+      text: "une boîte à outils open source (Apache 2.0) qui applique AREA au repo d'une app React Native ou Expo, en local, avec l'agent de code du développeur : checks déterministes (conventions de nommage, Minimum Viable Tracking et son score), skills d'audit et de recommandations, et un serveur MCP qui sert le framework aux agents de code.",
+    },
     star: "Suivre le repo sur GitHub",
   },
   footer: {

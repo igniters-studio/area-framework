@@ -2,7 +2,6 @@ import GithubSlugger from "github-slugger";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
-import { CopyPrompt } from "@/components/copy-prompt";
 import { Fan } from "@/components/fan";
 import { BadMark, GoodMark } from "@/components/marks";
 import { RetentionChart } from "@/components/retention-chart";
@@ -432,45 +431,20 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dictionary }) {
             <div className="cta-card">
               <h3>{dict.cta.studioTitle}</h3>
               <p>{dict.cta.studioText}</p>
+            </div>
+            <div className="cta-card cta-card-dev">
+              <h3>{dict.cta.devTitle}</h3>
+              <p>{dict.cta.devText}</p>
+              <p className="cta-next">
+                <strong>{dict.cta.next.name}</strong>
+                {dict.cta.next.status} {dict.cta.next.text}
+              </p>
               <div className="actions">
-                <a href={`${REPO_URL}/tree/main/registry`} className="button button-light">
-                  {dict.cta.studioLink}
+                <a href={REPO_URL} className="button button-light">
+                  {dict.cta.star}
                 </a>
               </div>
             </div>
-            <div className="cta-card cta-card-dev">
-              <div className="cta-dev-copy">
-                <h3>{dict.cta.devTitle}</h3>
-                <p>{dict.cta.devText}</p>
-                <div className="actions">
-                  <a href={REPO_URL} className="button button-light">
-                    {dict.cta.devLink}
-                  </a>
-                  <a href={`${BASE_PATH}/llms.txt`} className="button button-ghost">
-                    llms.txt
-                  </a>
-                </div>
-              </div>
-              <CopyPrompt prompt={dict.cta.devPrompt} copy={dict.cta.copy} copied={dict.cta.copied} />
-            </div>
-          </div>
-          <div className="cta-foot">
-            <div className="cta-next">
-              <p>
-                <strong>{dict.cta.nextLabel}</strong>
-              </p>
-              <ul>
-                {dict.cta.next.map((tool) => (
-                  <li key={tool.name}>
-                    <strong>{tool.name}</strong>
-                    {tool.status} {tool.text}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <a href={REPO_URL} className="on-dark-link">
-              {dict.cta.star}
-            </a>
           </div>
         </div>
       </section>

@@ -243,7 +243,7 @@ export const en: Dictionary = {
     more: "Read the full story",
   },
   cta: {
-    title: "Open source, versioned, available today.",
+    title: "Open source, and being put to the test on real apps.",
     productTitle: "For product teams and founders",
     productText:
       "Agree on each pillar's goals and their KPIs, then give your developers a tracking plan that answers your questions.",
@@ -251,23 +251,14 @@ export const en: Dictionary = {
     studioTitle: "For studios and agencies",
     studioText:
       "The same tracking plan in every app of the portfolio: KPIs with the same name and the same definition from one app to the next, and a versioned registry that says which version each app follows. The plan is no longer rewritten for each client.",
-    studioLink: "View the registry",
     devTitle: "For developers",
     devText:
-      "Give llms.txt to your coding agent: it points to the YAML registry of events, properties and KPIs, and to the spec, frozen at this version. Then ask it, for instance:",
-    devPrompt:
-      "Read https://igniters-studio.github.io/area-framework/llms.txt and the AREA registry it lists. Then first ask me about this app's core action and aha moment, without guessing them. Next, list its mechanics, write its tracking plan following Minimum Viable Tracking, and implement it behind the app's analytics wrapper if it has one.",
-    copy: "Copy",
-    copied: "Copied",
-    devLink: "View on GitHub",
-    nextLabel: "In the works:",
-    next: [
-      {
-        name: "area-core",
-        status: ":",
-        text: "an open-source toolkit (Apache 2.0) that applies AREA to the repo of a React Native or Expo app, locally, with the developer's own coding agent: deterministic checks (naming conventions, Minimum Viable Tracking and its score), audit and fix-recommendation skills, and an MCP server that serves the framework to coding agents.",
-      },
-    ],
+      "The tooling to apply AREA in code is on its way, open source.",
+    next: {
+      name: "area-core",
+      status: " (in the works):",
+      text: "an open-source toolkit (Apache 2.0) that applies AREA to the repo of a React Native or Expo app, locally, with the developer's own coding agent: deterministic checks (naming conventions, Minimum Viable Tracking and its score), audit and fix-recommendation skills, and an MCP server that serves the framework to coding agents.",
+    },
     star: "Follow the repo on GitHub",
   },
   footer: {
