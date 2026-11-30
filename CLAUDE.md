@@ -29,7 +29,10 @@ on GitHub Pages at https://igniters-studio.github.io/area-framework/. Everything
   (generated types, type checks, tests, validator, build). The validator alone: `yarn validate`.
 - Site: in `site/`, `corepack enable`, `yarn install --immutable`, then `yarn check` (lint, types,
   build). Where corepack cannot reach repo.yarnpkg.com, set `COREPACK_NPM_REGISTRY=https://registry.npmjs.org`.
-- Both green before every PR. For a change to the home page, look at the rendered page too.
+- Both green before every PR.
+- Any change that shows on the site or in the README: send Kevin screenshots of the rendered result
+  (French and English, wide screen and mobile) and wait for his go before opening the PR. Kevin
+  may merge as soon as a PR is open, so nothing goes into a PR he has not seen.
 
 ## Writing rules
 
