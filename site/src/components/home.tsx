@@ -431,6 +431,14 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dictionary }) {
             <div className="cta-card">
               <h3>{dict.cta.studioTitle}</h3>
               <p>{dict.cta.studioText}</p>
+              <div className="actions">
+                <Link
+                  href={`${sitePath(lang, "spec/conventions")}#${dict.cta.studioAnchor}`}
+                  className="button button-light"
+                >
+                  {dict.cta.studioLink}
+                </Link>
+              </div>
             </div>
             <div className="cta-card cta-card-dev">
               <h3>{dict.cta.devTitle}</h3>

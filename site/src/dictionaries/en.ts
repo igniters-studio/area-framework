@@ -251,6 +251,8 @@ export const en: Dictionary = {
     studioTitle: "For studios and agencies",
     studioText:
       "The same tracking plan in every app of the portfolio: KPIs with the same name and the same definition from one app to the next, and a versioned registry that says which version each app follows. The plan is no longer rewritten for each client.",
+    studioLink: "See how AREA is versioned",
+    studioAnchor: "stability-and-versions",
     devTitle: "For developers",
     devText:
       "The tooling to apply AREA in code is on its way, open source.",
