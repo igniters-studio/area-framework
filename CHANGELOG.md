@@ -22,10 +22,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   mechanics, the six steps, Minimum Viable Tracking with its three required core events, the
   origin story's new opening and signature. In French, « La suite » replaces « Ce qui vient
   ensuite ».
-- **Call to action of the home page**: AREA is presented as being put to the test on real apps.
-  The developer card no longer offers llms.txt, a prompt for a coding agent or a link to the
-  registry; it announces area-core, the tooling in the works. The studio card links to how AREA
-  is versioned instead of the registry. llms.txt stays online.
+- **Call to action of the home page**: titled "Open source and versioned". The developer card no
+  longer offers llms.txt, a prompt for a coding agent or a link to the registry; it announces
+  area-core, the tooling in the works. The studio card links to how AREA is versioned instead of the
+  registry. llms.txt stays online.
 
 ### Added
 

@@ -243,7 +243,7 @@ export const en: Dictionary = {
     more: "Read the full story",
   },
   cta: {
-    title: "Open source, and being put to the test on real apps.",
+    title: "Open source and versioned.",
     productTitle: "For product teams and founders",
     productText:
       "Agree on each pillar's goals and their KPIs, then give your developers a tracking plan that answers your questions.",

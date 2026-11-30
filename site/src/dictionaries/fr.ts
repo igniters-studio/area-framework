@@ -243,7 +243,7 @@ export const fr = {
     more: "Lire l'histoire",
   },
   cta: {
-    title: "Open source, et mis à l'épreuve sur de vraies apps.",
+    title: "Open source et versionné.",
     productTitle: "Pour les équipes produit et les founders",
     productText:
       "Mettez-vous d'accord sur les objectifs de chaque pilier et leurs KPI, puis donnez à vos développeurs un plan de tracking qui répond à vos questions.",
