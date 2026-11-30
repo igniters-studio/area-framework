@@ -54,8 +54,9 @@ on GitHub Pages at https://igniters-studio.github.io/area-framework/. Everything
   `[X.Y.Z] - YYYY-MM-DD`. Procedure: the `area-release` skill.
 - On merge, the `release` job of the Pages workflow creates the tag `vX.Y.Z` and the GitHub release
   from that changelog section, then the site is built and deployed, and the `publish` job publishes
-  `area-framework@X.Y.Z` on npm with provenance (secret `NPM_TOKEN`), only from a registry identical
-  to the tag. Never push a tag, create a release or publish on npm by hand.
+  `area-framework@X.Y.Z` on npm with provenance, only from a registry identical to the tag. It
+  authenticates by npm trusted publishing (the workflow `pages.yml` of this repo, set on npmjs.com),
+  with no token. Never push a tag, create a release or publish on npm by hand.
 - `llms.txt` links to the registry at the tag `v<area_version>`: a version must not reach `main`
   without its changelog section, or the release job fails and the site is not deployed.
 
