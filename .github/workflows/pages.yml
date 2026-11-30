@@ -48,7 +48,9 @@ jobs:
 
   # Publishes area-framework@<area_version> on npm the first time that version is missing there,
   # from a registry identical to its tag, with provenance. Independent of the site: a failure here
-  # does not stop the deploy. Needs the NPM_TOKEN secret; rerun the job once it is set.
+  # does not stop the deploy. Authenticates by npm trusted publishing (OIDC), with no token: the
+  # trusted publisher of area-framework on npmjs.com names this repository and this file,
+  # pages.yml, and must allow npm publish, not only npm stage publish.
   publish:
     needs: release
     runs-on: ubuntu-latest
@@ -65,12 +67,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
       - run: corepack enable
       - run: yarn install --immutable
       - name: Publish the registry on npm
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           version=$(sed -n 's/^area_version: //p' ../registry/pillars.yaml)
           if npm view "area-framework@$version" version > /dev/null 2>&1; then
@@ -79,10 +78,6 @@ jobs:
           fi
           if ! git diff --quiet "v$version" HEAD -- ../registry; then
             echo "::error::registry/ differs from the tag v$version: area-framework@$version must carry the registry of v$version"
-            exit 1
-          fi
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "::error::the NPM_TOKEN secret is not set: area-framework@$version is not published"
             exit 1
           fi
           yarn check

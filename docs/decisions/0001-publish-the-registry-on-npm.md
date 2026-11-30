@@ -38,8 +38,8 @@ Expo, in TypeScript. Its rules live in a language its consumers do not run.
    it) is under CC0 1.0, like `registry/`. The code (validator, generator, command line) is under
    Apache 2.0. The package declares `Apache-2.0 AND CC0-1.0` and ships both texts.
 5. **Version.** The package version is `area_version`: one number for the spec, the registry and
-   the package. The build fails when they differ. The package is published by the `release` job
-   of the Pages workflow, only when the registry on `main` is identical to the tag
+   the package. The build fails when they differ. The package is published by the Pages workflow,
+   after its `release` job, only when the registry on `main` is identical to the tag
    `v<area_version>`, with npm provenance.
 
 ## Consequences
@@ -50,7 +50,11 @@ Expo, in TypeScript. Its rules live in a language its consumers do not run.
 - A release bumps one more file, `package/package.json`.
 - A fix to the package's code alone ships with the next version of AREA (a patch when it has no
   effect on tracking).
-- Publishing depends on an npm token kept as the `NPM_TOKEN` secret, to rotate when it expires.
+- Publishing goes through npm trusted publishing: npm accepts the Pages workflow of this
+  repository through OIDC, and no npm token is kept. A trusted publisher can only be set on a
+  package that exists, so the first version, 0.2.0, was staged with a token and approved by a
+  maintainer; that token is then revoked. Renaming the workflow file stops publishing until the
+  trusted publisher is updated on npmjs.com.
 
 ## Alternatives not kept
 
