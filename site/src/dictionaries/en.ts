@@ -250,7 +250,7 @@ export const en: Dictionary = {
     productLink: "Read the spec",
     studioTitle: "For studios and agencies",
     studioText:
-      "The same tracking plan in every app of the portfolio: KPIs with the same name and the same definition from one app to the next, and a versioned registry that says which version each app follows. The plan is no longer rewritten for each client.",
+      "The same tracking plan in every app of the portfolio: KPIs with the same name and the same definition from one app to the next, and a versioned registry that says which version each app follows. The plan is no longer rewritten for each client. A new version never forces you to rename an event you already send: the history of your KPIs stays whole.",
     studioLink: "See how AREA is versioned",
     studioAnchor: "stability-and-versions",
     devTitle: "For developers",
