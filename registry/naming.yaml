@@ -121,7 +121,23 @@ promotion:
   evidence: Feedback is filed as an issue or a discussion in the repo, and every level change is recorded in the changelog with the feedback behind it.
   development: May change or disappear from one minor version to the next.
   stable_removal: A stable entry goes to deprecated first, then is removed at the next major version.
-  pre_1_0: In version 0.x, AREA guarantees nothing. Even a stable entry may change from one minor version to the next.
+  pre_1_0: "In version 0.x, an entry may still change from one minor version to the next, even a stable one. One guarantee holds from now on: AREA never forces an app to rename an event it already sends (see legacy_events)."
+
+legacy_events:   # an event the app already sends keeps its name (spec/conventions.md, Renaming and evolving)
+  file: area.legacy.yaml   # at the root of the app's repo, versioned with the app
+  written: Once, when the app adopts AREA. Each existing event, the AREA entry it fills, and the mapping of its properties and values when the names differ.
+  closed_at: adopted_at   # from that date, every new event follows AREA strictly
+  additions: Only when AREA renames an entry (event, property or value) that the app already sends. The old name enters the list.
+  format:
+    area_version: The version of AREA the app follows at adoption.
+    adopted_at: The date the list closes, as YYYY-MM-DD.
+    events: 'Keyed by the name the app sends: { as: <AREA event>, properties: { <app property>: <AREA property> } }.'
+    property_with_values: 'When the values differ too: <app property>: { as: <AREA property>, values: { <app value>: <AREA value> } }.'
+  scoring:
+    counts_as: A legacy event counts as the AREA entry it fills.
+    naming_check: legacy   # flagged as legacy, never as an error
+    missing_required_property: partial   # the KPIs that need the property are partial
+    unlisted_non_compliant_event: error
 
 versioning:
   major: A change that breaks an existing plan, such as renaming or removing a stable entry, or a new calculation for a reference KPI.

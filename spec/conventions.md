@@ -1,6 +1,6 @@
 # Conventions
 
-These conventions apply to every new event and every new property. They target the code you write, not the tracking already in place: an existing event whose meaning is right keeps its name (see [Renaming and evolving](#renaming-and-evolving)).
+These conventions apply to every new event and every new property. They target the code you write, not the tracking already in place: an existing event whose meaning is right keeps its name, declared once in the app's legacy list (see [Renaming and evolving](#renaming-and-evolving)).
 
 Event and property names are written in English, whatever the app's language.
 
@@ -118,7 +118,12 @@ Source: [Google Analytics for Firebase collection limits](https://support.google
 
 ## Renaming and evolving
 
-- **An event is renamed only if its meaning is wrong.** A rename breaks history and dashboards. An event with the right meaning but a non-compliant name keeps its name: the app's tracking plan records it as legacy, and states the AREA role it plays (see [Roles, not just names](mvt.md#roles-not-just-names) in Minimum Viable Tracking).
+An event the app already sends carries a history: renaming it cuts its KPIs off from their past. AREA therefore never forces an app to rename an event it already sends.
+
+- **The legacy list, written once.** When it adopts AREA, the app lists its existing events once, in `area.legacy.yaml`, versioned with the app: for each one, the AREA entry it fills, and how its properties and their values map to AREA's when the names differ. The format is in [Adopting AREA in an existing app](mvt.md#adopting-area-in-an-existing-app).
+- **The list is closed at adoption.** Every new event follows AREA, strictly. Only one case adds a line later: AREA renames an entry (event, property or value) that the app already sends. The old name then enters the list, and the app keeps sending it.
+- **A legacy event counts as the AREA entry it fills.** Naming checks flag it as `legacy`, not as an error. A required property it lacks makes the KPIs that need it partial. An event outside the list with a non-compliant name is an error.
+- **An event whose meaning is wrong is renamed.** It does not enter the legacy list: the app replaces it with the AREA event.
 - **An event that changes meaning changes name.** Keeping the name would compare two different things in the same chart.
 - **An abandoned event is first marked deprecated**, then removed in a later version.
 
@@ -148,4 +153,4 @@ AREA follows semantic versioning:
 - **Minor**: an addition that breaks nothing, including a new value in a closed list.
 - **Patch**: a clarification of the text, with no effect on tracking.
 
-**In version 0.x, AREA guarantees nothing.** Even a stable entry may still change from one minor version to the next. A tracking plan states which version of AREA it follows, to know what has changed since.
+**In version 0.x, an entry may still change from one minor version to the next**, even a stable one. One guarantee holds from now on: AREA never forces an app to rename an event it already sends. When a new version renames an entry the app sends, the app keeps its name by adding it to its legacy list, or adopts the new one. A tracking plan states which version of AREA it follows, to know what has changed since.

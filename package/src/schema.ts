@@ -48,6 +48,15 @@ export interface Naming {
   };
   readonly stability_levels: { readonly [level in Stability]: Text };
   readonly promotion: { readonly [key: string]: Text | readonly Text[] };
+  /** The events an app already sent when it adopted AREA keep their names, listed once in a file. */
+  readonly legacy_events: {
+    readonly file: string;
+    readonly written: Text;
+    readonly closed_at: string;
+    readonly additions: Text;
+    readonly format: { readonly [field: string]: Text };
+    readonly scoring: { readonly [rule: string]: Text };
+  };
   readonly versioning: { readonly major: Text; readonly minor: Text; readonly patch: Text };
 }
 

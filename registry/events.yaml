@@ -2,7 +2,7 @@
 # License: CC0 1.0 (registry). The prose of the spec is under CC BY 4.0.
 # layer: core (every app), foundations (applies before the pillars) or mechanic (mandatory as soon as the mechanic exists).
 # pillar: the pillar the event mainly serves; omitted for app_opened, which serves every pillar, and for foundations events.
-# role: core events are roles. An existing app may keep its own event name, and its tracking plan says which event plays which role.
+# role: core events are roles. An existing app keeps the event names it already sends: its legacy list (naming.yaml, legacy_events) says which AREA entry each one fills.
 # properties: required ones are always sent; optional ones only when their condition holds. Values are in properties.yaml.
 area_version: 0.2.0
 
