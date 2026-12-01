@@ -39,11 +39,12 @@
   ],
   "scripts": {
     "generate": "node src/generate.ts",
+    "fixture": "node src/cli.ts types test/legacy.fixture.yaml --out test/generated/legacy.ts --import-from ../../src/index.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.ts",
     "validate": "node src/cli.ts validate ../registry",
     "build": "node src/generate.ts && tsc -p tsconfig.build.json",
-    "check": "yarn generate && yarn typecheck && yarn test && yarn validate && yarn build",
+    "check": "yarn generate && yarn fixture && yarn typecheck && yarn test && yarn validate && yarn build",
     "prepack": "node src/generate.ts && tsc -p tsconfig.build.json"
   },
   "dependencies": {
