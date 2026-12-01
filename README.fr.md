@@ -54,7 +54,7 @@ Chaque KPI de référence se lit avec son volume, et s'accompagne d'un verdict :
 ## Quand utiliser AREA
 
 - **Avant la première ligne de code d'une nouvelle app**, pour écrire le plan de tracking.
-- **Pour auditer une app existante** : son tracking permet-il de lire les quatre piliers ? Ses events existants peuvent garder leur nom et jouer les rôles du socle ([Minimum Viable Tracking](spec/fr/mvt.md#des-rôles-pas-seulement-des-noms)).
+- **Pour auditer une app existante** : son tracking permet-il de lire les quatre piliers ? Ses events existants gardent leur nom, listés une fois dans sa liste des events hérités, et jouent les rôles du socle ([Minimum Viable Tracking](spec/fr/mvt.md#adopter-area-dans-une-app-existante)).
 - **À chaque nouvelle feature**, pour la rattacher aux piliers plutôt que de lui inventer ses propres métriques.
 
 AREA se pense à l'échelle de l'app entière. Une feature n'a pas son propre framework : elle se rattache aux quatre piliers, et ses questions propres s'ajoutent au-delà du Minimum Viable Tracking.
@@ -94,7 +94,7 @@ Il doit aussi beaucoup à d'autres travaux. Le North Star Framework a popularis�
   - les apps de bien-être numérique, pour qui moins d'usage peut être un succès ;
   - les marketplaces, où acheteurs et vendeurs ont chacun leur action cœur et leur aha moment ;
   - les apps financées par la publicité, qui vivent du volume d'usage plus que de l'action cœur.
-- **Il est jeune.** Toutes ses entrées sont en `development`, et en version 0.x AREA ne garantit rien : tout peut encore évoluer.
+- **Il est jeune.** Toutes ses entrées sont en `development`, et en version 0.x une entrée peut encore évoluer d'une version mineure à l'autre, mais AREA n'oblige jamais une app à renommer un event qu'elle envoie déjà.
 
 ## La suite
 
@@ -109,7 +109,7 @@ Côté outillage, une boîte à outils suivra cette première version. Elle comm
 AREA se vérifie sans outil particulier :
 
 - **Les verdicts se vérifient à la main.** Chaque page de pilier liste les conditions de chaque verdict : mesurable, partiel, non mesurable.
-- **Le registre est sur npm**, sous le nom [`area-framework`](https://www.npmjs.com/package/area-framework) : le registre en JSON, et des types TypeScript générés depuis lui (events, propriétés et leurs listes fermées, KPI). Sa version est celle d'AREA : une app épingle la version qu'elle suit, et un renommage dans le registre devient une erreur de types dans son build.
+- **Le registre est sur npm**, sous le nom [`area-framework`](https://www.npmjs.com/package/area-framework) : le registre en JSON, et des types TypeScript générés depuis lui (events, propriétés et leurs listes fermées, KPI). Sa version est celle d'AREA : une app épingle la version qu'elle suit, et un renommage dans le registre est signalé dans son build : l'app garde son nom en le déclarant dans sa liste des events hérités, ou adopte le nouveau.
 - **Le registre se valide avec ce même package** : `npx area-framework validate registry` depuis un clone de ce repo, ou `yarn check` dans `package/`. Il contrôle les clés et valeurs vides (signe d'un YAML mal formé), le nommage, les noms réservés, le vocabulaire de verbes et la cohérence entre les fichiers du registre, et tourne sur chaque pull request.
 
 L'auteur développe area-core, annoncé dans [La suite](#la-suite). AREA n'en dépend pas, et tout autre outil peut s'appuyer sur le registre.
@@ -126,7 +126,7 @@ references/    Les repères qui ne font pas partie de la spec, comme les benchma
 
 ## Versions et stabilité
 
-AREA suit le versionnement sémantique. Chaque entrée du registre a un niveau de stabilité, et une entrée devient stable par l'usage : quand elle est implémentée dans au moins deux apps en production, dont une hors de l'équipe qui maintient AREA, que ses KPI ont été lus sur des données réelles, et qu'aucun retour ne la remet en cause. La règle complète est dans les [conventions](spec/fr/conventions.md#stabilité-et-versions), et chaque changement est noté dans le [changelog](CHANGELOG.md).
+AREA suit le versionnement sémantique. Chaque entrée du registre a un niveau de stabilité, et une entrée devient stable par l'usage : quand elle est implémentée dans au moins deux apps en production, dont une hors de l'équipe qui maintient AREA, que ses KPI ont été lus sur des données réelles, et qu'aucun retour ne la remet en cause. Une nouvelle version n'oblige jamais une app à renommer un event qu'elle envoie déjà : l'app garde le nom dans sa liste des events hérités, et l'historique de ses KPI reste entier. La règle complète est dans les [conventions](spec/fr/conventions.md#stabilité-et-versions), et chaque changement est noté dans le [changelog](CHANGELOG.md).
 
 ## Contribuer
 
