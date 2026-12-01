@@ -16,6 +16,25 @@ export function Wordmark() {
   );
 }
 
+/**
+ * The AREA mark: an A made of four triangles, one per pillar. Activation and Advocacy form the
+ * base, Engagement is the core and Retention the summit. Decorative: the wordmark next to it
+ * carries the name. Same geometry as `app/icon.svg`, with slightly wider gaps for display sizes.
+ */
+export function Logomark({ size = 28 }: { size?: number }) {
+  const triangle = (d: string, color: string) => (
+    <path d={d} fill={color} stroke={color} strokeWidth="2.5" strokeLinejoin="round" />
+  );
+  return (
+    <svg className="logomark" viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
+      {triangle("M14.61,37.19 L3,58 L26.21,58 Z", "var(--activation)")}
+      {triangle("M20.39,33.61 L43.61,33.61 L32,54.42 Z", "var(--engagement)")}
+      {triangle("M49.39,37.19 L37.79,58 L61,58 Z", "var(--advocacy)")}
+      {triangle("M32,6 L20.39,26.81 L43.61,26.81 Z", "var(--retention)")}
+    </svg>
+  );
+}
+
 function GitHubIcon() {
   return (
     <svg
@@ -45,8 +64,11 @@ export function SiteHeader({ lang, dict, onHome }: { lang: Lang; dict: Dictionar
     <header className="site-header">
       <nav className="site-nav" aria-label={dict.nav.label}>
         <Link href={home} className="brand">
-          <Wordmark />
-          <span className="brand-sub">Framework</span>
+          <Logomark />
+          <span className="brand-name">
+            <Wordmark />
+            <span className="brand-sub">Framework</span>
+          </span>
         </Link>
         <div className="nav-links">
           <Link href={section("pillars")}>{dict.nav.pillars}</Link>

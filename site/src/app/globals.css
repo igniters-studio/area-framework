@@ -131,9 +131,17 @@ pre,
 .brand {
   text-decoration: none;
   display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+.brand .logomark {
+  flex: none;
+}
+.brand-name {
+  display: flex;
   align-items: baseline;
   gap: 8px;
-  color: var(--ink);
 }
 .brand .wordmark {
   font-size: 26px;
