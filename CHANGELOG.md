@@ -32,6 +32,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   (events, properties and their closed lists, KPIs), with the registry validator, now in TypeScript
   (`npx area-framework validate`) and run on every pull request. It replaces
   `scripts/validate_registry.py`.
+- **AREA logo**: an A made of four triangles, one per pillar (Activation and Advocacy at the base,
+  Engagement at the core, Retention at the summit). It sits before the wordmark in the website
+  header and is the site's favicon (SVG, ICO and Apple touch icon).
 
 ## [0.2.0] - 2026-11-26
 
