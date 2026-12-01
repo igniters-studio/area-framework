@@ -52,7 +52,7 @@ Each reference KPI is read with its volume, and comes with a verdict: measurable
 ## When to use AREA
 
 - **Before the first line of code of a new app**, to write the tracking plan.
-- **To audit an existing app**: can its tracking read the four pillars? Its existing events can keep their names and play the roles of the core ([Minimum Viable Tracking](spec/mvt.md#roles-not-just-names)).
+- **To audit an existing app**: can its tracking read the four pillars? Its existing events keep their names, listed once in its legacy list, and play the roles of the core ([Minimum Viable Tracking](spec/mvt.md#adopting-area-in-an-existing-app)).
 - **With each new feature**, to attach it to the pillars rather than invent its own metrics.
 
 AREA works at the scale of the whole app. A feature does not get its own framework: it attaches to the four pillars, and its own questions are added beyond Minimum Viable Tracking.
@@ -92,7 +92,7 @@ AREA also owes a lot to other work. The North Star Framework made popular the id
   - digital wellbeing apps, for which less usage can be a success;
   - marketplaces, where buyers and sellers each have their own core action and aha moment;
   - ad-funded apps, which live on usage volume more than on the core action.
-- **It is young.** All its entries are in `development`, and in version 0.x AREA guarantees nothing: everything can still change.
+- **It is young.** All its entries are in `development`, and in version 0.x an entry can still change from one minor version to the next, but AREA never forces an app to rename an event it already sends.
 
 ## What comes next
 
@@ -107,7 +107,7 @@ On the tooling side, a toolkit will follow this first version. It starts with Re
 AREA can be checked without any particular tool:
 
 - **Verdicts are checked by hand.** Each pillar page lists the conditions of each verdict: measurable, partial, not measurable.
-- **The registry is on npm**, as the package [`area-framework`](https://www.npmjs.com/package/area-framework): the registry as JSON, and TypeScript types generated from it (events, properties and their closed lists, KPIs). Its version is the version of AREA, so an app pins the version it follows, and a rename in the registry becomes a type error in its build.
+- **The registry is on npm**, as the package [`area-framework`](https://www.npmjs.com/package/area-framework): the registry as JSON, and TypeScript types generated from it (events, properties and their closed lists, KPIs). Its version is the version of AREA, so an app pins the version it follows, and a rename in the registry is flagged in its build: the app keeps its name by declaring it in its legacy list, or adopts the new one.
 - **The registry is validated by the same package**: `npx area-framework validate registry` from a clone of this repo, or `yarn check` in `package/`. It checks empty keys and values (a sign of malformed YAML), naming, reserved names, the verb vocabulary and consistency between the registry files, and runs on every pull request.
 
 The author builds area-core, announced in [What comes next](#what-comes-next). AREA does not depend on it, and any other tool can build on the registry.
@@ -125,7 +125,7 @@ references/    Reference points that are not part of the spec, such as benchmark
 
 ## Versions and stability
 
-AREA follows semantic versioning. Each registry entry has a stability level, and an entry becomes stable through use: when it is implemented in at least two apps in production, at least one of them outside the team that maintains AREA, when its KPIs have been read on real data, and when no feedback questions it. The full rule is in the [conventions](spec/conventions.md#stability-and-versions), and every change is recorded in the [changelog](CHANGELOG.md).
+AREA follows semantic versioning. Each registry entry has a stability level, and an entry becomes stable through use: when it is implemented in at least two apps in production, at least one of them outside the team that maintains AREA, when its KPIs have been read on real data, and when no feedback questions it. A new version never forces an app to rename an event it already sends: the app keeps the name in its legacy list, and the history of its KPIs stays whole. The full rule is in the [conventions](spec/conventions.md#stability-and-versions), and every change is recorded in the [changelog](CHANGELOG.md).
 
 ## Contributing
 

@@ -243,14 +243,16 @@ export const fr = {
     more: "Lire l'histoire",
   },
   cta: {
-    title: "Open source, et mis à l'épreuve sur de vraies apps.",
+    title: "Open source et versionné.",
     productTitle: "Pour les équipes produit et les founders",
     productText:
       "Mettez-vous d'accord sur les objectifs de chaque pilier et leurs KPI, puis donnez à vos développeurs un plan de tracking qui répond à vos questions.",
     productLink: "Lire la spec",
     studioTitle: "Pour les studios et les agences",
     studioText:
-      "Le même plan de tracking dans toutes les apps du portefeuille : des KPI qui portent le même nom et la même définition d'une app à l'autre, et un registre versionné qui dit quelle version chaque app suit. Le plan ne se réécrit plus à chaque client.",
+      "Le même plan de tracking dans toutes les apps du portefeuille : des KPI qui portent le même nom et la même définition d'une app à l'autre, et un registre versionné qui dit quelle version chaque app suit. Le plan ne se réécrit plus à chaque client. Une nouvelle version n'oblige jamais à renommer un event déjà envoyé : l'historique des KPI reste entier.",
+    studioLink: "Voir comment AREA est versionné",
+    studioAnchor: "stabilité-et-versions",
     devTitle: "Pour les développeurs",
     devText:
       "L'outillage pour appliquer AREA dans le code arrive, en open source.",

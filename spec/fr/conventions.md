@@ -2,7 +2,7 @@
 
 *Traduction de v0.2.0. La version anglaise fait référence : [English](../conventions.md).*
 
-Ces conventions s'appliquent à tout nouvel event et à toute nouvelle propriété. Elles visent le code qu'on écrit, pas le tracking déjà en place : un event existant dont le sens est juste garde son nom (voir [Renommer et faire évoluer](#renommer-et-faire-évoluer)).
+Ces conventions s'appliquent à tout nouvel event et à toute nouvelle propriété. Elles visent le code qu'on écrit, pas le tracking déjà en place : un event existant dont le sens est juste garde son nom, déclaré une fois dans la liste des events hérités de l'app (voir [Renommer et faire évoluer](#renommer-et-faire-évoluer)).
 
 Les noms d'events et de propriétés s'écrivent en anglais, quelle que soit la langue de l'app.
 
@@ -120,7 +120,12 @@ Source : [limites de collecte de Google Analytics pour Firebase](https://support
 
 ## Renommer et faire évoluer
 
-- **On ne renomme un event que si son sens est faux.** Un renommage casse l'historique et les dashboards. Un event au sens juste mais au nom non conforme garde son nom : le plan de tracking de l'app le note comme hérité, et indique le rôle AREA qu'il joue (voir [Des rôles, pas seulement des noms](mvt.md#des-rôles-pas-seulement-des-noms) dans le Minimum Viable Tracking).
+Un event que l'app envoie déjà porte un historique : le renommer coupe ses KPI de leur passé. AREA n'oblige donc jamais une app à renommer un event qu'elle envoie déjà.
+
+- **La liste des events hérités, écrite une fois.** À l'adoption d'AREA, l'app liste une fois ses events existants, dans `area.legacy.yaml`, versionné avec l'app : pour chacun, l'entrée AREA qu'il remplit, et la correspondance de ses propriétés et de leurs valeurs avec celles d'AREA quand les noms diffèrent. Le format est dans [Adopter AREA dans une app existante](mvt.md#adopter-area-dans-une-app-existante).
+- **La liste est fermée à l'adoption.** Tout nouvel event suit AREA, strictement. Un seul cas ajoute une ligne ensuite : AREA renomme une entrée (event, propriété ou valeur) que l'app envoie déjà. L'ancien nom entre alors dans la liste, et l'app continue de l'envoyer.
+- **Un event hérité compte comme l'entrée AREA qu'il remplit.** Les contrôles de nommage le signalent `legacy`, pas en erreur. Une propriété exigée qui lui manque rend partiels les KPI qui en ont besoin. Un event hors de la liste au nom non conforme est une erreur.
+- **Un event dont le sens est faux est renommé.** Il n'entre pas dans la liste des events hérités : l'app le remplace par l'event AREA.
 - **Un event qui change de sens change de nom.** Garder le nom ferait comparer deux choses différentes dans le même graphique.
 - **Un event abandonné est d'abord marqué déprécié**, puis retiré dans une version suivante.
 
@@ -150,4 +155,4 @@ AREA suit le versionnement sémantique :
 - **Mineure** : un ajout qui ne casse rien, y compris une nouvelle valeur dans une liste fermée.
 - **Correctif** : une précision du texte, sans effet sur le tracking.
 
-**En version 0.x, AREA ne garantit rien.** Même une entrée stable peut encore évoluer d'une version mineure à l'autre. Un plan de tracking indique la version d'AREA qu'il suit, pour savoir ce qui a changé depuis.
+**En version 0.x, une entrée peut encore évoluer d'une version mineure à l'autre**, même stable. Une garantie vaut dès maintenant : AREA n'oblige jamais une app à renommer un event qu'elle envoie déjà. Quand une nouvelle version renomme une entrée que l'app envoie, l'app garde son nom en l'ajoutant à sa liste des events hérités, ou adopte le nouveau. Un plan de tracking indique la version d'AREA qu'il suit, pour savoir ce qui a changé depuis.

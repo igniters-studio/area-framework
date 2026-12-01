@@ -65,7 +65,7 @@ Ces trois events sont les seuls dont dépendent les KPI de référence des pilie
 
 `aha_moment_reached` et `core_action_completed` désignent un rôle autant qu'un event : ce qu'ils signalent dépend de l'app. Une app de course enregistre une course, une app de budget catégorise une dépense. Dans une nouvelle app, ces rôles portent les noms AREA, et ce qui varie d'une app à l'autre passe dans `core_action_type`.
 
-Dans une app existante, l'event qui joue déjà un rôle peut garder son nom (voir [Renommer et faire évoluer](conventions.md#renommer-et-faire-évoluer) dans les conventions). Le plan de tracking de l'app indique alors quel event joue quel rôle : `workout_saved` joue le rôle de `core_action_completed`. Les KPI se calculent de la même façon, sur l'event indiqué.
+Dans une app existante, l'event qui joue déjà un rôle peut garder son nom (voir [Renommer et faire évoluer](conventions.md#renommer-et-faire-évoluer) dans les conventions). Sa liste des events hérités indique alors quel event joue quel rôle : `workout_saved` joue le rôle de `core_action_completed`. Les KPI se calculent de la même façon, sur l'event indiqué.
 
 ## Adopter AREA dans une app existante
 
@@ -74,6 +74,23 @@ Le jour où une version de l'app introduit AREA, ses utilisateurs ne sont pas no
 - **`is_first_launch` ne vaut `true` qu'après une vraie installation.** Un utilisateur qui met à jour l'app n'est pas à son premier lancement : l'app le sait quand elle trouve des données locales d'une version précédente.
 - **Les KPI de cohorte ne se lisent que sur les cohortes entrées après la bascule.** Les cohortes plus anciennes n'ont pas d'aha moment tracé.
 - **L'aha moment des utilisateurs existants n'est pas reconstitué.** Leur première action cœur après la bascule n'est pas leur aha moment : l'app n'envoie `aha_moment_reached` qu'aux utilisateurs entrés après la bascule.
+
+Ses events existants gardent leur nom. Avant la bascule, l'app écrit une fois sa **liste des events hérités** : `area.legacy.yaml`, à la racine de son repo et versionné avec lui. Pour chaque event qu'elle envoie déjà, la liste donne l'entrée AREA qu'il remplit, et la correspondance de ses propriétés et de leurs valeurs quand les noms diffèrent :
+
+```yaml
+area_version: 0.3.0      # la version d'AREA que l'app suit à l'adoption
+adopted_at: 2026-12-01   # le jour où la liste se ferme
+events:
+  workout_saved:                       # le nom que l'app envoie déjà
+    as: core_action_completed          # l'entrée AREA qu'il remplit
+    properties:
+      workout_kind: core_action_type   # mêmes valeurs : le nom suffit
+      source:                          # valeurs différentes : le nom et les valeurs
+        as: entry_point
+        values: { push: notification, home_icon: icon }
+```
+
+Une propriété se fait correspondre par son nom seul quand ses valeurs sont déjà celles d'AREA, ou par `as` et `values` quand elles diffèrent. À partir d'`adopted_at`, la liste est fermée : tout nouvel event suit AREA, et les seules lignes ajoutées ensuite sont les anciens noms des entrées qu'AREA renomme (voir [Renommer et faire évoluer](conventions.md#renommer-et-faire-évoluer) dans les conventions). Son historique dans le repo montre que rien d'autre n'a été ajouté.
 
 ## Lire les KPI
 
@@ -144,7 +161,7 @@ Le plan de tracking est le document de l'app qui dit ce qu'elle trace et pourquo
 - **Les fenêtres et les seuils choisis** : la fenêtre d'activation, la lecture de la rétention par jour ou par fenêtre, le seuil des utilisateurs intensifs.
 - **Les mécaniques présentes dans l'app**, donc les events qui deviennent obligatoires.
 - **Les listes fermées propres à l'app** : `feature_name`, `screen_name`, `step_name`, `content_type`.
-- **Les events hérités**, et le rôle AREA que chacun joue.
+- **La liste des events hérités** (`area.legacy.yaml`) : les events existants, l'entrée AREA que chacun remplit, et la correspondance de leurs propriétés et de leurs valeurs.
 - **Les changements de dispositif** qui touchent un KPI, comme la fréquence de la question de satisfaction.
 - **Les questions propres à l'app**, et les events qui y répondent.
 
