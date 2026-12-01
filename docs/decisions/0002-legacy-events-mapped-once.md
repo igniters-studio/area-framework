@@ -24,9 +24,9 @@ build, with no way to keep the old name.
 ## Decision
 
 1. **A legacy list, written once.** When it adopts AREA, the app lists its existing events in
-   `area.legacy.yaml`, at the root of its repo and versioned with it. For each event: the AREA
-   entry it fills (`as`), and the mapping of its properties, by name alone, or with `as` and
-   `values` when the values differ too.
+   `.area/legacy.yaml`, versioned with its code. `.area/` is the folder where an app keeps its AREA
+   files, the one area-core reads. For each event: the AREA entry it fills (`as`), and the mapping
+   of its properties, by name alone, or with `as` and `values` when the values differ too.
 2. **Closed at adoption.** The file carries `area_version` and `adopted_at`. From that date, every
    new event follows AREA strictly. One case only adds a line: AREA renames an entry (event,
    property or value) that the app already sends; the old name enters the list.
@@ -37,12 +37,20 @@ build, with no way to keep the old name.
    but AREA never forces an app to rename an event it already sends.
 5. **Machine-readable.** The rules and the format of the file are in `registry/naming.yaml`, under
    `legacy_events`.
+6. **In the npm package.** `area-framework validate legacy` checks the list against the registry:
+   each `as` is an AREA event, each property one of its properties, each mapped value in its closed
+   list. `area-framework types` writes the app's types from it: AREA names, minus those a legacy
+   event fills, plus the legacy names, with their properties under the names and values the app
+   sends. Any other name breaks the build.
 
 ## Consequences
 
 - A rename in the registry stays visible in the app's build, and the app chooses: it keeps its
-  name by declaring it in its legacy list, or adopts the new one. The package's types read the
-  legacy list in a later change; until then, the list is a rule of the spec.
+  name by declaring it in its legacy list, or adopts the new one.
+- An app cannot send both a legacy event and the AREA event it fills: its types refuse the second,
+  so the KPIs never count one action twice.
+- An app without a legacy list runs `area-framework types` too, and gets the AREA names only. The
+  types the package exported before are unchanged.
 - The legacy list is a file of its own, not a section of a larger tracking plan: its history in
   git alone shows that nothing was added after `adopted_at` but renames from AREA. The tooling
   that checks it (area-core) reads that history.

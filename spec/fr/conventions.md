@@ -122,9 +122,9 @@ Source : [limites de collecte de Google Analytics pour Firebase](https://support
 
 Un event que l'app envoie déjà porte un historique : le renommer coupe ses KPI de leur passé. AREA n'oblige donc jamais une app à renommer un event qu'elle envoie déjà.
 
-- **La liste des events hérités, écrite une fois.** À l'adoption d'AREA, l'app liste une fois ses events existants, dans `area.legacy.yaml`, versionné avec l'app : pour chacun, l'entrée AREA qu'il remplit, et la correspondance de ses propriétés et de leurs valeurs avec celles d'AREA quand les noms diffèrent. Le format est dans [Adopter AREA dans une app existante](mvt.md#adopter-area-dans-une-app-existante).
+- **La liste des events hérités, écrite une fois.** À l'adoption d'AREA, l'app liste une fois ses events existants, dans `.area/legacy.yaml`, versionné avec l'app : pour chacun, l'entrée AREA qu'il remplit, et la correspondance de ses propriétés et de leurs valeurs avec celles d'AREA quand les noms diffèrent. Le format est dans [Adopter AREA dans une app existante](mvt.md#adopter-area-dans-une-app-existante).
 - **La liste est fermée à l'adoption.** Tout nouvel event suit AREA, strictement. Un seul cas ajoute une ligne ensuite : AREA renomme une entrée (event, propriété ou valeur) que l'app envoie déjà. L'ancien nom entre alors dans la liste, et l'app continue de l'envoyer.
-- **Un event hérité compte comme l'entrée AREA qu'il remplit.** Les contrôles de nommage le signalent `legacy`, pas en erreur. Une propriété exigée qui lui manque rend partiels les KPI qui en ont besoin. Un event hors de la liste au nom non conforme est une erreur.
+- **Un event hérité compte comme l'entrée AREA qu'il remplit**, et l'app n'envoie pas aussi cette entrée. Les contrôles de nommage le signalent `legacy`, pas en erreur. Une propriété exigée qui lui manque rend partiels les KPI qui en ont besoin. Un event hors de la liste au nom non conforme est une erreur.
 - **Un event dont le sens est faux est renommé.** Il n'entre pas dans la liste des events hérités : l'app le remplace par l'event AREA.
 - **Un event qui change de sens change de nom.** Garder le nom ferait comparer deux choses différentes dans le même graphique.
 - **Un event abandonné est d'abord marqué déprécié**, puis retiré dans une version suivante.
