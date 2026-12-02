@@ -1,6 +1,6 @@
 # Conventions
 
-*Traduction de v0.2.0. La version anglaise fait référence : [English](../conventions.md).*
+*Traduction de v0.3.0. La version anglaise fait référence : [English](../conventions.md).*
 
 Ces conventions s'appliquent à tout nouvel event et à toute nouvelle propriété. Elles visent le code qu'on écrit, pas le tracking déjà en place : un event existant dont le sens est juste garde son nom, déclaré une fois dans la liste des events hérités de l'app (voir [Renommer et faire évoluer](#renommer-et-faire-évoluer)).
 
