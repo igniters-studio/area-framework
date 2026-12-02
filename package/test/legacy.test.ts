@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -79,4 +79,28 @@ test('without .area/legacy.yaml, types writes the AREA names only', () => {
   const dir = mkdtempSync(join(tmpdir(), 'area-legacy-'));
   const out = execFileSync(process.execPath, [CLI, 'types'], { cwd: dir, encoding: 'utf8' });
   assert.match(out, /no legacy list/);
+});
+
+/** Every Markdown file of the repo, outside dependencies and build output. */
+function markdownFiles(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return entry.name.startsWith('.') || ['node_modules', 'out', 'dist'].includes(entry.name) ? [] : markdownFiles(path);
+    return entry.name.endsWith('.md') ? [path] : [];
+  });
+}
+
+test('every example of a legacy list in the docs is valid', () => {
+  const root = join(HERE, '..', '..');
+  const examples = markdownFiles(root).flatMap((file) =>
+    [...readFileSync(file, 'utf8').matchAll(/```yaml\n([\s\S]*?)```/g)]
+      .map((m) => m[1])
+      .filter((block) => /^adopted_at:/m.test(block))
+      .map((block) => ({ file: file.slice(root.length + 1), block })),
+  );
+  // spec/mvt.md, spec/fr/mvt.md and package/README.md at least.
+  assert.ok(examples.length >= 3, `found ${examples.length} example(s)`);
+  for (const { file, block } of examples) {
+    assert.deepEqual(check(parse(block)).errors, [], file);
+  }
 });

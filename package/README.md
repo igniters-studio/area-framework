@@ -57,6 +57,9 @@ events:
     as: core_action_completed
     properties:
       workout_kind: core_action_type
+  session_started:
+    as: app_opened
+    properties:
       source:
         as: entry_point
         values: { push: notification, home_icon: icon }

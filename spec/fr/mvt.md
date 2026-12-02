@@ -85,6 +85,9 @@ events:
     as: core_action_completed          # l'entrée AREA qu'il remplit
     properties:
       workout_kind: core_action_type   # mêmes valeurs : le nom suffit
+  session_started:
+    as: app_opened
+    properties:
       source:                          # valeurs différentes : le nom et les valeurs
         as: entry_point
         values: { push: notification, home_icon: icon }
