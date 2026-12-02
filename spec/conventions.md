@@ -120,9 +120,9 @@ Source: [Google Analytics for Firebase collection limits](https://support.google
 
 An event the app already sends carries a history: renaming it cuts its KPIs off from their past. AREA therefore never forces an app to rename an event it already sends.
 
-- **The legacy list, written once.** When it adopts AREA, the app lists its existing events once, in `area.legacy.yaml`, versioned with the app: for each one, the AREA entry it fills, and how its properties and their values map to AREA's when the names differ. The format is in [Adopting AREA in an existing app](mvt.md#adopting-area-in-an-existing-app).
+- **The legacy list, written once.** When it adopts AREA, the app lists its existing events once, in `.area/legacy.yaml`, versioned with the app: for each one, the AREA entry it fills, and how its properties and their values map to AREA's when the names differ. The format is in [Adopting AREA in an existing app](mvt.md#adopting-area-in-an-existing-app).
 - **The list is closed at adoption.** Every new event follows AREA, strictly. Only one case adds a line later: AREA renames an entry (event, property or value) that the app already sends. The old name then enters the list, and the app keeps sending it.
-- **A legacy event counts as the AREA entry it fills.** Naming checks flag it as `legacy`, not as an error. A required property it lacks makes the KPIs that need it partial. An event outside the list with a non-compliant name is an error.
+- **A legacy event counts as the AREA entry it fills**, and the app does not also send that entry. Naming checks flag it as `legacy`, not as an error. A required property it lacks makes the KPIs that need it partial. An event outside the list with a non-compliant name is an error.
 - **An event whose meaning is wrong is renamed.** It does not enter the legacy list: the app replaces it with the AREA event.
 - **An event that changes meaning changes name.** Keeping the name would compare two different things in the same chart.
 - **An abandoned event is first marked deprecated**, then removed in a later version.

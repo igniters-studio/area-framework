@@ -124,7 +124,7 @@ promotion:
   pre_1_0: "In version 0.x, an entry may still change from one minor version to the next, even a stable one. One guarantee holds from now on: AREA never forces an app to rename an event it already sends (see legacy_events)."
 
 legacy_events:   # an event the app already sends keeps its name (spec/conventions.md, Renaming and evolving)
-  file: area.legacy.yaml   # at the root of the app's repo, versioned with the app
+  file: .area/legacy.yaml   # in the app's repo, versioned with the app
   written: Once, when the app adopts AREA. Each existing event, the AREA entry it fills, and the mapping of its properties and values when the names differ.
   closed_at: adopted_at   # from that date, every new event follows AREA strictly
   additions: Only when AREA renames an entry (event, property or value) that the app already sends. The old name enters the list.
@@ -134,7 +134,7 @@ legacy_events:   # an event the app already sends keeps its name (spec/conventio
     events: 'Keyed by the name the app sends: { as: <AREA event>, properties: { <app property>: <AREA property> } }.'
     property_with_values: 'When the values differ too: <app property>: { as: <AREA property>, values: { <app value>: <AREA value> } }.'
   scoring:
-    counts_as: A legacy event counts as the AREA entry it fills.
+    counts_as: A legacy event counts as the AREA entry it fills. The app does not also send that entry.
     naming_check: legacy   # flagged as legacy, never as an error
     missing_required_property: partial   # the KPIs that need the property are partial
     unlisted_non_compliant_event: error

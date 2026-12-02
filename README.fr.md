@@ -109,7 +109,7 @@ Côté outillage, une boîte à outils suivra cette première version. Elle comm
 AREA se vérifie sans outil particulier :
 
 - **Les verdicts se vérifient à la main.** Chaque page de pilier liste les conditions de chaque verdict : mesurable, partiel, non mesurable.
-- **Le registre est sur npm**, sous le nom [`area-framework`](https://www.npmjs.com/package/area-framework) : le registre en JSON, et des types TypeScript générés depuis lui (events, propriétés et leurs listes fermées, KPI). Sa version est celle d'AREA : une app épingle la version qu'elle suit, et un renommage dans le registre est signalé dans son build : l'app garde son nom en le déclarant dans sa liste des events hérités, ou adopte le nouveau.
+- **Le registre est sur npm**, sous le nom [`area-framework`](https://www.npmjs.com/package/area-framework) : le registre en JSON, et des types TypeScript générés depuis lui (events, propriétés et leurs listes fermées, KPI). Sa version est celle d'AREA : une app épingle la version qu'elle suit, et un renommage dans le registre est signalé dans son build : l'app garde son nom en le déclarant dans sa liste des events hérités, dont `npx area-framework types` tire ses types, ou adopte le nouveau.
 - **Le registre se valide avec ce même package** : `npx area-framework validate registry` depuis un clone de ce repo, ou `yarn check` dans `package/`. Il contrôle les clés et valeurs vides (signe d'un YAML mal formé), le nommage, les noms réservés, le vocabulaire de verbes et la cohérence entre les fichiers du registre, et tourne sur chaque pull request.
 
 L'auteur développe area-core, annoncé dans [La suite](#la-suite). AREA n'en dépend pas, et tout autre outil peut s'appuyer sur le registre.

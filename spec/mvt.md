@@ -73,7 +73,7 @@ On the day a version of the app introduces AREA, its users are not new. Three pr
 - **Cohort KPIs are read only on cohorts that entered after the switch.** Older cohorts have no tracked aha moment.
 - **The aha moment of existing users is not rebuilt.** Their first core action after the switch is not their aha moment: the app sends `aha_moment_reached` only to users who entered after the switch.
 
-Its existing events keep their names. Before the switch, the app writes its **legacy list** once: `area.legacy.yaml`, at the root of its repo and versioned with it. For each event it already sends, the list gives the AREA entry it fills, and the mapping of its properties and their values when the names differ:
+Its existing events keep their names. Before the switch, the app writes its **legacy list** once: `.area/legacy.yaml`, in its repo and versioned with it. For each event it already sends, the list gives the AREA entry it fills, and the mapping of its properties and their values when the names differ:
 
 ```yaml
 area_version: 0.3.0      # the version of AREA the app follows at adoption
@@ -159,7 +159,7 @@ The tracking plan is the app's document that says what it tracks and why. AREA d
 - **The windows and thresholds chosen**: the activation window, reading retention by day or by window, the power user threshold.
 - **The mechanics present in the app**, and so the events that become required.
 - **The app's own closed lists**: `feature_name`, `screen_name`, `step_name`, `content_type`.
-- **The legacy list** (`area.legacy.yaml`): the existing events, the AREA entry each one fills, and the mapping of their properties and values.
+- **The legacy list** (`.area/legacy.yaml`): the existing events, the AREA entry each one fills, and the mapping of their properties and values.
 - **Setup changes** that affect a KPI, such as how often the satisfaction question is asked.
 - **The app's own questions**, and the events that answer them.
 

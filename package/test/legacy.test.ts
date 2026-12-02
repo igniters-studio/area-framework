@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import { parse } from 'yaml';
+
+import { registry } from '../src/generated/registry.ts';
+import { legacyTypes, validateLegacy } from '../src/legacy.ts';
+import type { Registry } from '../src/schema.ts';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const CLI = join(HERE, '..', 'src', 'cli.ts');
+const fixture = () => parse(readFileSync(join(HERE, 'legacy.fixture.yaml'), 'utf8'));
+const check = (data: unknown) => validateLegacy(data, registry as Registry);
+
+/** The fixture with one change, validated: its errors. */
+function errorsOf(change: (list: any) => void): string[] {
+  const list = fixture();
+  change(list);
+  return check(list).errors;
+}
+
+test('the fixture is a valid legacy list', () => {
+  assert.deepEqual(check(fixture()), { errors: [], warnings: [] });
+});
+
+const CASES: [string, (list: any) => void, RegExp][] = [
+  ['a missing adopted_at', (l) => delete l.adopted_at, /adopted_at: undefined/],
+  ['an impossible date', (l) => (l.adopted_at = '2026-02-30'), /adopted_at: "2026-02-30"/],
+  ['a version that is not one', (l) => (l.area_version = 'latest'), /area_version: "latest"/],
+  ['an unknown key', (l) => (l.closed = true), /unknown key "closed"/],
+  ['an "as" that is not an AREA event', (l) => (l.events.workout_saved.as = 'workout_completed'), /not an AREA event/],
+  ['a legacy name that is an AREA event', (l) => (l.events.feature_used = { as: 'feature_used' }), /already an AREA event/],
+  ['two legacy events filling one AREA event', (l) => (l.events.run_saved = { as: 'core_action_completed' }), /already filled by workout_saved/],
+  ['a property the AREA event does not have', (l) => (l.events.workout_saved.properties.screen = 'screen_name'), /not a property of core_action_completed/],
+  ['a value outside the closed list', (l) => (l.events['App Opened'].properties.source.values.push = 'push'), /outside the closed list of entry_point/],
+  ['a mapping that hides an AREA property', (l) => (l.events['App Opened'].properties.entry_point = 'is_first_launch'), /would hide it/],
+  ['a property without "as"', (l) => (l.events.onboarding_done.properties = { version: { values: { a: 'b' } } }), /give the AREA property/],
+];
+
+for (const [name, change, expected] of CASES) {
+  test(`rejects ${name}`, () => {
+    const errors = errorsOf(change);
+    assert.ok(errors.some((e) => expected.test(e)), `expected ${expected} in ${JSON.stringify(errors)}`);
+  });
+}
+
+test('without a list, the types are the AREA names', () => {
+  const source = legacyTypes(undefined, registry as Registry);
+  assert.match(source, /export type LegacyEventName = never;/);
+  assert.match(source, /export type FilledEventName = never;/);
+  assert.match(source, /from 'area-framework';/);
+});
+
+test('the command line validates a list and writes its types', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'area-legacy-'));
+  mkdirSync(join(dir, '.area'));
+  writeFileSync(join(dir, '.area', 'legacy.yaml'), readFileSync(join(HERE, 'legacy.fixture.yaml')));
+  const run = (...args: string[]) => execFileSync(process.execPath, [CLI, ...args], { cwd: dir, encoding: 'utf8' });
+  assert.match(run('validate', 'legacy'), /\.area\/legacy\.yaml: legacy list OK/);
+  run('types', '--out', 'src/area.gen.ts');
+  assert.match(readFileSync(join(dir, 'src', 'area.gen.ts'), 'utf8'), /'App Opened': 'app_opened'/);
+});
+
+test('the command line refuses an invalid list with status 1', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'area-legacy-'));
+  writeFileSync(join(dir, 'legacy.yaml'), 'area_version: 0.2.0\nadopted_at: 2026-12-01\nevents:\n  saved: { as: nothing_done }\n');
+  assert.throws(
+    () => execFileSync(process.execPath, [CLI, 'validate', 'legacy', 'legacy.yaml'], { cwd: dir, encoding: 'utf8' }),
+    (e: { status: number; stdout: string }) => e.status === 1 && /not an AREA event/.test(e.stdout),
+  );
+});
+
+test('without .area/legacy.yaml, types writes the AREA names only', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'area-legacy-'));
+  const out = execFileSync(process.execPath, [CLI, 'types'], { cwd: dir, encoding: 'utf8' });
+  assert.match(out, /no legacy list/);
+});

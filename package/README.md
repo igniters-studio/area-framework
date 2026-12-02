@@ -5,7 +5,9 @@ app analytics: its events, properties and their closed lists, mechanics and KPIs
 TypeScript types, with the validator of the registry.
 
 The package version is the version of AREA. Pin the version your tracking plan follows: when a
-new version renames an event or a value of a closed list, your build says where.
+new version renames an event or a value of a closed list, your build says where. You keep the
+name you already send by declaring it in your legacy list, or adopt the new one: AREA never forces
+an app to rename an event it already sends.
 
 ```sh
 npm install area-framework
@@ -40,6 +42,49 @@ Also exported: `PillarId`, `MechanicId`, `Verb`, `CoreEventName`, `KpiId`, `Refe
 `NotificationType`…), `CommonProperties`, `UserProperties`, `PropertyValues`, and the shape of the
 registry files (`Registry`, `Event`, `Property`, `Kpi`…).
 
+## Legacy events
+
+An app that adopts AREA with events it already sends keeps their names. It lists them once, at
+adoption, in `.area/legacy.yaml`: for each one, the AREA event it fills, and its properties and
+values when their names differ. The list then closes: every new event follows AREA, and only a
+rename by AREA adds a line ([the rule](https://igniters-studio.github.io/area-framework/spec/conventions/#renaming-and-evolving)).
+
+```yaml
+area_version: 0.3.0
+adopted_at: 2026-12-01
+events:
+  workout_saved:
+    as: core_action_completed
+    properties:
+      workout_kind: core_action_type
+      source:
+        as: entry_point
+        values: { push: notification, home_icon: icon }
+```
+
+Check it against the registry, then write your app's types from it:
+
+```sh
+npx area-framework validate legacy
+npx area-framework types --out src/analytics/area.gen.ts
+```
+
+```ts
+import type { AppEventName, AppPropertiesOf } from './area.gen';
+
+declare function track<E extends AppEventName>(event: E, properties: AppPropertiesOf<E>): void;
+
+track('workout_saved', { workout_kind: 'run' }); // a legacy event, under its own names
+track('feature_used', { feature_name: 'export' }); // an AREA event
+track('core_action_completed', { core_action_type: 'run' }); // error: workout_saved fills it
+track('workout_logged', {}); // error: neither AREA nor the list knows it
+```
+
+`AppEventName` is every AREA event, minus those a legacy event fills, plus the legacy names.
+Without `.area/legacy.yaml`, `types` writes the AREA names only, so every app can generate the same
+file. Run it before your type check (in `prebuild`, for instance), or commit its output.
+`AppPropertiesOf<E, A>` takes your app-defined lists as `PropertiesOf` does.
+
 ## Data
 
 ```ts
@@ -60,7 +105,8 @@ malformed YAML), naming, reserved names, the verb vocabulary, and consistency be
 npx area-framework validate path/to/registry
 ```
 
-It prints each error and exits with status 1 when it finds one. From code: `validateRegistry()`.
+It prints each error and exits with status 1 when it finds one. From code: `validateRegistry()`, and
+`validateLegacy()` and `legacyTypes()` for a legacy list.
 
 ## Licenses
 

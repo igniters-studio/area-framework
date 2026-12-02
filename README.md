@@ -107,7 +107,7 @@ On the tooling side, a toolkit will follow this first version. It starts with Re
 AREA can be checked without any particular tool:
 
 - **Verdicts are checked by hand.** Each pillar page lists the conditions of each verdict: measurable, partial, not measurable.
-- **The registry is on npm**, as the package [`area-framework`](https://www.npmjs.com/package/area-framework): the registry as JSON, and TypeScript types generated from it (events, properties and their closed lists, KPIs). Its version is the version of AREA, so an app pins the version it follows, and a rename in the registry is flagged in its build: the app keeps its name by declaring it in its legacy list, or adopts the new one.
+- **The registry is on npm**, as the package [`area-framework`](https://www.npmjs.com/package/area-framework): the registry as JSON, and TypeScript types generated from it (events, properties and their closed lists, KPIs). Its version is the version of AREA, so an app pins the version it follows, and a rename in the registry is flagged in its build: the app keeps its name by declaring it in its legacy list, which `npx area-framework types` turns into its types, or adopts the new one.
 - **The registry is validated by the same package**: `npx area-framework validate registry` from a clone of this repo, or `yarn check` in `package/`. It checks empty keys and values (a sign of malformed YAML), naming, reserved names, the verb vocabulary and consistency between the registry files, and runs on every pull request.
 
 The author builds area-core, announced in [What comes next](#what-comes-next). AREA does not depend on it, and any other tool can build on the registry.

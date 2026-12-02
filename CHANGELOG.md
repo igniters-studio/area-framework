@@ -36,12 +36,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 
 - **Legacy list, written once and closed at adoption**: an app that adopts AREA lists its existing
-  events once in `area.legacy.yaml` (`area_version`, `adopted_at`, and for each event the AREA
+  events once in `.area/legacy.yaml` (`area_version`, `adopted_at`, and for each event the AREA
   entry it fills and the mapping of its properties and values). Every new event then follows AREA;
   only a rename by AREA of an entry the app sends adds a line. A legacy event counts as the entry
   it fills, naming checks flag it as `legacy`, and a missing required property makes its KPIs
   partial (conventions "Renaming and evolving", Minimum Viable Tracking "Adopting AREA in an
   existing app", `legacy_events` in `naming.yaml`, decision record 0002).
+- **Legacy list in the npm package**: `area-framework validate legacy` checks `.area/legacy.yaml`
+  against the registry, and `area-framework types` writes the app's types from it (AREA names,
+  minus those a legacy event fills, plus the legacy names with their properties and values). An
+  app without a list gets the AREA names only; the types exported before are unchanged.
 - **npm package `area-framework`**: the registry as JSON and TypeScript types generated from it
   (events, properties and their closed lists, KPIs), with the registry validator, now in TypeScript
   (`npx area-framework validate`) and run on every pull request. It replaces

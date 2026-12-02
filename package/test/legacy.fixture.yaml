@@ -1,0 +1,17 @@
+# An app that adopted AREA with three events it already sent. Used by the type checks.
+area_version: 0.2.0
+adopted_at: 2026-12-01
+events:
+  workout_saved:
+    as: core_action_completed
+    properties:
+      workout_kind: core_action_type
+  App Opened:
+    as: app_opened
+    properties:
+      source:
+        as: entry_point
+        values: { push: notification, home_icon: icon }
+      first_launch: is_first_launch
+  onboarding_done:
+    as: onboarding_completed

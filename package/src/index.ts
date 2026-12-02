@@ -8,3 +8,12 @@ export { registry } from './generated/registry.ts';
 export { validateRegistry, type ValidationResult } from './validate.ts';
 export type * from './schema.ts';
 export { REGISTRY_FILES } from './schema.ts';
+export {
+  LEGACY_FILE,
+  legacyTypes,
+  validateLegacy,
+  type LegacyEvent,
+  type LegacyList,
+  type LegacyProperty,
+  type LegacyTypesOptions,
+} from './legacy.ts';

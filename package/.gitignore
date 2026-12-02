@@ -4,3 +4,4 @@ dist/
 src/generated/
 LICENSE-registry
 *.tgz
+test/generated/

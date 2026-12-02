@@ -75,7 +75,7 @@ Le jour où une version de l'app introduit AREA, ses utilisateurs ne sont pas no
 - **Les KPI de cohorte ne se lisent que sur les cohortes entrées après la bascule.** Les cohortes plus anciennes n'ont pas d'aha moment tracé.
 - **L'aha moment des utilisateurs existants n'est pas reconstitué.** Leur première action cœur après la bascule n'est pas leur aha moment : l'app n'envoie `aha_moment_reached` qu'aux utilisateurs entrés après la bascule.
 
-Ses events existants gardent leur nom. Avant la bascule, l'app écrit une fois sa **liste des events hérités** : `area.legacy.yaml`, à la racine de son repo et versionné avec lui. Pour chaque event qu'elle envoie déjà, la liste donne l'entrée AREA qu'il remplit, et la correspondance de ses propriétés et de leurs valeurs quand les noms diffèrent :
+Ses events existants gardent leur nom. Avant la bascule, l'app écrit une fois sa **liste des events hérités** : `.area/legacy.yaml`, dans son repo et versionné avec lui. Pour chaque event qu'elle envoie déjà, la liste donne l'entrée AREA qu'il remplit, et la correspondance de ses propriétés et de leurs valeurs quand les noms diffèrent :
 
 ```yaml
 area_version: 0.3.0      # la version d'AREA que l'app suit à l'adoption
@@ -161,7 +161,7 @@ Le plan de tracking est le document de l'app qui dit ce qu'elle trace et pourquo
 - **Les fenêtres et les seuils choisis** : la fenêtre d'activation, la lecture de la rétention par jour ou par fenêtre, le seuil des utilisateurs intensifs.
 - **Les mécaniques présentes dans l'app**, donc les events qui deviennent obligatoires.
 - **Les listes fermées propres à l'app** : `feature_name`, `screen_name`, `step_name`, `content_type`.
-- **La liste des events hérités** (`area.legacy.yaml`) : les events existants, l'entrée AREA que chacun remplit, et la correspondance de leurs propriétés et de leurs valeurs.
+- **La liste des events hérités** (`.area/legacy.yaml`) : les events existants, l'entrée AREA que chacun remplit, et la correspondance de leurs propriétés et de leurs valeurs.
 - **Les changements de dispositif** qui touchent un KPI, comme la fréquence de la question de satisfaction.
 - **Les questions propres à l'app**, et les events qui y répondent.
 
