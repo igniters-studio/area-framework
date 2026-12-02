@@ -4,7 +4,7 @@
 # pillar: the pillar the event mainly serves; omitted for app_opened, which serves every pillar, and for foundations events.
 # role: core events are roles. An existing app keeps the event names it already sends: its legacy list (naming.yaml, legacy_events) says which AREA entry each one fills.
 # properties: required ones are always sent; optional ones only when their condition holds. Values are in properties.yaml.
-area_version: 0.2.0
+area_version: 0.3.0
 
 events:
   # ── Core ───────────────────────────────────────────────
