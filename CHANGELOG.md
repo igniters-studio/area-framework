@@ -7,6 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- **Example of a legacy list** (Minimum Viable Tracking "Adopting AREA in an existing app", README
+  of the npm package): `entry_point` is a property of `app_opened`, not of
+  `core_action_completed`. The example now maps it on a second legacy event that fills
+  `app_opened`, and `area-framework validate legacy` accepts it. A test checks every example of a
+  legacy list in the repo's Markdown against the registry.
+
 ## [0.3.0] - 2026-12-02
 
 ### Changed
