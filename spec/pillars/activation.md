@@ -20,6 +20,8 @@ At first, the simplest hypothesis is the **first completion of the core action**
 | Note-taking | First note created, then found again. Creating a note is the core action, but its value shows when you find it again |
 | E-commerce | First order placed |
 
+An app has a single aha moment, even when its core action has several types. It can be the first core action of any type, or of one type in particular: `core_action_type` on `aha_moment_reached` records which one.
+
 The aha moment is not the end of onboarding. A user can finish onboarding without ever touching what makes the app valuable.
 
 Every app has a path to the aha moment, even without onboarding. AREA does not prescribe onboarding: it asks that this path be defined and measured. Onboarding is only one way to shorten it.

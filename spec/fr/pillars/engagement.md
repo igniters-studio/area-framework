@@ -24,7 +24,7 @@ Pour la trouver, deux questions. D'abord : si on demande à un utilisateur à qu
 
 L'action cœur est un résultat obtenu, jamais une navigation : ouvrir l'app, afficher un écran ou parcourir une liste ne sont pas des actions cœur.
 
-Une app peut avoir plusieurs types d'action cœur, par exemple enregistrer une course ou suivre un programme. Ils restent un seul event, distingués par la propriété `core_action_type`. Si les types ont des propriétés très différentes, l'app peut aussi garder un event par type et indiquer dans son plan de tracking qu'ils jouent tous le rôle de `core_action_completed` (voir [Des rôles, pas seulement des noms](../mvt.md#des-rôles-pas-seulement-des-noms) dans le Minimum Viable Tracking).
+Une app a une seule action cœur. Elle peut avoir plusieurs types quand ils délivrent la même valeur, par exemple enregistrer une course ou suivre un programme. Ils restent un seul event, distingués par la propriété `core_action_type`. Pour distinguer un type de l'action cœur d'une autre action, une question : un utilisateur qui ne fait que cette action revient-il pour la valeur de l'app ? Sinon, c'est une étape du chemin vers l'aha moment (voir [Activation](activation.md#laha-moment)) ou une feature au-delà de l'action cœur (`feature_used`). Une action faite une fois, ou rarement, n'est pas non plus une action cœur : l'action cœur se répète.
 
 Comme l'aha moment, l'action cœur se définit avant le tracking. La Rétention se mesure dessus : sans action cœur, aucun des deux piliers ne se lit.
 
