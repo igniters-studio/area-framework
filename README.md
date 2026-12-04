@@ -6,7 +6,7 @@
 
 AREA tells you what to track and why: four pillars to steer any mobile app, a reference KPI for each, and the events that make them readable. Then everything else the app wants to know.
 
-`v0.3.0` · Text [CC BY 4.0](LICENSE), registry [CC0 1.0](registry/LICENSE) · English · [Français](README.fr.md)
+`v0.3.1` · Text [CC BY 4.0](LICENSE), registry [CC0 1.0](registry/LICENSE) · English · [Français](README.fr.md)
 
 ```mermaid
 flowchart LR
