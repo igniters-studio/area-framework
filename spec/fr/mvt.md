@@ -1,6 +1,6 @@
 # Minimum Viable Tracking
 
-*Traduction de v0.3.0. La version anglaise fait référence : [English](../mvt.md).*
+*Traduction de v0.3.1. La version anglaise fait référence : [English](../mvt.md).*
 
 Le Minimum Viable Tracking est le tracking qu'AREA attend de toute app pour lire ses quatre piliers. Il se construit en trois couches : les Fondations, un socle d'events commun à toutes les apps, et les events des mécaniques que l'app contient. Pour une app courante, il compte une douzaine d'events, et il en tire plus d'une quinzaine de KPI.
 
@@ -78,7 +78,7 @@ Le jour où une version de l'app introduit AREA, ses utilisateurs ne sont pas no
 Ses events existants gardent leur nom. Avant la bascule, l'app écrit une fois sa **liste des events hérités** : `.area/legacy.yaml`, dans son repo et versionné avec lui. Pour chaque event qu'elle envoie déjà, la liste donne l'entrée AREA qu'il remplit, et la correspondance de ses propriétés et de leurs valeurs quand les noms diffèrent :
 
 ```yaml
-area_version: 0.3.0      # la version d'AREA que l'app suit à l'adoption
+area_version: 0.3.1      # la version d'AREA que l'app suit à l'adoption
 adopted_at: 2026-12-01   # le jour où la liste se ferme
 events:
   workout_saved:                       # le nom que l'app envoie déjà

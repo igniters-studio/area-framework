@@ -45,5 +45,5 @@ export const referral: PropertiesOf<'referral_link_opened'> = { link_source: 'em
 export const plan: UserProperties<{ user_plan: 'free' | 'pro' }>['user_plan'] = 'pro';
 
 // The data carries literal types.
-export const version: '0.3.0' = AREA_VERSION;
+export const version: '0.3.1' = AREA_VERSION;
 export const firstEvent: 'app_opened' = registry.events.events[0].name;

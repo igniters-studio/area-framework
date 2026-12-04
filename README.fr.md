@@ -2,13 +2,13 @@
 
 # AREA Framework
 
-*Traduction de v0.3.0. La version anglaise fait référence : [English](README.md).*
+*Traduction de v0.3.1. La version anglaise fait référence : [English](README.md).*
 
 **L'usage d'une app est son levier de croissance le plus sous-exploité.**
 
 AREA dit quoi tracker et pourquoi : quatre piliers pour piloter n'importe quelle app mobile, un KPI de référence pour chacun, et les events qui les rendent lisibles. Puis tout ce que l'app veut savoir de plus.
 
-`v0.3.0` · Texte [CC BY 4.0](LICENSE), registre [CC0 1.0](registry/LICENSE) · [English](README.md) · Français
+`v0.3.1` · Texte [CC BY 4.0](LICENSE), registre [CC0 1.0](registry/LICENSE) · [English](README.md) · Français
 
 ```mermaid
 flowchart LR

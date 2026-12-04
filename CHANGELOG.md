@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-04
+
 ### Changed
 
 - **One core action, one aha moment** (Engagement, Activation): an app has a single core action,

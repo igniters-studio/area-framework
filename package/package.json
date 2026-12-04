@@ -1,6 +1,6 @@
 {
   "name": "area-framework",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "The AREA Framework registry for mobile app analytics: events, properties and their closed lists, KPIs, as JSON and TypeScript types, with its validator.",
   "keywords": [
     "analytics",

@@ -76,7 +76,7 @@ On the day a version of the app introduces AREA, its users are not new. Three pr
 Its existing events keep their names. Before the switch, the app writes its **legacy list** once: `.area/legacy.yaml`, in its repo and versioned with it. For each event it already sends, the list gives the AREA entry it fills, and the mapping of its properties and their values when the names differ:
 
 ```yaml
-area_version: 0.3.0      # the version of AREA the app follows at adoption
+area_version: 0.3.1      # the version of AREA the app follows at adoption
 adopted_at: 2026-12-01   # the day the list closes
 events:
   workout_saved:                       # the name the app already sends

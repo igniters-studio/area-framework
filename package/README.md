@@ -50,7 +50,7 @@ values when their names differ. The list then closes: every new event follows AR
 rename by AREA adds a line ([the rule](https://igniters-studio.github.io/area-framework/spec/conventions/#renaming-and-evolving)).
 
 ```yaml
-area_version: 0.3.0
+area_version: 0.3.1
 adopted_at: 2026-12-01
 events:
   workout_saved:
