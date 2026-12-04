@@ -11,8 +11,6 @@ import type { Dictionary } from "@/dictionaries/fr";
 import { type Lang, REPO_URL, sitePath } from "@/lib/content";
 import { areaVersion, coreKpis, type PillarId, pillarMechanics } from "@/lib/registry";
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
 const PILLARS: readonly PillarId[] = ["activation", "retention", "engagement", "advocacy"];
 
 /** The mechanics the home page names; the rest are counted from the registry. */
