@@ -30,7 +30,7 @@
     "./registry.json": "./dist/registry.json",
     "./package.json": "./package.json"
   },
-  "bin": "./dist/cli.js",
+  "bin": "dist/cli.js",
   "files": [
     "dist",
     "LICENSE",
