@@ -22,6 +22,8 @@ Au départ, l'hypothèse la plus simple est la **première réalisation de l'act
 | Prise de notes | Première note créée puis retrouvée. Créer une note est l'action cœur, mais sa valeur apparaît quand on la retrouve |
 | E-commerce | Première commande passée |
 
+Une app a un seul aha moment, même quand son action cœur a plusieurs types. Ce peut être la première action cœur de n'importe quel type, ou d'un type en particulier : `core_action_type` sur `aha_moment_reached` indique lequel.
+
 L'aha moment n'est pas la fin de l'onboarding. Un utilisateur peut terminer l'onboarding sans jamais toucher à ce qui fait la valeur de l'app.
 
 Toute app a un chemin jusqu'à l'aha moment, même sans onboarding. AREA ne prescrit pas d'onboarding : il demande que ce chemin soit défini et mesuré. Un onboarding n'est qu'une façon de le raccourcir.

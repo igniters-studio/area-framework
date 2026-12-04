@@ -22,7 +22,7 @@ Two questions help find it. First: if you ask a user what the app does for them,
 
 The core action is an outcome, never navigation: opening the app, displaying a screen or scrolling through a list are not core actions.
 
-An app can have several types of core action, for example recording a run or following a program. They stay a single event, told apart by the `core_action_type` property. If the types have very different properties, the app can also keep one event per type and state in its tracking plan that they all play the role of `core_action_completed` (see [Roles, not just names](../mvt.md#roles-not-just-names) in Minimum Viable Tracking).
+An app has a single core action. It can come in several types when they deliver the same value, for example recording a run or following a program. They stay a single event, told apart by the `core_action_type` property. To tell a type of the core action from another action, one question: does a user who only does that action come back for the app's value? If not, it is a step on the path to the aha moment (see [Activation](activation.md#the-aha-moment)) or a feature beyond the core action (`feature_used`). An action done once, or rarely, is not a core action either: the core action is repeated.
 
 Like the aha moment, the core action is defined before the tracking. Retention is measured on it: without a core action, neither pillar can be read.
 

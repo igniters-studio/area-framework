@@ -7,6 +7,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- **One core action, one aha moment** (Engagement, Activation): an app has a single core action,
+  which can come in several types when they deliver the same value, told apart by
+  `core_action_type`. A question tells a type from another action: does a user who only does that
+  action come back for the app's value? If not, it is a step towards the aha moment or a feature.
+  The app no longer keeps one event per type: that contradicted the legacy list, which maps one
+  existing event to each AREA event. An app has a single aha moment, of any type of core action or
+  of one in particular.
+
 ### Fixed
 
 - **Example of a legacy list** (Minimum Viable Tracking "Adopting AREA in an existing app", README
