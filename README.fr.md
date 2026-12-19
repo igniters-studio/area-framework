@@ -1,12 +1,12 @@
-<p align="center"><img src=".github/assets/header-fr.svg" alt="AREA : l’usage d’une app est son levier de croissance le plus sous-exploité. Les quatre piliers avec chacun un KPI de référence, par igniters." width="100%"></p>
+<p align="center"><img src=".github/assets/header-fr.svg" alt="AREA : le framework pour mesurer l’usage d’une app mobile. Les quatre piliers, chacun avec son objectif et ses questions, par igniters." width="100%"></p>
 
 # AREA Framework
 
 *Traduction de v0.3.1. La version anglaise fait référence : [English](README.md).*
 
-**L'usage d'une app est son levier de croissance le plus sous-exploité.**
+**Le framework pour mesurer l'usage d'une app mobile.**
 
-AREA dit quoi tracker et pourquoi : quatre piliers pour piloter n'importe quelle app mobile, un KPI de référence pour chacun, et les events qui les rendent lisibles. Puis tout ce que l'app veut savoir de plus.
+AREA part des objectifs de l'équipe. Il en tire les questions à se poser, les KPI qui y répondent, et les actions que l'app doit enregistrer pour les calculer : les events. Une base commune à toutes les apps mobiles, que chacune complète avec ses propres questions.
 
 `v0.3.1` · Texte [CC BY 4.0](LICENSE), registre [CC0 1.0](registry/LICENSE) · [English](README.md) · Français
 
@@ -18,6 +18,12 @@ flowchart LR
 Pas un event sans raison d'être : un event existe parce qu'un KPI en a besoin, un KPI parce qu'il répond à une question, une question parce qu'un objectif en dépend. C'est l'approche [Goal-Question-Metric](https://en.wikipedia.org/wiki/GQM), poussée jusqu'à l'event. Le plan se conçoit de l'objectif vers l'event, et se lit de l'event vers l'objectif.
 
 ## Pourquoi AREA
+
+L'usage d'une app est son levier de croissance le plus sous-exploité. Bien mesuré, il dit si une feature marche ou pas, ce que les utilisateurs font vraiment et où ils décrochent. Encore faut-il savoir quoi tracker, et pourquoi, dès le départ. C'est le parti pris d'AREA.
+
+Un même chiffre peut cacher deux réalités. Une app de course à pied affiche 41 % de rétention à J7 (chiffres fictifs) : sept jours après l'installation, quatre nouveaux utilisateurs sur dix sont encore là. Mais ce KPI compte les ouvertures de l'app, pas les courses : moins de la moitié d'entre eux ont couru à nouveau. Avec AREA, la rétention ne compte que ceux qui refont l'action pour laquelle l'app existe. Ici, courir : elle affiche 17 %.
+
+Avant de croire un KPI, AREA pose trois questions : répond-il à la question posée (validité), ses events sont-ils bien envoyés (qualité), et sait-on ce qu'on peut en conclure (lisibilité) ?
 
 Beaucoup d'apps mobiles traquent beaucoup et en apprennent peu. Les events s'empilent au fil des features, les frameworks habituels ne descendent pas jusqu'aux events, et les specs d'events disent quoi envoyer sans dire pourquoi. Le détail est dans le [manifeste](spec/fr/manifesto.md).
 

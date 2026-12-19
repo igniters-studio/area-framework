@@ -71,8 +71,8 @@ export function SiteHeader({ lang, dict, onHome }: { lang: Lang; dict: Dictionar
           </span>
         </Link>
         <div className="nav-links">
+          <Link href={section("why")}>{dict.nav.why}</Link>
           <Link href={section("pillars")}>{dict.nav.pillars}</Link>
-          <Link href={section("mvt")}>{dict.nav.mvt}</Link>
           <Link href={section("apply")}>{dict.nav.apply}</Link>
           <Link href={section("compare")}>{dict.nav.compare}</Link>
           <Link href={sitePath(lang, "about")}>{dict.nav.docs}</Link>
@@ -101,7 +101,7 @@ export function SiteFooter({
   return (
     <footer className="site-footer">
       <span>
-        <Wordmark /> {version}, {dict.footer.license} <a href="https://igniters.studio">igniters</a>
+        <Wordmark /> v{version}, {dict.footer.license} <a href="https://igniters.studio">igniters</a>
       </span>
       <nav className="lang-switch" aria-label={dict.footer.languages}>
         <LangLink lang="en" href={alternates.en} current={lang === "en"}>

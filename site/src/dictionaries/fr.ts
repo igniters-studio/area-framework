@@ -14,199 +14,303 @@ function spell(count: number, capital = false): string {
   return capital ? word.charAt(0).toUpperCase() + word.slice(1) : word;
 }
 
-export const fr = {
+/**
+ * French typography: a no-break space before `: ; ? ! » %` and after `«`, so that no line starts
+ * with a lone sign. Applied to the whole dictionary, so the copy below is typed with plain spaces.
+ */
+function typeset<T>(value: T): T {
+  if (typeof value === "string") {
+    return value.replace(/ ([:;?!»%])/g, "\u00a0$1").replace(/« /g, "«\u00a0") as T;
+  }
+  if (typeof value === "function") {
+    return ((...args: unknown[]) => typeset(value(...args))) as T;
+  }
+  if (Array.isArray(value)) return value.map((item) => typeset(item)) as T;
+  if (value !== null && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, typeset(item)])) as T;
+  }
+  return value;
+}
+
+export const fr = typeset({
   meta: {
     title: "AREA Framework",
     description:
-      "Un framework de tracking pour les apps mobiles : quoi tracker et pourquoi, à partir des objectifs business.",
+      "Le framework open source pour mesurer l'usage d'une app mobile : des objectifs de l'équipe aux questions, aux KPI et aux events.",
   },
   nav: {
     label: "Navigation principale",
-    pillars: "Piliers",
-    mvt: "Minimum Viable Tracking",
+    why: "Pourquoi AREA",
+    pillars: "Les quatre piliers",
     apply: "Appliquer",
     compare: "Comparer",
     docs: "Spec",
     github: "GitHub",
   },
   hero: {
-    badge: "Open source · voir les nouveautés",
-    title: "L'usage d'une app est son levier de croissance le plus sous-exploité.",
-    lead: "AREA dit quoi tracker et pourquoi : quatre piliers pour piloter n'importe quelle app mobile, un KPI de référence pour chacun, et les events qui les rendent lisibles. Puis tout ce que l'app veut savoir de plus.",
-    primary: "Découvrir le framework",
+    title: "Le framework pour mesurer l'usage d'une app mobile.",
+    lead: "AREA part des objectifs de l'équipe. Il en tire les questions à se poser, les KPI qui y répondent, et les actions que l'app doit enregistrer pour les calculer : les events. Une base commune à toutes les apps mobiles, que chacune complète avec ses propres questions.",
+    primary: "Découvrir les quatre piliers",
     secondary: "Voir sur GitHub",
-    panelTitle: "App de course, première semaine",
-    panelNote: "Chiffres fictifs",
-    panelLabel:
-      "Les events d'une app d'exemple qui alimentent les quatre KPI de référence d'AREA, avec des chiffres fictifs",
+    release: "Voir les nouveautés",
+    audience:
+      "Pour les équipes produit, les studios et les développeurs. Gratuit, open source, aucun outil à installer.",
+    panelTitle: "Quatre piliers, chacun avec son objectif et ses questions",
+    pillars: {
+      activation: {
+        goal: "Amener les nouveaux utilisateurs jusqu'à la valeur de l'app",
+        questions: "Combien y arrivent ? En combien de temps ?",
+      },
+      retention: {
+        goal: "Les faire revenir, longtemps",
+        questions: "Combien reviennent ? Lesquels ? Par quels canaux ?",
+      },
+      engagement: {
+        goal: "Faire de l'app une habitude",
+        questions: "À quelle fréquence s'en servent-ils ? Avec quelles features ?",
+      },
+      advocacy: {
+        goal: "Faire des utilisateurs satisfaits un levier de croissance",
+        questions: "Sont-ils satisfaits ? Prêts à recommander l'app ?",
+      },
+    },
     stream: {
+      title: "Les events d'une app de course",
+      note: "Exemple fictif",
       firstLaunch: "premier lancement",
       steps: "3 étapes",
       day1: "J1",
       day3: "J3",
     },
-    kpis: {
-      activation: "Taux d'activation",
-      retention: "Rétention cœur, J7",
-      engagement: "Taux d'usage cœur",
-      advocacy: "Taux d'intention de recommandation",
-    },
   },
-  problem: {
-    title: "Beaucoup d'apps mobiles traquent beaucoup et en apprennent peu.",
-    lead: "Pas par manque de bonne volonté : sur mobile, le plan de mesure déraille souvent de la même façon.",
-    badLabel: "À éviter",
-    goodLabel: "Avec AREA",
-    items: [
+  conviction: {
+    title: "L'usage d'une app est son levier de croissance",
+    highlight: "le plus sous-exploité.",
+    lead: "Bien mesuré, il dit si une feature marche ou pas, ce que les utilisateurs font vraiment et où ils décrochent. Encore faut-il savoir quoi tracker, et pourquoi, dès le départ. C'est le parti pris d'AREA.",
+    points: [
       {
-        term: "Le plan de mesure suit l'arborescence de l'app.",
-        text: "Chaque feature reçoit ses objectifs, ses métriques et ses events. Le volume de données remplace la compréhension.",
+        title: "Partir du business, pas des écrans",
+        text: "Le plan de tracking suit les objectifs de l'équipe, pas l'arborescence de l'app.",
       },
       {
-        term: "L'essentiel reste flou.",
-        text: "L'action qui prouve la valeur de l'app n'est pas définie, pendant que des dizaines de métriques secondaires sont détaillées.",
+        title: "Soigner les events avant les KPI",
+        text: "Un KPI ne vaut que par les events qui le calculent. Sa qualité se joue dans le plan de tracking, pas dans le dashboard.",
       },
       {
-        term: "Les events décrivent des taps, pas des résultats.",
-        text: "Ils cassent au premier redesign, et ne disent pas si l'utilisateur a obtenu ce qu'il venait chercher.",
-      },
-      {
-        term: "Les réflexes du web sont transposés tels quels.",
-        text: "Clics, pages vues, sessions : sur mobile, on arrive par une notification, un widget ou un deeplink.",
+        title: "En faire un outil de décision",
+        text: "Le tracking se pense avant la première ligne de code et vit avec l'app. Il ne s'ajoute pas à la fin, feature par feature.",
       },
     ],
-    planTitle: "Un plan de mesure type",
-    planNote: "Des noms inventés, typiques d'un plan qui suit les écrans",
-    areaTitle: "La même app avec AREA",
-    areaNote:
-      "Les trois events du socle, puis ceux des mécaniques que l'app contient vraiment : une douzaine en tout.",
+  },
+  why: {
+    title: "Pourquoi AREA ? Parce qu'un même chiffre peut cacher deux réalités.",
+    text: [
+      "Une app de course à pied affiche 41 % de rétention à J7 : sept jours après l'installation, quatre nouveaux utilisateurs sur dix sont encore là.",
+      "Mais ce KPI compte les ouvertures de l'app, pas les courses. Moins de la moitié d'entre eux ont couru à nouveau.",
+    ],
+    answer:
+      "Avec AREA, la rétention ne compte que ceux qui refont l'action pour laquelle l'app existe : ici, courir. Elle affiche 17 %.",
+    example: {
+      title: "Une app de course à pied",
+      note: "Chiffres fictifs",
+      decisionLabel: "La décision",
+      decision: "« Les gens reviennent. On double le budget d'acquisition. »",
+      kpiLabel: "Le KPI qui la porte",
+      kpi: "Rétention à J7",
+      value: "41 %",
+      countLabel: "Ce qu'il compte vraiment",
+      countLead: "Sur 100 nouveaux utilisateurs, au septième jour :",
+      dots: "Cent points : 17 pleins, 24 vides, 59 éteints",
+      core: "ont couru à nouveau",
+      opened: "ont seulement rouvert l'app",
+      lost: "ne sont pas revenus",
+    },
+    trapsTitle: "Trois autres pièges courants sur mobile",
+    withArea: "Avec AREA :",
+    traps: {
+      onboarding: {
+        label: "Activation",
+        value: "78 %",
+        kpi: "d'activation",
+        read: "« L'onboarding convainc. »",
+        real: "Non : ils ont passé les écrans, mais 31 % seulement ont lancé une course.",
+        counted: "31 % ont couru",
+        extra: "47 % n'ont pas couru",
+        area: "l'activation se lit sur l'aha moment, quand l'utilisateur voit la valeur de l'app.",
+      },
+      renamed: {
+        label: "Engagement",
+        value: "−38 %",
+        kpi: "de courses en un mois",
+        read: "« Les utilisateurs décrochent. »",
+        real: "Non : la version 2.4 a renommé l'event, et le KPI suit l'ancien nom.",
+        notCounted: "run_saved, non compté",
+        chart:
+          "La courbe de workout_saved s'arrête à la version 2.4, celle de run_saved prend la suite au même niveau",
+        area: "un event déjà envoyé garde son nom.",
+      },
+      testData: {
+        label: "Activation au lancement",
+        value: "62 %",
+        kpi: "d'activation, sur 50 installations",
+        read: "« Le lancement prend. »",
+        real: "Pas encore : 20 installations sont celles de l'équipe. Sans elles, 37 %.",
+        counted: "11 vrais utilisateurs",
+        extra: "20 comptes de test",
+        area: "les données de test sont mises à part.",
+      },
+    },
+    checksTitle: "Trois questions avant de croire un KPI.",
+    checksLead:
+      "Dans ces quatre exemples, le calcul est juste. Ce sont les events, ou ce qu'on leur fait dire, qui trompent.",
+    checks: [
+      {
+        name: "Validité",
+        question: "Le KPI répond-il à la question ?",
+        text: "Il compte un résultat obtenu, pas une ouverture ni un écran passé.",
+      },
+      {
+        name: "Qualité",
+        question: "Ses events sont-ils bien envoyés ?",
+        text: "Ils partent de partout où l'action se fait, gardent leur nom et écartent les données de test.",
+      },
+      {
+        name: "Lisibilité",
+        question: "Sait-on ce qu'on peut en conclure ?",
+        text: "Chaque KPI de référence se lit avec son volume et un verdict : mesurable, partiel ou non mesurable.",
+      },
+    ],
+    limit:
+      "AREA ne vérifie pas chaque valeur envoyée par l'app. Il donne des KPI dont on connaît le sens.",
+  },
+  chain: {
+    title: "Objectif, KPI, event : tout se tient.",
+    lead: "Un event, c'est une action que l'app enregistre. Dans AREA, pas d'event sans KPI, et pas de KPI sans question. Un objectif ouvre plusieurs questions, et un même event sert à plusieurs KPI.",
+    down: "Le plan se conçoit de l'objectif vers l'event",
+    up: "Le résultat se lit de l'event vers l'objectif",
+    goalLabel: "Objectif",
+    goal: "Faire revenir les utilisateurs, longtemps, pour ce que l'app leur apporte.",
+    goalBack: "Investir dans l'acquisition ? Pas encore.",
+    questionLabel: "Question",
+    question: "Reviennent-ils faire ce pour quoi l'app existe ?",
+    questionNote: "Une des questions du pilier Rétention",
+    questionBack: "Un utilisateur sur six, à J7.",
+    kpiLabel: "KPI",
+    kpi: "Rétention cœur à J7",
+    kpiNote: "Part des nouveaux utilisateurs qui refont l'action cœur sept jours après leur premier lancement.",
+    kpiBack: "17 %, et on sait ce qu'il compte.",
+    eventLabel: "Event",
+    eventBack: "Envoyé à chaque course enregistrée.",
   },
   pillars: {
     title: "Quatre piliers pour piloter une app mobile.",
-    lead: "Les piliers sont les mêmes pour toutes les apps. Ce que chaque app définit, ce sont ses objectifs dans chacun d'eux : AREA propose pour chaque pilier un objectif type, la question qui en découle, le KPI de référence qui y répond et les events qui le calculent.",
-    goalLabel: "Objectif type",
+    lead: (total: number) =>
+      `Chaque pilier part d'un objectif, pose ses questions et y répond par ses KPI : ${total} au total. Son KPI de référence se lit en premier, les autres expliquent ce qui se passe.`,
+    reference: "KPI de référence",
+    others: (count: number) => (count === 1 ? "et 1 autre KPI" : `et ${count} autres KPI`),
     items: {
       activation: {
         name: "Activation",
-        goal: "Amener le plus de nouveaux utilisateurs possible jusqu'à la valeur de l'app, le plus vite possible.",
-        question: "Les nouveaux utilisateurs atteignent-ils le moment où l'app prouve sa valeur ?",
-        kpi: "Taux d'activation",
-        note: "",
+        goal: "Amener les nouveaux utilisateurs jusqu'à la valeur de l'app.",
+        questions: [
+          { question: "Combien perçoivent la valeur de l'app ?", kpi: "Taux d'activation" },
+          { question: "Combien de temps leur faut-il ?", kpi: "Time to Aha" },
+          { question: "À quelle étape de l'onboarding les perd-on ?", kpi: "Abandon par étape" },
+        ],
       },
       retention: {
         name: "Rétention",
-        goal: "Faire revenir les utilisateurs, longtemps, pour ce que l'app leur apporte.",
-        question: "Reviennent-ils faire ce pour quoi l'app existe ?",
-        kpi: "Rétention cœur",
-        note: "",
+        goal: "Les faire revenir, longtemps, pour ce que l'app leur apporte.",
+        questions: [
+          { question: "Combien reviennent à J1, J7 et J30 ?", kpi: "Rétention cœur" },
+          { question: "Par quels canaux reviennent-ils ?", kpi: "Retours par canal" },
+          {
+            question: "Ceux qui ont perçu la valeur reviennent-ils plus ?",
+            kpi: "Rétention des activés et des non activés",
+          },
+        ],
       },
       engagement: {
         name: "Engagement",
-        goal: "Faire de l'action cœur une habitude, et savoir quelles features créent de la valeur.",
-        question: "Quand ils sont là, utilisent-ils l'app pour ce qu'elle sait faire de mieux ?",
-        kpi: "Taux d'usage cœur",
-        note: "",
+        goal: "Faire de l'app une habitude, et savoir ce qui crée de la valeur.",
+        questions: [
+          { question: "Combien s'en servent pour ce qu'elle sait faire ?", kpi: "Taux d'usage cœur" },
+          { question: "À quelle fréquence ?", kpi: "Fréquence de l'action cœur" },
+          { question: "Quelles features sont vraiment utilisées ?", kpi: "Adoption d'une feature" },
+        ],
       },
       advocacy: {
         name: "Advocacy",
-        goal: "Faire des utilisateurs satisfaits un levier de croissance organique et d'amélioration du produit.",
-        question: "Sont-ils prêts à la recommander ?",
-        kpi: "Taux d'intention de recommandation",
-        note: "Se lit dès que l'app pose une question de satisfaction, un NPS ou propose une invitation. Toutes ne le font pas.",
+        goal: "Faire des utilisateurs satisfaits un levier de croissance.",
+        questions: [
+          {
+            question: "Combien se disent prêts à recommander l'app ?",
+            kpi: "Taux d'intention de recommandation",
+          },
+          { question: "Sont-ils satisfaits, et à quel moment ?", kpi: "Satisfaction déclarée" },
+          { question: "Les filleuls s'activent-ils ?", kpi: "Activation des filleuls" },
+        ],
       },
     },
-    chainTitle: "Pas un event sans raison d'être.",
-    chainLead:
-      "Un event existe parce qu'un KPI en a besoin, un KPI parce qu'il répond à une question, une question parce qu'un objectif en dépend. C'est l'approche Goal-Question-Metric, poussée jusqu'à l'event.",
-    down: "Se conçoit de l'objectif vers l'event",
-    up: "Se lit de l'event vers l'objectif",
-    chain: {
-      goalLabel: "Objectif",
-      goal: "Faire revenir les utilisateurs, longtemps, pour ce que l'app leur apporte.",
-      goalBack: "Objectif tenu, ou pas",
-      pillarLabel: "Pilier et question",
-      pillar: "Rétention",
-      pillarBack: "Question tranchée",
-      kpiLabel: "KPI de référence",
-      kpi: "Rétention cœur à J1, J7 et J30",
-      kpiBack: "28 % à J7",
-      eventLabel: "Event",
-      eventBack: "Envoyé par l'app, à chaque course",
-    },
-    chart: {
-      title: "Au bout de la chaîne, dans l'outil d'analytics de l'équipe",
-      note: "Données fictives",
-      kpi: "Rétention cœur, par cohorte",
-      activated: "Activés",
-      notActivated: "Non activés",
-      days: ["J0", "J1", "J7", "J14", "J30"],
-      label:
-        "Graphique fictif : la rétention cœur des utilisateurs activés reste autour de 40 % à J30, celle des non activés tombe sous 10 %",
-      caption:
-        "AREA s'assure que les bons events remontent, bien nommés, au bon moment. Le KPI, lui, se lit dans l'outil d'analytics ou de BI de l'équipe.",
-    },
+    beyondTitle: "Et au-delà, les questions propres à chaque app.",
+    beyond:
+      "Pourquoi ce formulaire est-il abandonné ? Cette nouvelle feature est-elle adoptée ? L'app ajoute ses objectifs, ses KPI et ses events sur la même base.",
   },
   mvt: {
-    layersTitle: "Peu d'events, bien choisis, suffisent pour décider.",
-    layersLead:
-      "Le Minimum Viable Tracking est le plus petit plan qui rend les piliers lisibles. Trois couches, dont deux identiques dans toutes les apps. Pas besoin de 300 events : la richesse vient des propriétés, des cohortes et du temps.",
+    title: "Le moins d'events possible, et rien d'inutile.",
+    lead: "Plus un plan est gros, moins l'équipe sait ce que ses chiffres comptent. Le Minimum Viable Tracking est le plus petit plan qui permet de lire les quatre piliers. Pour une app courante : une douzaine d'events, et plus d'une quinzaine de KPI.",
+    readMore: "Lire le Minimum Viable Tracking",
     foundations: "1. Fondations",
     foundationsNote: "Toutes les apps",
     foundationsText:
-      "L'identité, les propriétés communes, le consentement et la séparation des données de test.",
+      "Identité, propriétés communes, consentement et séparation des données de test.",
     core: "2. Socle",
-    coreNote: "Trois events obligatoires dans toute app",
+    coreNote: (events: number, kpis: number) => `${spell(events, true)} events, déjà ${spell(kpis)} KPI`,
     mechanics: "3. Mécaniques",
     mechanicsNote: "Selon l'app",
-    mechanicsText:
-      "Une mécanique, c'est une fonction que l'app a ou n'a pas : un onboarding, des notifications, une demande d'autorisation, un parrainage… Si l'app l'a, ses events entrent dans le plan.",
     mechanicNames: {
       onboarding: "Onboarding",
       permissions: "Autorisations",
       notifications: "Notifications",
       content_sharing: "Partage de contenu",
-      referral: "Invitation ou parrainage",
+      referral: "Parrainage",
       review_prompt: "Demande de note",
     },
     more: (count: number) => `et ${count} autres`,
-    readMore: "Lire le Minimum Viable Tracking",
-    fanTitle: "Rien qu'avec les trois events du socle",
-    fanLead: (kpis: number, pillars: number) =>
-      `Un exemple : ${spell(kpis)} KPI déjà calculables sur ${spell(pillars)} piliers, à découper ensuite par plateforme, offre ou version de l'app. Les mécaniques et les questions propres à l'app en ajoutent bien d'autres.`,
-    fanLabel: "Les trois events du socle et les KPI qu'ils calculent à eux seuls",
   },
   apply: {
     title: "Appliquer AREA, en six étapes.",
+    lead: "Avant la première ligne de code d'une app, pour auditer une app existante, ou à chaque nouvelle feature.",
     steps: [
       {
-        title: "Fixer les objectifs de l'app, pilier par pilier",
-        text: "En partant des objectifs types qu'AREA propose : chaque app écrit les siens, et c'est eux qui disent pourquoi un pilier compte.",
+        title: "Fixer les objectifs, pilier par pilier",
+        text: "En partant des objectifs types qu'AREA propose. Ce sont eux qui disent pourquoi un pilier compte.",
       },
       {
         title: "Définir l'action cœur, puis l'aha moment",
-        text: "L'action pour laquelle l'app existe, et le moment où un nouvel utilisateur en perçoit la valeur. L'aha moment reste une hypothèse à vérifier sur les données.",
+        text: "Ce pour quoi l'app existe, et le moment où un nouvel utilisateur en perçoit la valeur.",
       },
       {
         title: "En déduire les KPI",
-        text: "Les quatre KPI de référence d'abord, puis ceux des questions propres à l'app.",
+        text: "Le KPI de référence de chaque pilier d'abord, puis ceux des questions propres à l'app.",
       },
       {
         title: "Lister les mécaniques de l'app",
         text: "Onboarding, autorisations, notifications, partage, parrainage… Chacune apporte ses events.",
       },
       {
-        title: "Poser les Fondations et implémenter le Minimum Viable Tracking",
-        text: "Identité, propriétés communes, consentement, puis les events, selon les conventions de nommage.",
+        title: "Implémenter le Minimum Viable Tracking",
+        text: "Les Fondations d'abord, puis les events, selon les conventions de nommage.",
       },
       {
         title: "Vérifier que chaque KPI est mesurable",
-        text: "Mesurable, partiel ou non mesurable : AREA dit si les bons events remontent. La lecture se fait ensuite dans l'outil d'analytics ou de BI de l'équipe. Jamais d'event sans question.",
+        text: "Mesurable, partiel ou non mesurable : le verdict dit si les bons events remontent, et quoi corriger d'abord.",
       },
     ],
   },
   compare: {
     title: "AREA, AARRR, HEART : trois frameworks, trois usages.",
-    lead: "AARRR (les « pirate metrics » de Dave McClure) et HEART (Google) sont les deux frameworks les plus cités pour mesurer un produit. Ils disent quoi mesurer, pas quels events envoyer : chaque équipe construit son plan de mesure. AREA va jusqu'aux events, avec une structure commune à toutes les apps mobiles.",
+    lead: "AARRR et HEART disent quoi mesurer, pas quels events envoyer : chaque équipe construit son plan de mesure. AREA va jusqu'aux events, avec une structure commune à toutes les apps mobiles.",
     criterion: "Critère",
     rows: [
       {
@@ -219,13 +323,13 @@ export const fr = {
         label: "De l'objectif aux events",
         aarrr: "Par un plan de mesure, à construire pour chaque projet",
         heart: "Par un plan de mesure, à construire pour chaque produit ou feature",
-        area: "Intégré au framework : une base commune de KPI et d'events, la même pour toutes les apps mobiles",
+        area: "Intégré au framework : une base commune de KPI et d'events",
       },
       {
         label: "Acquisition et revenu",
         aarrr: "Au cœur du modèle",
         heart: "Adoption seulement",
-        area: "Hors des piliers. Les parcours propres au modèle économique (la monétisation, par exemple) arrivent dans une prochaine version",
+        area: "Hors des piliers. Les parcours propres au modèle économique arrivent dans une prochaine version",
       },
       {
         label: "Pensé pour le mobile",
@@ -250,18 +354,14 @@ export const fr = {
     productLink: "Lire la spec",
     studioTitle: "Pour les studios et les agences",
     studioText:
-      "Le même plan de tracking dans toutes les apps du portefeuille : des KPI qui portent le même nom et la même définition d'une app à l'autre, et un registre versionné qui dit quelle version chaque app suit. Le plan ne se réécrit plus à chaque client. Une nouvelle version n'oblige jamais à renommer un event déjà envoyé : l'historique des KPI reste entier.",
-    studioLink: "Voir comment AREA est versionné",
+      "Des KPI qui portent le même nom et la même définition d'une app à l'autre. Une nouvelle version n'oblige jamais à renommer un event déjà envoyé.",
+    studioLink: "Voir les versions",
     studioAnchor: "stabilité-et-versions",
     devTitle: "Pour les développeurs",
+    devName: "area-core",
     devText:
-      "L'outillage pour appliquer AREA dans le code arrive, en open source.",
-    next: {
-      name: "area-core",
-      status: " (en préparation) :",
-      text: "une boîte à outils open source (Apache 2.0) qui applique AREA au repo d'une app React Native ou Expo, en local, avec l'agent de code du développeur : checks déterministes (conventions de nommage, Minimum Viable Tracking et son score), skills d'audit et de recommandations, et un serveur MCP qui sert le framework aux agents de code.",
-    },
-    star: "Suivre le repo sur GitHub",
+      "(en préparation) appliquera AREA au repo d'une app React Native ou Expo, en local, avec l'agent de code du développeur : des checks déterministes, des skills d'audit et un serveur MCP. Open source, sous licence Apache 2.0.",
+    devLink: "Suivre sur GitHub",
   },
   footer: {
     license: "texte sous licence CC BY 4.0, registre sous CC0 1.0, par",
@@ -283,6 +383,6 @@ export const fr = {
     title: "Page introuvable",
     back: "Retour à l'accueil",
   },
-};
+});
 
 export type Dictionary = typeof fr;

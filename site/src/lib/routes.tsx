@@ -34,9 +34,41 @@ function languageMetadata(route: string): Metadata["alternates"] {
   };
 }
 
-export function homeMetadata(lang: Lang): Metadata {
+/**
+ * Metadata of one page, with the Open Graph and Twitter tags that link previews read (Teams, Slack,
+ * LinkedIn). The share images are static files of `public/`, 1200 × 630: an `opengraph-image.tsx`
+ * would be exported without an extension, which GitHub Pages does not serve as an image. Their
+ * content is centered because Teams crops the preview to an almost square thumbnail.
+ */
+function pageMetadata(lang: Lang, route: string, title: string): Metadata {
   const dict = dictionaries[lang];
-  return { title: dict.meta.title, description: dict.meta.description, alternates: languageMetadata("") };
+  const { description } = dict.meta;
+  const image = {
+    url: `${BASE_PATH}/og-${lang}.png`,
+    type: "image/png",
+    width: 1200,
+    height: 630,
+    alt: `AREA — ${dict.hero.title}`,
+  };
+  return {
+    title,
+    description,
+    alternates: languageMetadata(route),
+    openGraph: {
+      type: "website",
+      siteName: dict.meta.title,
+      title,
+      description,
+      url: `${BASE_PATH}${sitePath(lang, route)}`,
+      locale: lang === "fr" ? "fr_FR" : "en_US",
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+  };
+}
+
+export function homeMetadata(lang: Lang): Metadata {
+  return pageMetadata(lang, "", dictionaries[lang].meta.title);
 }
 
 /**
@@ -65,12 +97,7 @@ export function docParams(): { slug: string[] }[] {
 export function docMetadata(lang: Lang, slug: string[]): Metadata {
   const page = pageByRoute(slug.join("/"));
   if (!page) return {};
-  const dict = dictionaries[lang];
-  return {
-    title: `${docTitle(page, lang)} — ${dict.meta.title}`,
-    description: dict.meta.description,
-    alternates: languageMetadata(page.route),
-  };
+  return pageMetadata(lang, page.route, `${docTitle(page, lang)} — ${dictionaries[lang].meta.title}`);
 }
 
 export function DocRoute({ lang, slug }: { lang: Lang; slug: string[] }) {
