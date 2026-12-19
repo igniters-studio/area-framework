@@ -1,10 +1,10 @@
-<p align="center"><img src=".github/assets/header-en.svg" alt="AREA: an app’s usage is its most underused growth lever. The four pillars with a reference KPI each, by igniters." width="100%"></p>
+<p align="center"><img src=".github/assets/header-en.svg" alt="AREA: the framework for measuring how a mobile app is used. The four pillars, each with its goal and its questions, by igniters." width="100%"></p>
 
 # AREA Framework
 
-**An app's usage is its most underused growth lever.**
+**The framework for measuring how a mobile app is used.**
 
-AREA tells you what to track and why: four pillars to steer any mobile app, a reference KPI for each, and the events that make them readable. Then everything else the app wants to know.
+AREA starts from the team's goals. From them come the questions to ask, the KPIs that answer them, and the actions the app has to record to compute them: the events. One base shared by every mobile app, which each app completes with its own questions.
 
 `v0.3.1` · Text [CC BY 4.0](LICENSE), registry [CC0 1.0](registry/LICENSE) · English · [Français](README.fr.md)
 
@@ -16,6 +16,12 @@ flowchart LR
 No event without a reason to exist: an event exists because a KPI needs it, a KPI because it answers a question, a question because a goal depends on it. It is the [Goal-Question-Metric](https://en.wikipedia.org/wiki/GQM) approach, taken all the way down to the event. The plan is designed from the goal down to the event, and read from the event back up to the goal.
 
 ## Why AREA
+
+An app's usage is its most underused growth lever. Measured well, it tells you whether a feature works, what users really do and where they drop off. You still need to know what to track, and why, from the start. That is the stance AREA takes.
+
+One figure can hide two realities. A running app shows 41% retention at D7 (illustrative figures): seven days after installing it, four new users in ten are still there. But this KPI counts app opens, not runs: fewer than half of them went for another run. With AREA, retention only counts the users who repeat the action the app exists for. Here, running: it shows 17%.
+
+Before trusting a KPI, AREA asks three questions: does it answer the question asked (validity), are its events sent properly (quality), and do you know what you can conclude from it (readability)?
 
 Many mobile apps track a lot and learn little. Events pile up with each feature, the usual frameworks stop before they reach events, and event specs say what to send without saying why. The details are in the [manifesto](spec/manifesto.md).
 

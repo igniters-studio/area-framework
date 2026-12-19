@@ -7,6 +7,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- **Link previews** (website): a link to the site shared on Teams, Slack or LinkedIn now shows an
+  image, with the title and description of the page, in French and in English.
+
+### Changed
+
+- **Home page of the website, reorganized** around one idea: a figure is only worth what it counts.
+  It first says what AREA is, then why an app's usage is its most underused growth lever, then
+  shows a retention KPI that counts app opens instead of the core action, three other common traps
+  (the end of onboarding taken for activation, a renamed event, test data mixed with real users)
+  and the three questions to ask a KPI: validity, quality, readability. The goal, question, KPI and
+  event chain becomes a section of its own, each pillar shows several of its questions and KPIs,
+  with the number of KPIs read from the registry, and the comparison with AARRR and HEART moves
+  to the end. The motion of the page is kept, and still respects reduced motion.
+- **README introduction and header image** aligned with the new home page: what AREA is first, then
+  the retention example and the three questions to ask a KPI. The image shows the goal and the
+  questions of each pillar, no longer a single figure.
+
 ## [0.3.1] - 2026-12-04
 
 ### Changed
