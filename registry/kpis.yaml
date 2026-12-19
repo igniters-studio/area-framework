@@ -176,10 +176,10 @@ kpis:
     pillar: advocacy
     reference: true
     name: Recommendation rate
-    definition: Share of activated users who start sharing the app at least once within 30 days of their first aha_moment_reached.
+    definition: Share of activated users who start sharing the app at least once within N days of their first aha_moment_reached.
     cohort: activated_users
-    numerator: { event: invite_shared, min_count: 1, within_days: 30 }
-    window: { days: 30, from: first aha_moment_reached, notes: "Longer for an occasional app. Once chosen, it is recorded in the tracking plan; changing it starts a new series, never compared with the previous one." }
+    numerator: { event: invite_shared, min_count: 1, within_days: N }
+    window: { name: N, default_days: 30, from: first aha_moment_reached, notes: "Longer for an occasional app. Once chosen, it is recorded in the tracking plan; changing it starts a new series, never compared with the previous one." }
     volume: Number of activated users of the cohort who started sharing the app in the window.
     notes: >-
       Read once every user of the cohort has had the whole window, 37 days after the first launch with the default windows.
@@ -276,7 +276,7 @@ kpis:
   - id: referred_per_referrer
     pillar: advocacy
     name: Referred users per referrer
-    definition: Users who apply a referral code over users who started sharing the app at least once (invite_shared), on the same rolling 30-day window. Indicative, a share and the code that follows may fall in two windows, and a share without a referral code or link counts in the denominator too, which lowers the figure.
+    definition: Users who apply a referral code over users who started sharing the app at least once (invite_shared), on the same rolling 30-day window. Indicative, a share and the code that follows may fall in two windows, a share without a referral code or link counts in the denominator too, which lowers the figure, and a referral code carried by shared content (content_shared) counts in the numerator only, which raises it.
     window: { rolling_days: 30 }
     inputs: [invite_shared, referral_code_applied]
     requires_mechanics: { any_of: [referral] }

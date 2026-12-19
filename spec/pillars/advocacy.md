@@ -20,9 +20,9 @@ The other signals are optional and have their own KPIs, depending on what the ap
 
 | App | How a user shares the app |
 |---|---|
-| Running | Invites a friend to a challenge |
+| Running | Invites a friend to a challenge, with a link to the app |
 | Budgeting | Sends the link to the app to a friend |
-| Meditation | Invites someone close to meditate with them |
+| Meditation | Invites someone close to meditate with them, with a link to the app |
 | Note-taking | Taps "Share the app" in the settings |
 | E-commerce | Refers a friend |
 
@@ -32,11 +32,11 @@ The pillar applies to every app, and every app can measure it: a "Share the app"
 
 | | |
 |---|---|
-| **Definition** | Share of activated users who start sharing the app at least once within 30 days of their aha moment |
+| **Definition** | Share of activated users who start sharing the app at least once within N days of their aha moment |
 | **Cohort** | Activated users: the new users of the period who reach the [aha moment](activation.md#the-aha-moment) within the activation window |
-| **Numerator** | Users of the cohort who emit at least one `invite_shared` within 30 days of their first `aha_moment_reached` |
-| **Window** | 30 days by default. An occasional app can lengthen it. Once chosen, it is recorded in the tracking plan. Changing it starts a new series, never compared with the previous one |
-| **Reading point** | When every user of the cohort has had their 30 days: 37 days after the first launch with a 7-day activation window |
+| **Numerator** | Users of the cohort who emit at least one `invite_shared` within N days of their first `aha_moment_reached` |
+| **Window N** | 30 days by default. An occasional app can lengthen it. Once chosen, it is recorded in the tracking plan. Changing it starts a new series, never compared with the previous one |
+| **Reading point** | When every user of the cohort has had their N days: 37 days after the first launch with the default windows (7 days to activate, then 30) |
 | **Unit** | Distinct users |
 | **Volume** | The number of activated users of the cohort who started sharing the app in the window |
 
@@ -85,9 +85,10 @@ These KPIs complete the reference KPI, and none of them replaces it. Except the 
 
 | The user… | Event |
 |---|---|
-| Shares the app: a link to its store page, an invitation to join the app or a challenge, their referral link | `invite_shared` |
+| Shares the app: a link to its store page, an invitation to join the app, their referral link | `invite_shared` |
 | Sends content for someone to see, even when its link carries their referral code | `content_shared` |
-| Gives someone access to a shared space in the app, such as a list filled in together | `feature_used`: it is a feature, not a recommendation |
+| Invites someone to a shared space or a challenge, with a link that also invites them to install the app | `invite_shared`: the link brings the app to someone who may not have it |
+| Gives access to a shared space or a challenge in any other way, such as adding a user of the app to a list filled in together | `feature_used`: it is a feature, not a recommendation |
 | Exports their own data, such as a backup or an account export, even through the share sheet | None of these: they are retrieving their data, not showing it to someone |
 
 One share sends only one of these events.
@@ -148,7 +149,7 @@ A code typed by hand can be measured without any attribution tool. A referral li
 | KPI | Definition |
 |---|---|
 | **Referral link conversion** | Share of users who emit `referral_link_opened` and then `referral_code_applied` within the following 30 days, read at D7 and D30 counted from `referral_link_opened`. The gap between D7 and D30 says whether a reminder to the referred user is worth it |
-| **Referred users per referrer** | Number of users whose referral is attached to their account (`referral_code_applied`), over the number of users who started sharing the app at least once (`invite_shared`), on the same rolling 30-day window. Indicative: a share and the code that follows may fall in two windows, and a share without a referral code or link counts too, which lowers the figure |
+| **Referred users per referrer** | Number of users whose referral is attached to their account (`referral_code_applied`), over the number of users who started sharing the app at least once (`invite_shared`), on the same rolling 30-day window. Indicative: a share and the code that follows may fall in two windows, a share without a referral code or link counts too, which lowers the figure, and a code carried by shared content (`content_shared`) counts the referred user without their referrer, which raises it |
 | **Activation of referred users** | Activation rate of referred users, compared with that of the other new users of the same period. As always, it is a correlation: a referred user often arrives with a recommendation that already motivates them |
 | **Rewarded referrers** | Number of distinct referrers who receive a reward for a referral in the period |
 

@@ -22,9 +22,9 @@ Les autres signaux sont optionnels et ont leurs propres KPI, selon ce que l'app 
 
 | App | Comment un utilisateur partage l'app |
 |---|---|
-| Course à pied | Invite un ami à un défi |
+| Course à pied | Invite un ami à un défi, avec un lien vers l'app |
 | Budget | Envoie le lien de l'app à un ami |
-| Méditation | Invite un proche à méditer avec lui |
+| Méditation | Invite un proche à méditer avec lui, avec un lien vers l'app |
 | Prise de notes | Touche « Partager l'app » dans les réglages |
 | E-commerce | Parraine un ami |
 
@@ -34,11 +34,11 @@ Le pilier vaut pour toutes les apps, et toutes peuvent le mesurer : un bouton «
 
 | | |
 |---|---|
-| **Définition** | Part des utilisateurs activés qui lancent au moins une fois un partage de l'app dans les 30 jours qui suivent leur aha moment |
+| **Définition** | Part des utilisateurs activés qui lancent au moins une fois un partage de l'app dans les N jours qui suivent leur aha moment |
 | **Cohorte** | Utilisateurs activés : les nouveaux utilisateurs de la période qui atteignent l'[aha moment](activation.md#laha-moment) dans la fenêtre d'activation |
-| **Numérateur** | Utilisateurs de la cohorte qui émettent au moins un `invite_shared` dans les 30 jours suivant leur premier `aha_moment_reached` |
-| **Fenêtre** | 30 jours par défaut. Une app occasionnelle peut l'allonger. Une fois choisie, elle est notée dans le plan de tracking. La changer ouvre une nouvelle série, qui ne se compare pas à l'ancienne |
-| **Point de lecture** | Quand chaque utilisateur de la cohorte a eu ses 30 jours : 37 jours après le premier lancement avec une fenêtre d'activation de 7 jours |
+| **Numérateur** | Utilisateurs de la cohorte qui émettent au moins un `invite_shared` dans les N jours suivant leur premier `aha_moment_reached` |
+| **Fenêtre N** | 30 jours par défaut. Une app occasionnelle peut l'allonger. Une fois choisie, elle est notée dans le plan de tracking. La changer ouvre une nouvelle série, qui ne se compare pas à l'ancienne |
+| **Point de lecture** | Quand chaque utilisateur de la cohorte a eu ses N jours : 37 jours après le premier lancement avec les fenêtres par défaut (7 jours pour s'activer, puis 30) |
 | **Unité** | Des utilisateurs distincts |
 | **Volume** | Le nombre d'utilisateurs activés de la cohorte qui ont lancé un partage de l'app dans la fenêtre |
 
@@ -87,9 +87,10 @@ Ces KPI complètent le KPI de référence, et aucun ne le remplace. Sauf le prem
 
 | L'utilisateur… | Event |
 |---|---|
-| Partage l'app : un lien vers sa fiche store, une invitation à rejoindre l'app ou un défi, son lien de parrainage | `invite_shared` |
+| Partage l'app : un lien vers sa fiche store, une invitation à rejoindre l'app, son lien de parrainage | `invite_shared` |
 | Envoie un contenu pour que quelqu'un le voie, même si le lien porte son code de parrainage | `content_shared` |
-| Donne accès à un espace commun dans l'app, comme une liste remplie à deux | `feature_used` : c'est une feature, pas une recommandation |
+| Invite quelqu'un dans un espace commun ou à un défi, par un lien qui l'invite aussi à installer l'app | `invite_shared` : le lien fait connaître l'app à quelqu'un qui ne l'a peut-être pas |
+| Donne accès à un espace commun ou à un défi d'une autre façon, comme ajouter un utilisateur de l'app à une liste remplie à deux | `feature_used` : c'est une feature, pas une recommandation |
 | Exporte ses propres données, comme une sauvegarde ou un export de compte, même par la feuille de partage | Aucun de ceux-ci : il récupère ses données, il ne les montre à personne |
 
 Un partage n'envoie qu'un seul de ces events.
@@ -150,7 +151,7 @@ Un code saisi à la main se mesure sans aucun outil d'attribution. Un lien de pa
 | KPI | Définition |
 |---|---|
 | **Conversion des liens de parrainage** | Part des utilisateurs qui émettent `referral_link_opened` puis `referral_code_applied` dans les 30 jours qui suivent, lue à J7 et J30 comptés depuis `referral_link_opened`. L'écart entre J7 et J30 dit si une relance au filleul vaut le coup |
-| **Filleuls par parrain** | Nombre d'utilisateurs dont le parrainage est rattaché au compte (`referral_code_applied`), rapporté au nombre d'utilisateurs qui ont lancé au moins un partage de l'app (`invite_shared`), sur une même période glissante de 30 jours. Indicatif : un partage et le code qui le suit peuvent tomber sur deux périodes, et un partage sans code ni lien de parrainage compte aussi, ce qui fait baisser le chiffre |
+| **Filleuls par parrain** | Nombre d'utilisateurs dont le parrainage est rattaché au compte (`referral_code_applied`), rapporté au nombre d'utilisateurs qui ont lancé au moins un partage de l'app (`invite_shared`), sur une même période glissante de 30 jours. Indicatif : un partage et le code qui le suit peuvent tomber sur deux périodes, un partage sans code ni lien de parrainage compte aussi, ce qui fait baisser le chiffre, et un code porté par un contenu partagé (`content_shared`) compte le filleul sans son parrain, ce qui le fait monter |
 | **Activation des filleuls** | Taux d'activation des utilisateurs parrainés, comparé à celui des autres nouveaux utilisateurs de la même période. Comme toujours, c'est une corrélation : un filleul arrive souvent avec une recommandation qui le motive déjà |
 | **Parrains récompensés** | Nombre de parrains distincts qui reçoivent une récompense pour un parrainage dans la période |
 

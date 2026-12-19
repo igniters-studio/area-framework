@@ -14,9 +14,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   referral program. It sends `invite_shared`, whose definition now names this case. The three core
   events do not change.
 - **Which event for which share** (Advocacy): sharing the app sends `invite_shared`; content sent
-  for someone to see sends `content_shared`, even when its link carries a referral code. Giving
-  access to a shared space in the app, such as a list filled in together, is a feature
-  (`feature_used`), and exporting one's own data is neither.
+  for someone to see sends `content_shared`, even when its link carries a referral code. Inviting
+  someone to a shared space or a challenge sends `invite_shared` when the link also invites them to
+  install the app; otherwise it is a feature (`feature_used`). Exporting one's own data is none of
+  these.
 - **App share rate** (`app_share_rate`, Advocacy): share of active users who share the app in the
   month. It covers the long-standing users the recommendation rate leaves out.
 - **Link previews** (website): a link to the site shared on Teams, Slack or LinkedIn now shows an
@@ -26,16 +27,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - **The reference KPI of Advocacy is now the recommendation rate** (breaking): `recommendation_rate`
   replaces `advocacy_intent_rate`. It counts one gesture, the user sharing the app itself
-  (`invite_shared`), among activated users, within 30 days of their aha moment. Positive
-  satisfaction answers and NPS scores of 9 or 10 leave it and keep their own KPIs. An app that only
-  has a satisfaction question or an NPS goes from measurable to not measurable until it lets users
-  share it. No event is renamed. An app that already read the former KPI starts a new series.
+  (`invite_shared`), among activated users, within N days of their aha moment (30 by default, longer
+  for an occasional app). Positive satisfaction answers and NPS scores of 9 or 10 leave it and keep
+  their own KPIs. An app that only has a satisfaction question or an NPS goes from measurable to not
+  measurable until it lets users share it. No event is renamed. An app that already read the former
+  KPI starts a new series.
 - **Verdicts of Advocacy** aligned with the other pillars: they now also require the aha moment,
   `app_opened` with `is_first_launch` and the Foundations.
 - **The share rate becomes the content share rate** (breaking): `content_share_rate` replaces
   `share_rate`, with the same calculation.
-- **Referred users per referrer** (Advocacy): its definition now says that a share of the app without
-  a referral code or link counts in the denominator too, which lowers the figure.
+- **Referred users per referrer** (Advocacy): its definition now says what skews it: a share of the
+  app without a referral code or link lowers the figure, and a code carried by shared content raises
+  it.
 - **Example of a typical app** (Minimum Viable Tracking): it now has a "Share the app" button, and
   thirteen events.
 - **Home page of the website, reorganized** around one idea: a figure is only worth what it counts.
