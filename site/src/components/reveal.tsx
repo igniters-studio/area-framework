@@ -21,7 +21,9 @@ export function Reveal() {
           }
         }
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.15 },
+      // No share of the block to reach: 15% of a tall one (the pillars in one column) can exceed a
+      // short or zoomed window, which would leave it hidden.
+      { rootMargin: "0px 0px -15% 0px", threshold: 0 },
     );
     root.classList.add("reveal-ready");
     targets.forEach((target) => observer.observe(target));
