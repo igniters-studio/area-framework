@@ -4,7 +4,7 @@
 # pillar: the pillar the event mainly serves; omitted for app_opened, which serves every pillar, and for foundations events.
 # role: core events are roles. An existing app keeps the event names it already sends: its legacy list (naming.yaml, legacy_events) says which AREA entry each one fills.
 # properties: required ones are always sent; optional ones only when their condition holds. Values are in properties.yaml.
-area_version: 0.3.1
+area_version: 0.4.0
 
 events:
   # ── Core ───────────────────────────────────────────────
@@ -167,7 +167,7 @@ events:
     pillar: advocacy
     layer: mechanic
     mechanic: referral
-    when: The user starts sharing an invitation or their referral link. Sent when the share starts (share sheet opened, link copied, in-app share sent), on every platform. Whether the share went through is never known.
+    when: The user starts sharing the app itself, with a link to the app or its store page, an invitation or their referral link. An invitation to a shared space or a challenge counts when its link also invites the person to install the app; otherwise it is a feature (feature_used). Sent when the share starts (share sheet opened, link copied, in-app share sent), on every platform. Whether the share went through is never known.
     properties:
       required: [share_method]
     stability: development
@@ -194,7 +194,7 @@ events:
     pillar: advocacy
     layer: mechanic
     mechanic: content_sharing
-    when: The user starts sharing content from the app. Sent when the share starts (share sheet opened, link copied, in-app share sent), on every platform. Whether the share went through is never known.
+    when: The user starts sharing content from the app. Sent when the share starts (share sheet opened, link copied, in-app share sent), on every platform. Whether the share went through is never known. Content sent for someone to see, even when its link carries a referral code (never invite_shared as well). Giving access to a shared space in the app, such as a list filled in together, is never content_shared. It sends invite_shared when the link also invites the person to install the app, feature_used otherwise. Exporting one's own data (a backup, an account export) is not a share.
     properties:
       required: [content_type, share_method]
     stability: development

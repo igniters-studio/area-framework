@@ -225,7 +225,7 @@ export const en: Dictionary = {
         name: "Advocacy",
         goal: "Turn satisfied users into a growth lever.",
         questions: [
-          { question: "How many say they are ready to recommend the app?", kpi: "Advocacy intent rate" },
+          { question: "How many recommend the app once they see its value?", kpi: "Recommendation rate" },
           { question: "Are they satisfied, and when?", kpi: "Declared satisfaction" },
           { question: "Do referred users activate?", kpi: "Activation of referred users" },
         ],

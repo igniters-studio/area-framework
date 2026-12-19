@@ -20,7 +20,7 @@ This choice differs from the [Segment spec](https://www.twilio.com/docs/segment/
 | `permission_granted` + `permission_type: "camera"` | `camera_permission_granted` | The value goes in a property, otherwise each new permission creates an event |
 | `request_submitted` + `screen_name: "home"` | `home_request_button_tapped` | The screen it came from is context, not an event |
 
-An interaction becomes an event only when it is itself what the KPI measures. Advocacy is such a case: the app cannot see whether the user actually recommended the app, so the invitation started (`invite_shared`) is what is measured, without knowing whether it went through.
+An interaction becomes an event only when it is itself what the KPI measures. Advocacy is such a case: the app cannot see whether the user actually recommended the app, so the share of the app started (`invite_shared`) is what is measured, without knowing whether it went through.
 
 **A shared verb vocabulary.** The same verb has the same meaning everywhere. A new verb enters the vocabulary only with a meaning that overlaps none of the others. This closed vocabulary applies to event names. Property values do not follow this verb vocabulary, as with `roadmap_voted`.
 

@@ -244,8 +244,8 @@ export const fr = typeset({
         goal: "Faire des utilisateurs satisfaits un levier de croissance.",
         questions: [
           {
-            question: "Combien se disent prêts à recommander l'app ?",
-            kpi: "Taux d'intention de recommandation",
+            question: "Combien recommandent l'app après en avoir perçu la valeur ?",
+            kpi: "Taux de recommandation",
           },
           { question: "Sont-ils satisfaits, et à quel moment ?", kpi: "Satisfaction déclarée" },
           { question: "Les filleuls s'activent-ils ?", kpi: "Activation des filleuls" },

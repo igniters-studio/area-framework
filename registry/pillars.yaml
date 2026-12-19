@@ -1,7 +1,7 @@
 # AREA Framework — pillars
 # License: CC0 1.0 (registry). The prose of the spec is under CC BY 4.0.
 # business_goal is an example: each app writes its own goal for each pillar in its tracking plan.
-area_version: 0.3.1
+area_version: 0.4.0
 
 pillars:
   - id: activation
@@ -29,5 +29,5 @@ pillars:
     name: Advocacy
     question: Are they willing to recommend it?
     business_goal_example: Turn satisfied users into a lever for organic growth and product improvement.
-    reference_kpi: advocacy_intent_rate
+    reference_kpi: recommendation_rate
     stability: development

@@ -1,6 +1,6 @@
 # Minimum Viable Tracking
 
-*Traduction de v0.3.1. La version anglaise fait référence : [English](../mvt.md).*
+*Traduction de v0.4.0. La version anglaise fait référence : [English](../mvt.md).*
 
 Le Minimum Viable Tracking est le tracking qu'AREA attend de toute app pour lire ses quatre piliers. Il se construit en trois couches : les Fondations, un socle d'events commun à toutes les apps, et les events des mécaniques que l'app contient. Pour une app courante, il compte une douzaine d'events, et il en tire plus d'une quinzaine de KPI.
 
@@ -53,7 +53,7 @@ Les mécaniques ajoutent leurs propres KPI : complétion de l'onboarding, abando
 | `entry_point` | Ce qui a amené l'app au premier plan : `icon`, `notification`, `link`, `widget`, `shortcut`, `other` |
 | `is_first_launch` | `true` seulement pour le premier `app_opened` envoyé après l'installation. Il reste vrai tant que cet event n'a pas pu partir, par exemple avant le consentement. Quand le consentement est donné, l'app envoie aussitôt ce `app_opened`, avant `analytics_consent_granted` |
 
-Ces trois events sont les seuls dont dépendent les KPI de référence des piliers, à une exception près : l'Advocacy demande au moins une question de satisfaction, un NPS ou une invitation.
+Ces trois events sont les seuls dont dépendent les KPI de référence des piliers, à une exception près : celui de l'Advocacy part de l'aha moment, puis compte `invite_shared`, envoyé quand un utilisateur partage l'app (voir [les mécaniques](#les-mécaniques)).
 
 **Les utilisateurs actifs** d'une période sont ceux qui émettent au moins un `app_opened` ou un `core_action_completed`. Le second compte parce que l'action cœur peut se faire sans ouvrir l'app, depuis un widget, une action de notification ou une extension.
 
@@ -78,7 +78,7 @@ Le jour où une version de l'app introduit AREA, ses utilisateurs ne sont pas no
 Ses events existants gardent leur nom. Avant la bascule, l'app écrit une fois sa **liste des events hérités** : `.area/legacy.yaml`, dans son repo et versionné avec lui. Pour chaque event qu'elle envoie déjà, la liste donne l'entrée AREA qu'il remplit, et la correspondance de ses propriétés et de leurs valeurs quand les noms diffèrent :
 
 ```yaml
-area_version: 0.3.1      # la version d'AREA que l'app suit à l'adoption
+area_version: 0.4.0      # la version d'AREA que l'app suit à l'adoption
 adopted_at: 2026-12-01   # le jour où la liste se ferme
 events:
   workout_saved:                       # le nom que l'app envoie déjà
@@ -111,6 +111,8 @@ Un KPI bien tracé peut encore être mal lu. Ces règles valent pour tous les pi
 
 Ces events ne sont pas facultatifs : ils deviennent obligatoires dès que la mécanique existe dans l'app. Une app qui demande des autorisations doit tracer les accords et les refus, une app qui envoie des notifications doit tracer leur ouverture.
 
+**Une mécanique est attendue dans toute app : le partage de l'app.** Sans elle, le KPI de référence de l'Advocacy ne se mesure pas. Un bouton « Partager l'app », qui envoie le lien de la fiche store, suffit : il ne demande aucun programme de parrainage.
+
 | Mécanique | Events | Pilier |
 |---|---|---|
 | Consentement requis | `analytics_consent_granted` | Fondations |
@@ -123,7 +125,7 @@ Ces events ne sont pas facultatifs : ils deviennent obligatoires dès que la mé
 | Question de satisfaction | `satisfaction_prompt_answered` | Advocacy |
 | NPS | `nps_answered` | Advocacy |
 | Demande de note | `review_prompt_triggered` | Advocacy |
-| Invitation ou parrainage | `invite_shared`, `referral_code_applied` si l'app a un parrainage, `referral_link_opened` si elle a des liens de parrainage | Advocacy |
+| Partage de l'app, invitation ou parrainage | `invite_shared`, `referral_code_applied` si l'app a un parrainage, `referral_link_opened` si elle a des liens de parrainage | Advocacy |
 | Partage de contenu | `content_shared` | Advocacy |
 | Co-création | `co_creation_contributed` | Advocacy |
 | Récompenses | `reward_received` | Advocacy |
@@ -132,7 +134,7 @@ Le détail de chaque event et de ses propriétés est dans la page de son pilier
 
 ## Un exemple : une app courante
 
-Une app avec un onboarding en plusieurs étapes, des autorisations, des notifications, quelques features au-delà de l'action cœur, une question de satisfaction et une demande de note :
+Une app avec un onboarding en plusieurs étapes, des autorisations, des notifications, quelques features au-delà de l'action cœur, un bouton « Partager l'app », une question de satisfaction et une demande de note :
 
 | Couche | Events |
 |---|---|
@@ -141,9 +143,9 @@ Une app avec un onboarding en plusieurs étapes, des autorisations, des notifica
 | Autorisations | `permission_granted`, `permission_denied` |
 | Features | `feature_used` |
 | Notifications | `notification_opened` |
-| Advocacy | `satisfaction_prompt_answered`, `review_prompt_triggered` |
+| Advocacy | `invite_shared`, `satisfaction_prompt_answered`, `review_prompt_triggered` |
 
-Douze events, avec les Fondations en dessous. Ils suffisent à lire les quatre piliers, à découper chaque KPI par plateforme, version et palier d'offre, et à répondre aux questions ci-dessous.
+Treize events, avec les Fondations en dessous. Ils suffisent à lire les quatre piliers, à découper chaque KPI par plateforme, version et palier d'offre, et à répondre aux questions ci-dessous.
 
 ## Ce que le Minimum Viable Tracking permet de répondre
 
@@ -151,7 +153,7 @@ Douze events, avec les Fondations en dessous. Ils suffisent à lire les quatre p
 - Parmi ceux qui viennent, combien se servent de l'app pour ce qu'elle sait faire, et à quel rythme ?
 - Combien reviennent la refaire, et par quel canal ?
 - Les utilisateurs arrivés sur la dernière version s'activent-ils mieux que ceux de la précédente ? Les payants se comportent-ils autrement que les gratuits ?
-- Quelle part de mes utilisateurs se dit prête à recommander l'app ?
+- Parmi ceux qui ont perçu la valeur de l'app, combien la recommandent ?
 
 ## Ce que contient le plan de tracking
 
@@ -165,7 +167,7 @@ Le plan de tracking est le document de l'app qui dit ce qu'elle trace et pourquo
 - **Les mécaniques présentes dans l'app**, donc les events qui deviennent obligatoires.
 - **Les listes fermées propres à l'app** : `feature_name`, `screen_name`, `step_name`, `content_type`.
 - **La liste des events hérités** (`.area/legacy.yaml`) : les events existants, l'entrée AREA que chacun remplit, et la correspondance de leurs propriétés et de leurs valeurs.
-- **Les changements de dispositif** qui touchent un KPI, comme la fréquence de la question de satisfaction.
+- **Les changements de dispositif** qui touchent un KPI, comme les endroits où l'app propose de la partager, ou la fréquence de la question de satisfaction.
 - **Les questions propres à l'app**, et les events qui y répondent.
 
 ## Au-delà : les questions propres à l'app
