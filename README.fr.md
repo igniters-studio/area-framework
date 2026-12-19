@@ -2,13 +2,13 @@
 
 # AREA Framework
 
-*Traduction de v0.3.1. La version anglaise fait référence : [English](README.md).*
+*Traduction de v0.4.0. La version anglaise fait référence : [English](README.md).*
 
 **Le framework pour mesurer l'usage d'une app mobile.**
 
 AREA part des objectifs de l'équipe. Il en tire les questions à se poser, les KPI qui y répondent, et les actions que l'app doit enregistrer pour les calculer : les events. Une base commune à toutes les apps mobiles, que chacune complète avec ses propres questions.
 
-`v0.3.1` · Texte [CC BY 4.0](LICENSE), registre [CC0 1.0](registry/LICENSE) · [English](README.md) · Français
+`v0.4.0` · Texte [CC BY 4.0](LICENSE), registre [CC0 1.0](registry/LICENSE) · [English](README.md) · Français
 
 ```mermaid
 flowchart LR

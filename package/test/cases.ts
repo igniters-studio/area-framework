@@ -85,8 +85,8 @@ export const CASES: readonly BrokenCase[] = [
   {
     name: 'two versions in the registry',
     file: 'pillars',
-    from: 'area_version: 0.3.1',
-    to: 'area_version: 0.4.0',
+    from: 'area_version: 0.4.0',
+    to: 'area_version: 0.5.0',
     expect: 'area_version differs between files',
   },
   {
