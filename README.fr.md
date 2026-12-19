@@ -44,9 +44,9 @@ Les piliers sont les mêmes pour toutes les apps. Ce que chaque app définit, ce
 | [**Activation**](spec/fr/pillars/activation.md) | Amener le plus de nouveaux utilisateurs possible jusqu'à la valeur de l'app, le plus vite possible | Les nouveaux utilisateurs atteignent-ils le moment où l'app prouve sa valeur ? | Taux d'activation |
 | [**Rétention**](spec/fr/pillars/retention.md) | Faire revenir les utilisateurs, longtemps, pour ce que l'app leur apporte | Reviennent-ils faire ce pour quoi l'app existe ? | Rétention cœur |
 | [**Engagement**](spec/fr/pillars/engagement.md) | Faire de l'action cœur une habitude, et savoir quelles features créent de la valeur | Quand ils sont là, utilisent-ils l'app pour ce qu'elle sait faire de mieux ? | Taux d'usage cœur |
-| [**Advocacy**](spec/fr/pillars/advocacy.md) | Faire des utilisateurs satisfaits un levier de croissance organique et d'amélioration du produit | Sont-ils prêts à la recommander ? | Taux d'intention de recommandation |
+| [**Advocacy**](spec/fr/pillars/advocacy.md) | Faire des utilisateurs satisfaits un levier de croissance organique et d'amélioration du produit | Sont-ils prêts à la recommander ? | Taux de recommandation |
 
-Chaque KPI de référence se lit avec son volume, et s'accompagne d'un verdict : mesurable, partiel ou non mesurable avec le tracking en place. Celui de l'Advocacy se lit dès que l'app pose une question de satisfaction, un NPS ou propose une invitation : toutes ne le font pas.
+Chaque KPI de référence se lit avec son volume, et s'accompagne d'un verdict : mesurable, partiel ou non mesurable avec le tracking en place. Celui de l'Advocacy se lit dès que l'aha moment est défini et que l'app permet de la partager : un bouton « Partager l'app » suffit.
 
 ## Appliquer AREA
 

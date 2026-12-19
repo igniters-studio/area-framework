@@ -172,27 +172,39 @@ kpis:
     stability: development
 
   # ── Advocacy ───────────────────────────────────────────
-  - id: advocacy_intent_rate
+  - id: recommendation_rate
     pillar: advocacy
     reference: true
-    name: Advocacy intent rate
-    definition: Share of active users of the period who express at least once an explicit intent to recommend.
-    population: active_users
-    numerator:
-      any_of:
-        - { event: satisfaction_prompt_answered, where: { satisfaction_answer: positive } }
-        - { event: nps_answered, where: { nps_score: { gte: 9 } } }
-        - { event: invite_shared }
-    window: { default: month, notes: Quarter for a low-frequency app. }
-    volume: Number of users who expressed an intent in the period.
-    notes: Depends on how often the app asks. Compared over time with a constant setup only, never across apps. Content shares and contributions have their own KPIs.
-    inputs: [app_opened, core_action_completed, satisfaction_prompt_answered, nps_answered, invite_shared]
-    requires_properties: [satisfaction_answer, nps_score]
-    requires_mechanics: { any_of: [satisfaction_prompt, nps, referral] }
+    name: Recommendation rate
+    definition: Share of activated users who start sharing the app at least once within 30 days of their first aha_moment_reached.
+    cohort: activated_users
+    numerator: { event: invite_shared, min_count: 1, within_days: 30 }
+    window: { days: 30, from: first aha_moment_reached, notes: "Longer for an occasional app. Once chosen, it is recorded in the tracking plan; changing it starts a new series, never compared with the previous one." }
+    volume: Number of activated users of the cohort who started sharing the app in the window.
+    notes: >-
+      Read once every user of the cohort has had the whole window, 37 days after the first launch with the default windows.
+      A share started before the aha moment does not count. Counts the shares of the app itself that start in the app (link to the
+      app or its store page, invitation, referral link), not all recommendation. Word of mouth and shares from the store page stay
+      invisible. Depends on where the app offers the share. Compared over time with the same places to share and the same
+      aha_version only, never across apps. An app without accounts is not penalized; its verdict states that the KPI counts installs.
+    inputs: [app_opened, aha_moment_reached, invite_shared]
+    requires_properties: [is_first_launch, aha_version]
+    requires_mechanics: { any_of: [referral] }
     verdicts:
-      measurable: A satisfaction question, an NPS or an invitation exists, and its events say what the user did (answer given, share started).
-      partial: A satisfaction question, an NPS or an invitation exists, but its events fire before the user acts (the question shown instead of the answer given, the invite screen opened instead of the share started), or are missing on some surfaces.
-      not_measurable: No satisfaction question, no NPS and no invitation. Content sharing, co-creation or the review prompt alone are not enough.
+      measurable: The aha moment is defined and versioned, the app lets users share it, aha_moment_reached and invite_shared (sent when the share starts) are sent from every surface where they can happen, app_opened is in place with is_first_launch, and the foundations are met.
+      partial: One of the two events is missing on some surfaces, invite_shared fires on something other than the start of the share (the invite screen opened, for example), is_first_launch is missing, or one of the foundations is incomplete.
+      not_measurable: No aha moment is defined, the app does not let users share it, or no event signals one of the two. Content sharing, a satisfaction question, an NPS, co-creation or the review prompt alone are not enough.
+    stability: development
+
+  - id: app_share_rate
+    pillar: advocacy
+    name: App share rate
+    definition: Share of active users who start sharing the app at least once in the period. Covers the long-standing users the reference KPI leaves out.
+    population: active_users
+    numerator: { event: invite_shared, min_count: 1 }
+    window: { default: month, notes: Quarter for a low-frequency app. }
+    inputs: [app_opened, core_action_completed, invite_shared]
+    requires_mechanics: { any_of: [referral] }
     stability: development
 
   - id: declared_satisfaction
@@ -213,9 +225,9 @@ kpis:
     requires_mechanics: { any_of: [nps] }
     stability: development
 
-  - id: share_rate
+  - id: content_share_rate
     pillar: advocacy
-    name: Share rate
+    name: Content share rate
     definition: Share of active users who share at least one piece of content in the period.
     population: active_users
     inputs: [app_opened, core_action_completed, content_shared]
@@ -251,15 +263,6 @@ kpis:
     requires_mechanics: { any_of: [review_prompt] }
     stability: development
 
-  - id: referral_rate
-    pillar: advocacy
-    name: Referral rate
-    definition: Share of active users who start at least one invitation in the period.
-    population: active_users
-    inputs: [app_opened, core_action_completed, invite_shared]
-    requires_mechanics: { any_of: [referral] }
-    stability: development
-
   - id: referral_link_conversion
     pillar: advocacy
     name: Referral link conversion
@@ -273,7 +276,7 @@ kpis:
   - id: referred_per_referrer
     pillar: advocacy
     name: Referred users per referrer
-    definition: Users who apply a referral code over users who started at least one invitation, on the same rolling 30-day window. Indicative, an invitation and the code that follows may fall in two windows.
+    definition: Users who apply a referral code over users who started sharing the app at least once (invite_shared), on the same rolling 30-day window. Indicative, a share and the code that follows may fall in two windows, and a share without a referral code or link counts in the denominator too, which lowers the figure.
     window: { rolling_days: 30 }
     inputs: [invite_shared, referral_code_applied]
     requires_mechanics: { any_of: [referral] }

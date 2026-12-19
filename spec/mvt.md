@@ -51,7 +51,7 @@ The mechanics add their own KPIs: onboarding completion, drop-off by step, permi
 | `entry_point` | What brought the app to the foreground: `icon`, `notification`, `link`, `widget`, `shortcut`, `other` |
 | `is_first_launch` | `true` only for the first `app_opened` sent after the install. It stays true until that event could be sent, for example before consent. When consent is given, the app sends this `app_opened` right away, before `analytics_consent_granted` |
 
-These three events are the only ones the pillars' reference KPIs depend on, with one exception: Advocacy needs at least a satisfaction question, an NPS or an invitation.
+These three events are the only ones the pillars' reference KPIs depend on, with one exception: Advocacy's starts from the aha moment, then counts `invite_shared`, sent when a user shares the app (see [mechanics](#mechanics)).
 
 **Active users** of a period are those who emit at least one `app_opened` or one `core_action_completed`. The second one counts because the core action can happen without opening the app, from a widget, a notification action or an extension.
 
@@ -109,6 +109,8 @@ A well-tracked KPI can still be misread. These rules apply to every pillar:
 
 These events are not optional: they become required as soon as the mechanic exists in the app. An app that asks for permissions must track grants and refusals, an app that sends notifications must track when they are opened.
 
+**One mechanic is expected in every app: sharing the app.** Without it, the reference KPI of Advocacy cannot be measured. A "Share the app" button that sends the link to the store page is enough: it needs no referral program.
+
 | Mechanic | Events | Pillar |
 |---|---|---|
 | Consent required | `analytics_consent_granted` | Foundations |
@@ -121,7 +123,7 @@ These events are not optional: they become required as soon as the mechanic exis
 | Satisfaction question | `satisfaction_prompt_answered` | Advocacy |
 | NPS | `nps_answered` | Advocacy |
 | Review prompt | `review_prompt_triggered` | Advocacy |
-| Invitation or referral | `invite_shared`, `referral_code_applied` if the app has a referral program, `referral_link_opened` if it has referral links | Advocacy |
+| App sharing, invitation or referral | `invite_shared`, `referral_code_applied` if the app has a referral program, `referral_link_opened` if it has referral links | Advocacy |
 | Content sharing | `content_shared` | Advocacy |
 | Co-creation | `co_creation_contributed` | Advocacy |
 | Rewards | `reward_received` | Advocacy |
@@ -130,7 +132,7 @@ The details of each event and its properties are on its pillar's page, or in the
 
 ## An example: a typical app
 
-An app with a multi-step onboarding, permissions, notifications, a few features beyond the core action, a satisfaction question and a review prompt:
+An app with a multi-step onboarding, permissions, notifications, a few features beyond the core action, a "Share the app" button, a satisfaction question and a review prompt:
 
 | Layer | Events |
 |---|---|
@@ -139,9 +141,9 @@ An app with a multi-step onboarding, permissions, notifications, a few features 
 | Permissions | `permission_granted`, `permission_denied` |
 | Features | `feature_used` |
 | Notifications | `notification_opened` |
-| Advocacy | `satisfaction_prompt_answered`, `review_prompt_triggered` |
+| Advocacy | `invite_shared`, `satisfaction_prompt_answered`, `review_prompt_triggered` |
 
-Twelve events, with the Foundations underneath. They are enough to read the four pillars, to break every KPI down by platform, version and offer tier, and to answer the questions below.
+Thirteen events, with the Foundations underneath. They are enough to read the four pillars, to break every KPI down by platform, version and offer tier, and to answer the questions below.
 
 ## What Minimum Viable Tracking can answer
 
@@ -149,7 +151,7 @@ Twelve events, with the Foundations underneath. They are enough to read the four
 - Among those who come, how many use the app for what it does, and how often?
 - How many come back to do it again, and through which channel?
 - Do users who arrived on the latest version activate better than those on the previous one? Do paying users behave differently from free users?
-- What share of my users says they are ready to recommend the app?
+- Among those who saw the app's value, how many recommend it?
 
 ## What the tracking plan contains
 
@@ -163,7 +165,7 @@ The tracking plan is the app's document that says what it tracks and why. AREA d
 - **The mechanics present in the app**, and so the events that become required.
 - **The app's own closed lists**: `feature_name`, `screen_name`, `step_name`, `content_type`.
 - **The legacy list** (`.area/legacy.yaml`): the existing events, the AREA entry each one fills, and the mapping of their properties and values.
-- **Setup changes** that affect a KPI, such as how often the satisfaction question is asked.
+- **Setup changes** that affect a KPI, such as where the app offers to share it, or how often the satisfaction question is asked.
 - **The app's own questions**, and the events that answer them.
 
 ## Beyond: the app's own questions

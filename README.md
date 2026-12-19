@@ -42,9 +42,9 @@ The pillars are the same for every app. What each app defines is its goals withi
 | [**Activation**](spec/pillars/activation.md) | Bring as many new users as possible to the app's value, as fast as possible | Do new users reach the moment when the app proves its value? | Activation rate |
 | [**Retention**](spec/pillars/retention.md) | Bring users back, for a long time, for what the app gives them | Do they come back to do what the app exists for? | Core retention |
 | [**Engagement**](spec/pillars/engagement.md) | Make the core action a habit, and know which features create value | When they are there, do they use the app for what it does best? | Core usage rate |
-| [**Advocacy**](spec/pillars/advocacy.md) | Turn satisfied users into a lever for organic growth and product improvement | Are they ready to recommend it? | Advocacy intent rate |
+| [**Advocacy**](spec/pillars/advocacy.md) | Turn satisfied users into a lever for organic growth and product improvement | Are they ready to recommend it? | Recommendation rate |
 
-Each reference KPI is read with its volume, and comes with a verdict: measurable, partial or not measurable with the tracking in place. Advocacy's can be read as soon as the app asks a satisfaction question, an NPS or offers an invitation: not every app does.
+Each reference KPI is read with its volume, and comes with a verdict: measurable, partial or not measurable with the tracking in place. Advocacy's can be read as soon as the aha moment is defined and the app lets users share it: a "Share the app" button is enough.
 
 ## Applying AREA
 

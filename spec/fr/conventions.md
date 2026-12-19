@@ -22,7 +22,7 @@ Ce choix diffère de la [spec Segment](https://www.twilio.com/docs/segment/conne
 | `permission_granted` + `permission_type: "camera"` | `camera_permission_granted` | La valeur va dans une propriété, sinon chaque nouvelle autorisation crée un event |
 | `request_submitted` + `screen_name: "home"` | `home_request_button_tapped` | L'écran d'origine est un contexte, pas un event |
 
-Une interaction devient un event seulement quand elle est elle-même ce que mesure le KPI. C'est le cas de l'Advocacy : l'app ne peut pas voir si l'utilisateur a vraiment recommandé l'app, donc l'invitation lancée (`invite_shared`) est ce qu'on mesure, sans savoir si elle a abouti.
+Une interaction devient un event seulement quand elle est elle-même ce que mesure le KPI. C'est le cas de l'Advocacy : l'app ne peut pas voir si l'utilisateur a vraiment recommandé l'app, donc le partage de l'app lancé (`invite_shared`) est ce qu'on mesure, sans savoir s'il a abouti.
 
 **Un vocabulaire de verbes commun.** Le même verbe a le même sens partout. Un nouveau verbe n'entre dans le vocabulaire qu'avec un sens qui ne recouvre aucun des autres. Ce vocabulaire fermé vaut pour les noms d'events. Les valeurs d'une propriété ne suivent pas ce vocabulaire de verbes, comme `roadmap_voted`.
 

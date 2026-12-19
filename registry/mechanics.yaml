@@ -57,8 +57,8 @@ mechanics:
     pillar: advocacy
     stability: development
   - id: referral
-    name: Invitation or referral
-    description: Users can invite others, possibly with a referral code or link.
+    name: App sharing, invitation or referral
+    description: Users can share the app itself, with a link to the app or its store page, an invitation, or a referral code or link. Expected in every app, since the Advocacy reference KPI needs it.
     pillar: advocacy
     stability: development
   - id: content_sharing

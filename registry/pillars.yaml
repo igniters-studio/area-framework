@@ -29,5 +29,5 @@ pillars:
     name: Advocacy
     question: Are they willing to recommend it?
     business_goal_example: Turn satisfied users into a lever for organic growth and product improvement.
-    reference_kpi: advocacy_intent_rate
+    reference_kpi: recommendation_rate
     stability: development
