@@ -1,6 +1,6 @@
 # Advocacy
 
-*Traduction de v0.4.0. La version anglaise fait référence : [English](../../pillars/advocacy.md).*
+*Traduction de v0.4.1. La version anglaise fait référence : [English](../../pillars/advocacy.md).*
 
 > Sont-ils prêts à la recommander ?
 
@@ -28,7 +28,7 @@ Les autres signaux sont optionnels et ont leurs propres KPI, selon ce que l'app 
 | Prise de notes | Touche « Partager l'app » dans les réglages |
 | E-commerce | Parraine un ami |
 
-Le pilier vaut pour toutes les apps, et toutes peuvent le mesurer : un bouton « Partager l'app », qui envoie le lien de la fiche store, suffit, sans programme de parrainage. Une app qui ne permet pas de la partager ne peut pas mesurer ce KPI : c'est un constat produit, pas un event manquant, et ajouter le bouton le corrige.
+Le pilier vaut pour toutes les apps, et toutes peuvent le mesurer : un bouton « Partager l'app », qui envoie le lien de la fiche store, suffit, sans programme de parrainage. Une app qui ne permet pas de la partager ne peut pas mesurer ce KPI : c'est d'abord un manque du produit. Son Minimum Viable Tracking compte donc `invite_shared` comme manquant, et ajouter le bouton corrige les deux.
 
 ## KPI de référence : le taux de recommandation
 
