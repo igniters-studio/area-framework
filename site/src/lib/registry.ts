@@ -29,6 +29,14 @@ export function pillarMechanics(): Mechanic[] {
   return file.mechanics.filter((mechanic) => mechanic.layer !== "foundations");
 }
 
+/** How many KPIs each pillar has in the registry. */
+export function kpiCounts(): Record<PillarId, number> {
+  const file = parse(readRepoFile("registry/kpis.yaml")) as { kpis: { pillar: PillarId }[] };
+  const counts: Record<PillarId, number> = { activation: 0, retention: 0, engagement: 0, advocacy: 0 };
+  for (const kpi of file.kpis) counts[kpi.pillar] += 1;
+  return counts;
+}
+
 export interface CoreKpi {
   name: string;
   pillar: PillarId;
