@@ -26,7 +26,7 @@ The other signals are optional and have their own KPIs, depending on what the ap
 | Note-taking | Taps "Share the app" in the settings |
 | E-commerce | Refers a friend |
 
-The pillar applies to every app, and every app can measure it: a "Share the app" button that sends the link to the store page is enough, without any referral program. An app that does not let users share it cannot measure this KPI: it is a product finding, not a missing event, and adding the button fixes it.
+The pillar applies to every app, and every app can measure it: a "Share the app" button that sends the link to the store page is enough, without any referral program. An app that does not let users share it cannot measure this KPI: it is first a gap in the product. Its Minimum Viable Tracking therefore counts `invite_shared` as missing, and adding the button fixes both.
 
 ## Reference KPI: recommendation rate
 

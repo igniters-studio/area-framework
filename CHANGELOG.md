@@ -7,6 +7,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-19
+
+### Fixed
+
+- **An app that does not let users share it** (Advocacy): its Minimum Viable Tracking counts
+  `invite_shared` as missing, since AREA expects sharing the app in every app. The page said the
+  opposite, "not a missing event". Adding a "Share the app" button that sends the event fixes both
+  the KPI and the score.
+
 ## [0.4.0] - 2026-12-19
 
 ### Added
