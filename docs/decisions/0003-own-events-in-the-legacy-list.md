@@ -39,7 +39,8 @@ event follows AREA strictly.
 
 ## Consequences
 
-- An existing app can adopt AREA without renaming or removing any event.
+- An existing app can adopt AREA without renaming or removing any event, except one that carries the
+  name of an AREA event with another meaning.
 - The list only covers names. The rules on personal data and consent apply to own events too.
 - An event marked `own` by mistake, while it plays an AREA role, leaves its KPI not measurable. The
   tooling that proposes a list has to look for the role first.

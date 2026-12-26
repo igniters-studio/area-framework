@@ -108,7 +108,10 @@ export function validateLegacy(data: unknown, registry: Registry): ValidationRes
   for (const [name, entry] of Object.entries(events)) {
     const where = `event ${name}`;
     if (!name.trim()) error('events: empty event name');
-    if (areaEvents.has(name)) error(`${where}: already an AREA event, it needs no legacy entry`);
+    if (areaEvents.has(name)) {
+      const own = isDict(entry) && 'own' in entry;
+      error(`${where}: already an AREA event, ${own ? 'an own event cannot carry its name' : 'it needs no legacy entry'}`);
+    }
     if (isDict(entry) && 'own' in entry) {
       if ('as' in entry) error(`${where}: has both "as" and "own", keep one: "as" when it fills an AREA event, "own: true" when it fills none`);
       if (entry.own !== true) error(`${where}: "own" is ${show(entry.own)}, its only value is true`);

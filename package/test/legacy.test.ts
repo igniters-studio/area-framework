@@ -35,7 +35,7 @@ const CASES: [string, (list: any) => void, RegExp][] = [
   ['an "own" that is not true', (l) => (l.events.account_logout.own = false), /"own" is false, its only value is true/],
   ['an own event with a mapping of properties', (l) => (l.events.export_completed.properties = { success: 'is_done' }), /"properties" only goes with "as"/],
   ['an unknown key on an own event', (l) => (l.events.account_logout.note = 'x'), /account_logout: unknown key "note"/],
-  ['an own event under the name of an AREA event', (l) => (l.events.feature_used = { own: true }), /already an AREA event/],
+  ['an own event under the name of an AREA event', (l) => (l.events.feature_used = { own: true }), /already an AREA event, an own event cannot carry its name/],
   ['a missing adopted_at', (l) => delete l.adopted_at, /adopted_at: undefined/],
   ['an impossible date', (l) => (l.adopted_at = '2026-02-30'), /adopted_at: "2026-02-30"/],
   ['a version that is not one', (l) => (l.area_version = 'latest'), /area_version: "latest"/],

@@ -127,7 +127,7 @@ legacy_events:   # an event the app already sends keeps its name (spec/conventio
   file: .area/legacy.yaml   # in the app's repo, versioned with the app
   written: Once, when the app adopts AREA. Each existing event, the AREA entry it fills, and the mapping of its properties and values when the names differ; or own, for an event of the app's own that fills none.
   closed_at: adopted_at   # from that date, every new event follows AREA strictly
-  additions: Only when AREA renames an entry (event, property or value) that the app already sends. The old name enters the list.
+  additions: Only when AREA renames an entry (event, property or value) that the app already sends, whose old name enters the list, or in the case of additions_before_0_5_0.
   additions_before_0_5_0: A list closed under a version before 0.5.0 could not hold own events. When the app moves to 0.5.0 or later, it may add once those it already sent before adopted_at. The date does not change.
   format:
     area_version: The version of AREA the app follows at adoption.

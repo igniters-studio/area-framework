@@ -30,7 +30,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   AREA event with another meaning changes name.
 - **Verdicts of the core usage rate and of core retention**: partial when `core_action_completed` is
   sent for a sync, an import, or an automatic outcome from the background.
-- **Type `LegacyEvent`** (npm package): it is now either an entry with `as` or an entry with
+- **Type `LegacyEvent`** (npm package, breaking): it is now either an entry with `as` or an entry with
   `own: true`. Code that reads `as` has to handle its absence.
 
 ## [0.4.1] - 2026-12-19
