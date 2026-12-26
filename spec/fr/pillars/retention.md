@@ -1,6 +1,6 @@
 # Rétention
 
-*Traduction de v0.4.1. La version anglaise fait référence : [English](../../pillars/retention.md).*
+*Traduction de v0.5.0. La version anglaise fait référence : [English](../../pillars/retention.md).*
 
 > Reviennent-ils faire ce pour quoi l'app existe ?
 
@@ -20,6 +20,8 @@ La rétention est le signal le plus honnête de la valeur d'une app. Des millier
 
 Mesurer la rétention sur l'ouverture de l'app la gonfle : une notification ouverte par réflexe compterait comme un retour. La mesurer sur l'action cœur ne garde que les retours qui ont de la valeur.
 
+Quand l'app produit le résultat seule, voir de nouveaux résultats dans l'app ouverte compte comme un retour, aux conditions fixées dans [les résultats automatiques](engagement.md#les-résultats-automatiques). La rétention cœur se lit alors aussi par `core_action_type` : une courbe tenue par les seuls résultats automatiques ne dit pas la même chose qu'une courbe d'utilisateurs qui réalisent eux-mêmes l'action cœur.
+
 ## KPI de référence : la rétention cœur
 
 | | |
@@ -37,7 +39,7 @@ La rétention au jour près mesure aussi la fréquence : une app utilisée une f
 | Verdict | Condition |
 |---|---|
 | **Mesurable** | L'action cœur est définie, `core_action_completed` part depuis toutes ses surfaces (écran de l'app, widget, notification…), `app_opened` est en place avec `is_first_launch`, et les Fondations sont respectées |
-| **Partiel** | `core_action_completed` manque sur une partie des surfaces, `is_first_launch` est absent, ou l'une des Fondations est incomplète |
+| **Partiel** | `core_action_completed` manque sur une partie des surfaces ou part sur autre chose qu'un résultat obtenu (une synchronisation, un import, un résultat automatique envoyé depuis l'arrière-plan), `is_first_launch` est absent, ou l'une des Fondations est incomplète |
 | **Non mesurable** | Aucune action cœur définie, ou la rétention n'est mesurable que sur l'ouverture de l'app |
 
 Une app sans compte n'est pas pénalisée : son verdict précise seulement que la rétention porte sur des installations, et qu'elle est sous-estimée à chaque réinstallation.

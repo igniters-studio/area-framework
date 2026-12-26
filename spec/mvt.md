@@ -53,7 +53,7 @@ The mechanics add their own KPIs: onboarding completion, drop-off by step, permi
 
 These three events are the only ones the pillars' reference KPIs depend on, with one exception: Advocacy's starts from the aha moment, then counts `invite_shared`, sent when a user shares the app (see [mechanics](#mechanics)).
 
-**Active users** of a period are those who emit at least one `app_opened` or one `core_action_completed`. The second one counts because the core action can happen without opening the app, from a widget, a notification action or an extension.
+**Active users** of a period are those who emit at least one `app_opened` or one `core_action_completed`. The second one counts because the core action can happen without opening the app, from a widget, a notification action or an extension. An outcome the app produces on its own never makes a user active without the app open (see [automatic outcomes](pillars/engagement.md#automatic-outcomes)).
 
 **New users** of a period are those whose `app_opened` with `is_first_launch` falls in that period. A user reset on sign-out, or an existing app that adopts AREA (see [below](#adopting-area-in-an-existing-app)), therefore does not create false new users.
 
@@ -73,10 +73,10 @@ On the day a version of the app introduces AREA, its users are not new. Three pr
 - **Cohort KPIs are read only on cohorts that entered after the switch.** Older cohorts have no tracked aha moment.
 - **The aha moment of existing users is not rebuilt.** Their first core action after the switch is not their aha moment: the app sends `aha_moment_reached` only to users who entered after the switch.
 
-Its existing events keep their names. Before the switch, the app writes its **legacy list** once: `.area/legacy.yaml`, in its repo and versioned with it. For each event it already sends, the list gives the AREA entry it fills, and the mapping of its properties and their values when the names differ:
+Its existing events keep their names. Before the switch, the app writes its **legacy list** once: `.area/legacy.yaml`, in its repo and versioned with it. For each event it already sends, the list gives the AREA entry it fills, and the mapping of its properties and their values when the names differ. An event of the app's own, which fills no AREA entry, is marked `own: true`:
 
 ```yaml
-area_version: 0.4.1      # the version of AREA the app follows at adoption
+area_version: 0.5.0      # the version of AREA the app follows at adoption
 adopted_at: 2026-12-01   # the day the list closes
 events:
   workout_saved:                       # the name the app already sends
@@ -89,9 +89,13 @@ events:
       source:                          # different values: the name and the values
         as: entry_point
         values: { push: notification, home_icon: icon }
+  account_logout:                      # an event of the app's own
+    own: true                          # it keeps its name and its properties
 ```
 
-A property maps with a name alone when its values are already AREA's, or with `as` and `values` when they differ. From `adopted_at` on, the list is closed: every new event follows AREA, and the only lines added later are the old names of entries that AREA renames (see [Renaming and evolving](conventions.md#renaming-and-evolving) in the conventions). Its history in the repo shows that nothing else was added.
+A property maps with a name alone when its values are already AREA's, or with `as` and `values` when they differ. Each event carries either `as` or `own: true`, never both. An event that plays an AREA role is listed with `as`, even when another name would suit it better: marked `own`, it would count in no KPI. An own event whose name and properties already follow the conventions needs no line.
+
+From `adopted_at` on, the list is closed: every new event follows AREA, and the only lines added later are the old names of entries that AREA renames, and once, for a list closed before AREA 0.5.0, the own events the app already sent (see [Renaming and evolving](conventions.md#renaming-and-evolving) in the conventions). Its history in the repo shows that nothing else was added.
 
 ## Reading KPIs
 
@@ -164,7 +168,7 @@ The tracking plan is the app's document that says what it tracks and why. AREA d
 - **The windows and thresholds chosen**: the activation window, reading retention by day or by window, the power user threshold.
 - **The mechanics present in the app**, and so the events that become required.
 - **The app's own closed lists**: `feature_name`, `screen_name`, `step_name`, `content_type`.
-- **The legacy list** (`.area/legacy.yaml`): the existing events, the AREA entry each one fills, and the mapping of their properties and values.
+- **The legacy list** (`.area/legacy.yaml`): the existing events, the AREA entry each one fills, with the mapping of its properties and values, or the mark of the app's own events.
 - **Setup changes** that affect a KPI, such as where the app offers to share it, or how often the satisfaction question is asked.
 - **The app's own questions**, and the events that answer them.
 

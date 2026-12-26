@@ -3,7 +3,7 @@
 # scope: common (sent with every event), user (durable user state), event (context of one event).
 # values: closed list; "app_defined" means each app documents its own closed list in its tracking plan.
 # copied_on: events that carry a copy of a user property, to keep its value at the time of the event.
-area_version: 0.4.1
+area_version: 0.5.0
 
 properties:
   # Foundations — common properties
@@ -73,7 +73,7 @@ properties:
     scope: event
     type: string
     values: app_defined
-    description: Type of core action. Same values on aha_moment_reached and core_action_completed.
+    description: Type of core action. Same values on aha_moment_reached and core_action_completed. An automatic outcome has its own type.
     stability: development
 
   # Activation

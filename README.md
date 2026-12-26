@@ -6,7 +6,7 @@
 
 AREA starts from the team's goals. From them come the questions to ask, the KPIs that answer them, and the actions the app has to record to compute them: the events. One base shared by every mobile app, which each app completes with its own questions.
 
-`v0.4.1` · Text [CC BY 4.0](LICENSE), registry [CC0 1.0](registry/LICENSE) · English · [Français](README.fr.md)
+`v0.5.0` · Text [CC BY 4.0](LICENSE), registry [CC0 1.0](registry/LICENSE) · English · [Français](README.fr.md)
 
 ```mermaid
 flowchart LR
@@ -58,7 +58,7 @@ Each reference KPI is read with its volume, and comes with a verdict: measurable
 ## When to use AREA
 
 - **Before the first line of code of a new app**, to write the tracking plan.
-- **To audit an existing app**: can its tracking read the four pillars? Its existing events keep their names, listed once in its legacy list, and play the roles of the core ([Minimum Viable Tracking](spec/mvt.md#adopting-area-in-an-existing-app)).
+- **To audit an existing app**: can its tracking read the four pillars? Its existing events keep their names, listed once in its legacy list, and those that already play an AREA role keep playing it ([Minimum Viable Tracking](spec/mvt.md#adopting-area-in-an-existing-app)).
 - **With each new feature**, to attach it to the pillars rather than invent its own metrics.
 
 AREA works at the scale of the whole app. A feature does not get its own framework: it attaches to the four pillars, and its own questions are added beyond Minimum Viable Tracking.

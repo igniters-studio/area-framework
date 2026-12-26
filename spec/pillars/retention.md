@@ -18,6 +18,8 @@ Retention is the most honest signal of an app's value. Thousands of installs are
 
 Measuring retention on app opens inflates it: a notification opened out of habit would count as a return. Measuring it on the core action keeps only the returns that have value.
 
+When the app produces the outcome on its own, seeing new results in the open app counts as a return, under the conditions set in [automatic outcomes](engagement.md#automatic-outcomes). Core retention is then also read by `core_action_type`: a curve held up by automatic results alone does not say the same thing as a curve of users who complete the core action themselves.
+
 ## Reference KPI: core retention
 
 | | |
@@ -35,7 +37,7 @@ Day-by-day retention also measures frequency: an app used once a week looks bad 
 | Verdict | Condition |
 |---|---|
 | **Measurable** | The core action is defined, `core_action_completed` is sent from all its surfaces (app screen, widget, notification…), `app_opened` is in place with `is_first_launch`, and the Foundations are met |
-| **Partial** | `core_action_completed` is missing on some surfaces, `is_first_launch` is missing, or one of the Foundations is incomplete |
+| **Partial** | `core_action_completed` is missing on some surfaces, or fires on something other than an outcome (a sync, an import, an automatic outcome sent from the background), `is_first_launch` is missing, or one of the Foundations is incomplete |
 | **Not measurable** | No core action is defined, or retention can only be measured on app opens |
 
 An app without accounts is not penalized: its verdict only states that retention counts installs, and that it is underestimated with each reinstall.

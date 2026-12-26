@@ -3,7 +3,7 @@
 # inputs: events the KPI needs. requires_properties: properties the calculation reads.
 # requires_mechanics.any_of: the KPI only exists when the app has at least one of these mechanics.
 # Every ratio counts distinct users, never events or sessions. Every reference KPI is read with its volume.
-area_version: 0.4.1
+area_version: 0.5.0
 
 definitions:
   new_users: Users whose app_opened with is_first_launch = true falls in the period. They enter the cohort at that event.
@@ -81,8 +81,9 @@ kpis:
     inputs: [app_opened, core_action_completed]
     verdicts:
       measurable: The core action is defined, core_action_completed is sent on every completion and from every surface where it happens, app_opened is in place, and the foundations are met.
-      partial: The event is missing on some surfaces (widget, notification action, share extension…), fires on something other than an outcome, or one of the foundations is incomplete.
+      partial: The event is missing on some surfaces (widget, notification action, share extension…), fires on something other than an outcome (a sync, an import, an automatic outcome sent from the background), or one of the foundations is incomplete.
       not_measurable: No core action is defined, or no event signals it.
+    notes: When a type of the core action is automatic, also read by core_action_type.
     stability: development
 
   - id: core_action_frequency
@@ -135,9 +136,9 @@ kpis:
     requires_properties: [is_first_launch]
     verdicts:
       measurable: The core action is defined, core_action_completed is sent from all its surfaces, app_opened is in place with is_first_launch, and the foundations are met.
-      partial: core_action_completed is missing on some surfaces, is_first_launch is missing, or one of the foundations is incomplete.
+      partial: core_action_completed is missing on some surfaces or fires on something other than an outcome (a sync, an import, an automatic outcome sent from the background), is_first_launch is missing, or one of the foundations is incomplete.
       not_measurable: No core action is defined, or retention can only be measured on app opens.
-    notes: An app without accounts is not penalized; its verdict states that retention counts installs and is underestimated on each reinstall.
+    notes: An app without accounts is not penalized; its verdict states that retention counts installs and is underestimated on each reinstall. When a type of the core action is automatic, also read by core_action_type.
     stability: development
 
   - id: open_retention

@@ -26,6 +26,18 @@ An app has a single core action. It can come in several types when they deliver 
 
 Like the aha moment, the core action is defined before the tracking. Retention is measured on it: without a core action, neither pillar can be read.
 
+### Automatic outcomes
+
+An app can produce the outcome for the user, such as a running app that detects runs and records them on its own. Leaving these outcomes out would make a loyal user look inactive. Sending them at each app open would turn retention into a measure of opens. An automatic outcome is therefore a type of the core action only when these three conditions are met:
+
+- **It delivers the value the user set up**: they turned the automation on, or chose its settings.
+- **It has its own `core_action_type`**, such as `run_detected`, separate from the types the user completes themselves.
+- **It is sent when the user sees new results in the open app**, once for all the results they discover at that moment. Never from the background, never when nothing is new.
+
+A sync, an import, a restore or a migration alone never counts: it moves data, without delivering the value the user came for.
+
+With an automatic type, the core usage rate and core retention are also read by `core_action_type`, to tell the users who complete the core action themselves from those who only come to see its results.
+
 ## Reference KPI: core usage rate
 
 | | |
@@ -42,7 +54,7 @@ This KPI answers the pillar's question directly: among those who come, how many 
 | Verdict | Condition |
 |---|---|
 | **Measurable** | The core action is defined, `core_action_completed` is sent on every completion and from every surface where it happens, `app_opened` is in place, and the Foundations are met |
-| **Partial** | The event is missing on some surfaces (widget, notification action, share extension…), fires on something other than an outcome, or one of the Foundations is incomplete |
+| **Partial** | The event is missing on some surfaces (widget, notification action, share extension…), fires on something other than an outcome (a sync, an import, an automatic outcome sent from the background), or one of the Foundations is incomplete |
 | **Not measurable** | No core action is defined, or no event signals it |
 
 ## Secondary KPIs
@@ -68,7 +80,7 @@ This KPI answers the pillar's question directly: among those who come, how many 
 
 | Property | Values |
 |---|---|
-| `core_action_type` | Type of core action, specific to the app. Same property as on `aha_moment_reached` |
+| `core_action_type` | Type of core action, specific to the app. Same property as on `aha_moment_reached`. An [automatic outcome](#automatic-outcomes) has its own type |
 | `feature_name` | Name of the feature, specific to the app: `export_pdf`, `set_goal`… The list is closed and documented in the tracking plan |
 | `user_plan` | Tier of the offer when the feature is used, if the app has a paid one. It is a copy of the Foundations user property: it keeps the value at the time of use, whereas the user property often shows the current value |
 | `screen_name` | Name of the screen, specific to the app. The list is closed and documented in the tracking plan |
@@ -85,6 +97,7 @@ This KPI answers the pillar's question directly: among those who come, how many 
 - Measuring engagement in app opens or session length. A user can open the app every day without ever completing the core action.
 - Choosing navigation as the core action: displaying a screen, opening a tab.
 - Sending `core_action_completed` from a single screen, when the core action also happens from a widget, a notification or a share extension. On mobile, these surfaces count.
+- Sending `core_action_completed` for a sync or an import, or for an automatic outcome the user has not seen. The app works, but nobody came back.
 - Sending `feature_used` when a screen is displayed. It duplicates `screen_viewed` and does not say whether the feature was used.
 - Leaving `feature_name` or `screen_name` open. Without a closed list, each developer invents their own values and the same feature shows up under three names.
 - Sending a counter as a property ("Nth core action"). It is computed in the tool.

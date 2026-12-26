@@ -1,6 +1,6 @@
 # Conventions
 
-*Traduction de v0.4.1. La version anglaise fait référence : [English](../conventions.md).*
+*Traduction de v0.5.0. La version anglaise fait référence : [English](../conventions.md).*
 
 Ces conventions s'appliquent à tout nouvel event et à toute nouvelle propriété. Elles visent le code qu'on écrit, pas le tracking déjà en place : un event existant dont le sens est juste garde son nom, déclaré une fois dans la liste des events hérités de l'app (voir [Renommer et faire évoluer](#renommer-et-faire-évoluer)).
 
@@ -122,10 +122,13 @@ Source : [limites de collecte de Google Analytics pour Firebase](https://support
 
 Un event que l'app envoie déjà porte un historique : le renommer coupe ses KPI de leur passé. AREA n'oblige donc jamais une app à renommer un event qu'elle envoie déjà.
 
-- **La liste des events hérités, écrite une fois.** À l'adoption d'AREA, l'app liste une fois ses events existants, dans `.area/legacy.yaml`, versionné avec l'app : pour chacun, l'entrée AREA qu'il remplit, et la correspondance de ses propriétés et de leurs valeurs avec celles d'AREA quand les noms diffèrent. Le format est dans [Adopter AREA dans une app existante](mvt.md#adopter-area-dans-une-app-existante).
-- **La liste est fermée à l'adoption.** Tout nouvel event suit AREA, strictement. Un seul cas ajoute une ligne ensuite : AREA renomme une entrée (event, propriété ou valeur) que l'app envoie déjà. L'ancien nom entre alors dans la liste, et l'app continue de l'envoyer.
-- **Un event hérité compte comme l'entrée AREA qu'il remplit**, et l'app n'envoie pas aussi cette entrée. Les contrôles de nommage le signalent `legacy`, pas en erreur. Une propriété exigée qui lui manque rend partiels les KPI qui en ont besoin. Un event hors de la liste au nom non conforme est une erreur.
-- **Un event dont le sens est faux est renommé.** Il n'entre pas dans la liste des events hérités : l'app le remplace par l'event AREA.
+- **La liste des events hérités, écrite une fois.** À l'adoption d'AREA, l'app liste une fois ses events existants, dans `.area/legacy.yaml`, versionné avec l'app : pour chacun, l'entrée AREA qu'il remplit, et la correspondance de ses propriétés et de leurs valeurs avec celles d'AREA quand les noms diffèrent, ou une marque qui dit que l'event est propre à l'app. Le format est dans [Adopter AREA dans une app existante](mvt.md#adopter-area-dans-une-app-existante).
+- **La liste est fermée à l'adoption.** Tout nouvel event suit AREA, strictement. Une ligne s'ajoute ensuite dans un cas : AREA renomme une entrée (event, propriété ou valeur) que l'app envoie déjà. L'ancien nom entre alors dans la liste, et l'app continue de l'envoyer. Une liste fermée avant AREA 0.5.0 a un second cas, décrit plus bas.
+- **Un event propre à l'app garde son nom et ses propriétés.** Un event que l'app envoyait déjà à l'adoption et qui ne remplit aucun event AREA entre dans la liste avec `own: true`, quand son nom ou l'une de ses propriétés ne suit pas ces conventions. Il ne compte dans aucun KPI d'AREA et ne remplace aucun event AREA. Une propriété qu'on lui ajoute ensuite suit AREA.
+- **Un event hérité qui remplit une entrée AREA compte comme cette entrée**, et l'app n'envoie pas aussi cette entrée. Une propriété exigée qui lui manque rend partiels les KPI qui en ont besoin.
+- **Les contrôles de nommage signalent `legacy` tout event de la liste, pas en erreur.** Un event hors de la liste au nom non conforme est une erreur. La liste ne porte que sur les noms : les règles sur les [données personnelles](#données-personnelles) et le consentement s'appliquent à ses events comme aux autres.
+- **Un event dont le sens est faux ne remplit aucune entrée AREA.** L'app envoie l'event AREA, et peut garder le sien à côté, comme event propre à l'app. Une seule exception : un event qui porte le nom d'un event AREA avec un autre sens change de nom, sinon les KPI d'AREA le compteraient.
+- **Une liste fermée avant AREA 0.5.0** ne pouvait pas contenir d'events propres à l'app. Quand l'app passe à la version 0.5.0 ou à une suivante, elle peut ajouter une fois ceux qu'elle envoyait déjà avant `adopted_at`. La date ne change pas, et la liste se referme.
 - **Un event qui change de sens change de nom.** Garder le nom ferait comparer deux choses différentes dans le même graphique.
 - **Un event abandonné est d'abord marqué déprécié**, puis retiré dans une version suivante.
 

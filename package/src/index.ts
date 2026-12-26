@@ -13,7 +13,9 @@ export {
   legacyTypes,
   validateLegacy,
   type LegacyEvent,
+  type LegacyFillingEvent,
   type LegacyList,
+  type LegacyOwnEvent,
   type LegacyProperty,
   type LegacyTypesOptions,
 } from './legacy.ts';

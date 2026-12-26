@@ -1,6 +1,6 @@
 # Engagement
 
-*Traduction de v0.4.1. La version anglaise fait référence : [English](../../pillars/engagement.md).*
+*Traduction de v0.5.0. La version anglaise fait référence : [English](../../pillars/engagement.md).*
 
 > Quand ils sont là, utilisent-ils l'app pour ce qu'elle sait faire de mieux ?
 
@@ -28,6 +28,18 @@ Une app a une seule action cœur. Elle peut avoir plusieurs types quand ils dél
 
 Comme l'aha moment, l'action cœur se définit avant le tracking. La Rétention se mesure dessus : sans action cœur, aucun des deux piliers ne se lit.
 
+### Les résultats automatiques
+
+Une app peut produire le résultat à la place de l'utilisateur, comme une app de course qui détecte les courses et les enregistre seule. Écarter ces résultats ferait passer un utilisateur fidèle pour inactif. Les envoyer à chaque ouverture ferait de la rétention une mesure des ouvertures. Un résultat automatique n'est donc un type de l'action cœur que si trois conditions sont réunies :
+
+- **Il délivre la valeur que l'utilisateur a mise en place** : il a activé l'automatisme, ou choisi ses réglages.
+- **Il a son propre `core_action_type`**, comme `run_detected`, distinct des types que l'utilisateur réalise lui-même.
+- **Il part quand l'utilisateur voit de nouveaux résultats dans l'app ouverte**, une seule fois pour tous ceux qu'il découvre à ce moment-là. Jamais depuis l'arrière-plan, jamais quand il n'y a rien de nouveau.
+
+Une synchronisation, un import, une restauration ou une migration seuls ne comptent jamais : ils déplacent des données, sans délivrer la valeur que l'utilisateur est venu chercher.
+
+Avec un type automatique, le taux d'usage cœur et la rétention cœur se lisent aussi par `core_action_type`, pour distinguer les utilisateurs qui réalisent eux-mêmes l'action cœur de ceux qui viennent seulement en voir les résultats.
+
 ## KPI de référence : le taux d'usage cœur
 
 | | |
@@ -44,7 +56,7 @@ Ce KPI répond directement à la question du pilier : parmi ceux qui viennent, c
 | Verdict | Condition |
 |---|---|
 | **Mesurable** | L'action cœur est définie, `core_action_completed` part à chaque réalisation et depuis toutes les surfaces où elle se fait, `app_opened` est en place, et les Fondations sont respectées |
-| **Partiel** | L'event manque sur une partie des surfaces (widget, action depuis une notification, extension de partage…), part sur autre chose qu'un résultat obtenu, ou l'une des Fondations est incomplète |
+| **Partiel** | L'event manque sur une partie des surfaces (widget, action depuis une notification, extension de partage…), part sur autre chose qu'un résultat obtenu (une synchronisation, un import, un résultat automatique envoyé depuis l'arrière-plan), ou l'une des Fondations est incomplète |
 | **Non mesurable** | Aucune action cœur définie, ou aucun event qui la signale |
 
 ## KPI complémentaires
@@ -70,7 +82,7 @@ Ce KPI répond directement à la question du pilier : parmi ceux qui viennent, c
 
 | Propriété | Valeurs |
 |---|---|
-| `core_action_type` | Type d'action cœur, propre à l'app. Même propriété que sur `aha_moment_reached` |
+| `core_action_type` | Type d'action cœur, propre à l'app. Même propriété que sur `aha_moment_reached`. Un [résultat automatique](#les-résultats-automatiques) a son propre type |
 | `feature_name` | Nom de la feature, propre à l'app : `export_pdf`, `set_goal`… La liste est fermée et documentée dans le plan de tracking |
 | `user_plan` | Palier de l'offre au moment où la feature est utilisée, si l'app en a une payante. C'est une copie de la propriété utilisateur des Fondations : elle garde la valeur au moment de l'usage, quand la propriété utilisateur affiche souvent la valeur actuelle |
 | `screen_name` | Nom de l'écran, propre à l'app. La liste est fermée et documentée dans le plan de tracking |
@@ -87,6 +99,7 @@ Ce KPI répond directement à la question du pilier : parmi ceux qui viennent, c
 - Mesurer l'engagement en ouvertures d'app ou en durée de session. Un utilisateur peut ouvrir l'app tous les jours sans jamais réaliser l'action cœur.
 - Choisir une navigation comme action cœur : afficher un écran, ouvrir un onglet.
 - Envoyer `core_action_completed` depuis un seul écran, alors que l'action cœur se fait aussi depuis un widget, une notification ou une extension de partage. Sur mobile, ces surfaces comptent.
+- Envoyer `core_action_completed` pour une synchronisation ou un import, ou pour un résultat automatique que l'utilisateur n'a pas vu. L'app travaille, mais personne n'est revenu.
 - Envoyer `feature_used` à l'affichage d'un écran. Ça double `screen_viewed` et ne dit pas si la feature a servi.
 - Laisser `feature_name` ou `screen_name` libres. Sans liste fermée, chaque développeur invente ses valeurs et la même feature apparaît sous trois noms.
 - Envoyer un compteur en propriété (« Nième action cœur »). Il se calcule dans l'outil.

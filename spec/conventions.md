@@ -120,10 +120,13 @@ Source: [Google Analytics for Firebase collection limits](https://support.google
 
 An event the app already sends carries a history: renaming it cuts its KPIs off from their past. AREA therefore never forces an app to rename an event it already sends.
 
-- **The legacy list, written once.** When it adopts AREA, the app lists its existing events once, in `.area/legacy.yaml`, versioned with the app: for each one, the AREA entry it fills, and how its properties and their values map to AREA's when the names differ. The format is in [Adopting AREA in an existing app](mvt.md#adopting-area-in-an-existing-app).
-- **The list is closed at adoption.** Every new event follows AREA, strictly. Only one case adds a line later: AREA renames an entry (event, property or value) that the app already sends. The old name then enters the list, and the app keeps sending it.
-- **A legacy event counts as the AREA entry it fills**, and the app does not also send that entry. Naming checks flag it as `legacy`, not as an error. A required property it lacks makes the KPIs that need it partial. An event outside the list with a non-compliant name is an error.
-- **An event whose meaning is wrong is renamed.** It does not enter the legacy list: the app replaces it with the AREA event.
+- **The legacy list, written once.** When it adopts AREA, the app lists its existing events once, in `.area/legacy.yaml`, versioned with the app: for each one, the AREA entry it fills, and how its properties and their values map to AREA's when the names differ, or a mark that says the event is the app's own. The format is in [Adopting AREA in an existing app](mvt.md#adopting-area-in-an-existing-app).
+- **The list is closed at adoption.** Every new event follows AREA, strictly. A line is added later in one case: AREA renames an entry (event, property or value) that the app already sends. The old name then enters the list, and the app keeps sending it. A list closed before AREA 0.5.0 has a second case, described below.
+- **An own event keeps its name and its properties.** An event the app already sent at adoption and that fills no AREA event enters the list with `own: true`, when its name or one of its properties does not follow these conventions. It counts in no AREA KPI and replaces no AREA event. A property added to it later follows AREA.
+- **A legacy event that fills an AREA entry counts as that entry**, and the app does not also send that entry. A required property it lacks makes the KPIs that need it partial.
+- **Naming checks flag every event of the list as `legacy`, not as an error.** An event outside the list with a non-compliant name is an error. The list only covers names: the rules on [personal data](#personal-data) and consent apply to its events as to any other.
+- **An event whose meaning is wrong fills no AREA entry.** The app sends the AREA event, and may keep its own next to it, as an own event. One exception: an event that carries the name of an AREA event with another meaning changes name, otherwise AREA's KPIs would count it.
+- **A list closed before AREA 0.5.0** could not hold own events. When the app moves to 0.5.0 or later, it may add once those it already sent before `adopted_at`. The date does not change, and the list is closed again.
 - **An event that changes meaning changes name.** Keeping the name would compare two different things in the same chart.
 - **An abandoned event is first marked deprecated**, then removed in a later version.
 

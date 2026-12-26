@@ -29,6 +29,13 @@ test('the fixture is a valid legacy list', () => {
 });
 
 const CASES: [string, (list: any) => void, RegExp][] = [
+  ['an entry with neither "as" nor "own"', (l) => (l.events.account_logout = {}), /account_logout: needs "as".* or "own: true"/],
+  ['an empty entry', (l) => (l.events.account_logout = null), /account_logout: needs "as".* or "own: true"/],
+  ['an entry with both "as" and "own"', (l) => (l.events.account_logout.as = 'feature_used'), /account_logout: has both "as" and "own"/],
+  ['an "own" that is not true', (l) => (l.events.account_logout.own = false), /"own" is false, its only value is true/],
+  ['an own event with a mapping of properties', (l) => (l.events.export_completed.properties = { success: 'is_done' }), /"properties" only goes with "as"/],
+  ['an unknown key on an own event', (l) => (l.events.account_logout.note = 'x'), /account_logout: unknown key "note"/],
+  ['an own event under the name of an AREA event', (l) => (l.events.feature_used = { own: true }), /already an AREA event, an own event cannot carry its name/],
   ['a missing adopted_at', (l) => delete l.adopted_at, /adopted_at: undefined/],
   ['an impossible date', (l) => (l.adopted_at = '2026-02-30'), /adopted_at: "2026-02-30"/],
   ['a version that is not one', (l) => (l.area_version = 'latest'), /area_version: "latest"/],
@@ -48,6 +55,29 @@ for (const [name, change, expected] of CASES) {
     assert.ok(errors.some((e) => expected.test(e)), `expected ${expected} in ${JSON.stringify(errors)}`);
   });
 }
+
+test('an own event is accepted by the types and fills no AREA event', () => {
+  const list = fixture();
+  const withOwn = legacyTypes(list, registry as Registry);
+  assert.match(withOwn, /LegacyEventName = .*'account_logout' \| 'export_completed';/);
+  assert.match(withOwn, /FilledEventName = 'core_action_completed' \| 'app_opened' \| 'onboarding_completed';/);
+  assert.doesNotMatch(withOwn, /account_logout: '/);
+  // Without them, the rest of the module is the same: own events only add their lines.
+  delete list.events.account_logout;
+  delete list.events.export_completed;
+  const without = legacyTypes(list, registry as Registry);
+  const added = withOwn.split('\n').filter((line) => !without.split('\n').includes(line));
+  assert.equal(added.length, 5, added.join('\n'));
+  assert.doesNotMatch(without, /own event/);
+});
+
+test('a list of own events only fills nothing', () => {
+  const list = { area_version: '0.5.0', adopted_at: '2026-12-01', events: { account_logout: { own: true } } } as const;
+  assert.deepEqual(check(list), { errors: [], warnings: [] });
+  const source = legacyTypes(list, registry as Registry);
+  assert.match(source, /FilledEventName = never;/);
+  assert.match(source, /LEGACY_EVENTS = \{\} as const;/);
+});
 
 test('without a list, the types are the AREA names', () => {
   const source = legacyTypes(undefined, registry as Registry);
