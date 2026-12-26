@@ -89,7 +89,7 @@ events:
       source:                          # different values: the name and the values
         as: entry_point
         values: { push: notification, home_icon: icon }
-  account_logout:                      # an event of the app's own: it fills no AREA entry
+  account_logout:                      # an event of the app's own
     own: true                          # it keeps its name and its properties
 ```
 
