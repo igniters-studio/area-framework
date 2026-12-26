@@ -2,13 +2,13 @@
 
 # AREA Framework
 
-*Traduction de v0.4.1. La version anglaise fait référence : [English](README.md).*
+*Traduction de v0.5.0. La version anglaise fait référence : [English](README.md).*
 
 **Le framework pour mesurer l'usage d'une app mobile.**
 
 AREA part des objectifs de l'équipe. Il en tire les questions à se poser, les KPI qui y répondent, et les actions que l'app doit enregistrer pour les calculer : les events. Une base commune à toutes les apps mobiles, que chacune complète avec ses propres questions.
 
-`v0.4.1` · Texte [CC BY 4.0](LICENSE), registre [CC0 1.0](registry/LICENSE) · [English](README.md) · Français
+`v0.5.0` · Texte [CC BY 4.0](LICENSE), registre [CC0 1.0](registry/LICENSE) · [English](README.md) · Français
 
 ```mermaid
 flowchart LR
@@ -60,7 +60,7 @@ Chaque KPI de référence se lit avec son volume, et s'accompagne d'un verdict :
 ## Quand utiliser AREA
 
 - **Avant la première ligne de code d'une nouvelle app**, pour écrire le plan de tracking.
-- **Pour auditer une app existante** : son tracking permet-il de lire les quatre piliers ? Ses events existants gardent leur nom, listés une fois dans sa liste des events hérités, et jouent les rôles du socle ([Minimum Viable Tracking](spec/fr/mvt.md#adopter-area-dans-une-app-existante)).
+- **Pour auditer une app existante** : son tracking permet-il de lire les quatre piliers ? Ses events existants gardent leur nom, listés une fois dans sa liste des events hérités, et ceux qui jouent déjà un rôle AREA continuent de le jouer ([Minimum Viable Tracking](spec/fr/mvt.md#adopter-area-dans-une-app-existante)).
 - **À chaque nouvelle feature**, pour la rattacher aux piliers plutôt que de lui inventer ses propres métriques.
 
 AREA se pense à l'échelle de l'app entière. Une feature n'a pas son propre framework : elle se rattache aux quatre piliers, et ses questions propres s'ajoutent au-delà du Minimum Viable Tracking.

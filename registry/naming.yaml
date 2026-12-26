@@ -1,7 +1,7 @@
 # AREA Framework — naming rules
 # License: CC0 1.0 (registry). The prose of the spec is under CC BY 4.0.
 # Machine-readable version of spec/conventions.md (English) and spec/fr/conventions.md (French).
-area_version: 0.4.1
+area_version: 0.5.0
 stability: development
 
 language: en  # event and property names are always in English
@@ -125,17 +125,20 @@ promotion:
 
 legacy_events:   # an event the app already sends keeps its name (spec/conventions.md, Renaming and evolving)
   file: .area/legacy.yaml   # in the app's repo, versioned with the app
-  written: Once, when the app adopts AREA. Each existing event, the AREA entry it fills, and the mapping of its properties and values when the names differ.
+  written: Once, when the app adopts AREA. Each existing event, the AREA entry it fills, and the mapping of its properties and values when the names differ; or own, for an event of the app's own that fills none.
   closed_at: adopted_at   # from that date, every new event follows AREA strictly
   additions: Only when AREA renames an entry (event, property or value) that the app already sends. The old name enters the list.
+  additions_before_0_5_0: A list closed under a version before 0.5.0 could not hold own events. When the app moves to 0.5.0 or later, it may add once those it already sent before adopted_at. The date does not change.
   format:
     area_version: The version of AREA the app follows at adoption.
     adopted_at: The date the list closes, as YYYY-MM-DD.
     events: 'Keyed by the name the app sends: { as: <AREA event>, properties: { <app property>: <AREA property> } }.'
+    own_event: '<app event>: { own: true }, for an event that fills no AREA event. It keeps its name and its properties. Exclusive with as, and without properties.'
     property_with_values: 'When the values differ too: <app property>: { as: <AREA property>, values: { <app value>: <AREA value> } }.'
   scoring:
     counts_as: A legacy event counts as the AREA entry it fills. The app does not also send that entry.
-    naming_check: legacy   # flagged as legacy, never as an error
+    own_event: Fills no AREA event, counts in no KPI and replaces no AREA event.
+    naming_check: legacy   # every listed event, own events and their properties included, is flagged as legacy, never as an error
     missing_required_property: partial   # the KPIs that need the property are partial
     unlisted_non_compliant_event: error
 

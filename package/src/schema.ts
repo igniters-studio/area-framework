@@ -54,6 +54,7 @@ export interface Naming {
     readonly written: Text;
     readonly closed_at: string;
     readonly additions: Text;
+    readonly additions_before_0_5_0: Text;
     readonly format: { readonly [field: string]: Text };
     readonly scoring: { readonly [rule: string]: Text };
   };

@@ -46,11 +46,13 @@ registry files (`Registry`, `Event`, `Property`, `Kpi`…).
 
 An app that adopts AREA with events it already sends keeps their names. It lists them once, at
 adoption, in `.area/legacy.yaml`: for each one, the AREA event it fills, and its properties and
-values when their names differ. The list then closes: every new event follows AREA, and only a
-rename by AREA adds a line ([the rule](https://igniters-studio.github.io/area-framework/spec/conventions/#renaming-and-evolving)).
+values when their names differ. An event of the app's own, which fills no AREA event, is marked
+`own: true`: it keeps its name and its properties, and counts in no KPI of AREA. The list then
+closes: every new event follows AREA, and only a rename by AREA adds a line. A list closed before
+0.5.0 may add its own events once ([the rule](https://igniters-studio.github.io/area-framework/spec/conventions/#renaming-and-evolving)).
 
 ```yaml
-area_version: 0.4.1
+area_version: 0.5.0
 adopted_at: 2026-12-01
 events:
   workout_saved:
@@ -63,6 +65,8 @@ events:
       source:
         as: entry_point
         values: { push: notification, home_icon: icon }
+  account_logout:
+    own: true
 ```
 
 Check it against the registry, then write your app's types from it:
@@ -78,6 +82,7 @@ import type { AppEventName, AppPropertiesOf } from './area.gen';
 declare function track<E extends AppEventName>(event: E, properties: AppPropertiesOf<E>): void;
 
 track('workout_saved', { workout_kind: 'run' }); // a legacy event, under its own names
+track('account_logout', {}); // an own event, with the properties it already has
 track('feature_used', { feature_name: 'export' }); // an AREA event
 track('core_action_completed', { core_action_type: 'run' }); // error: workout_saved fills it
 track('workout_logged', {}); // error: neither AREA nor the list knows it

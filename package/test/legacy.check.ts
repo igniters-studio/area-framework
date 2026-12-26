@@ -27,6 +27,13 @@ export const notification: AppPropertiesOf<'App Opened'> = { source: 'notificati
 // A property left out of the mapping keeps its AREA name.
 export const done: AppPropertiesOf<'onboarding_done'> = { onboarding_version: 'v2' };
 
+// An own event keeps its name and its properties, whatever they are.
+export const logout: AppPropertiesOf<'account_logout'> = {};
+export const exported: AppPropertiesOf<'export_completed'> = { success: true, formats: ['pdf'] };
+export const own: AppEventName = 'account_logout';
+// @ts-expect-error an own event fills no AREA event
+export const ownFills = LEGACY_EVENTS.account_logout;
+
 // AREA events the list does not fill stay available.
 export const name: AppEventName = 'feature_used';
 export const used: AppPropertiesOf<'feature_used'> = { feature_name: 'export' };

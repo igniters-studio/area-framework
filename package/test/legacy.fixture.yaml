@@ -1,4 +1,4 @@
-# An app that adopted AREA with three events it already sent. Used by the type checks.
+# An app that adopted AREA with events it already sent: three fill an AREA event, two are its own. Used by the type checks.
 area_version: 0.2.0
 adopted_at: 2026-12-01
 events:
@@ -15,3 +15,7 @@ events:
       first_launch: is_first_launch
   onboarding_done:
     as: onboarding_completed
+  account_logout:            # a name that does not follow AREA
+    own: true
+  export_completed:          # a compliant name, with a property that is not: success
+    own: true

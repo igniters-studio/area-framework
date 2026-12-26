@@ -1,6 +1,6 @@
 # 0002. Legacy events are mapped once
 
-- Status: accepted
+- Status: accepted, amended by [0003](0003-own-events-in-the-legacy-list.md) (own events)
 - Date: 2026-12-01
 
 ## Context

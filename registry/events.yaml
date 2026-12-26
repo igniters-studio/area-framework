@@ -4,7 +4,7 @@
 # pillar: the pillar the event mainly serves; omitted for app_opened, which serves every pillar, and for foundations events.
 # role: core events are roles. An existing app keeps the event names it already sends: its legacy list (naming.yaml, legacy_events) says which AREA entry each one fills.
 # properties: required ones are always sent; optional ones only when their condition holds. Values are in properties.yaml.
-area_version: 0.4.1
+area_version: 0.5.0
 
 events:
   # ── Core ───────────────────────────────────────────────
@@ -33,6 +33,7 @@ events:
     layer: core
     role: true
     when: Each completion of the core action, the first one included, from every surface where it happens.
+    notes: An outcome the app produces on its own counts only when it delivers the value the user set up, has its own core_action_type, and is sent when the user sees new results in the open app, once for all of them. Never from the background, never when nothing is new. A sync, an import, a restore or a migration alone never counts.
     properties:
       required: [core_action_type]
     stability: development

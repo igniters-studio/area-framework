@@ -7,6 +7,32 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-26
+
+### Added
+
+- **Own events in the legacy list** (conventions, Minimum Viable Tracking, npm package): an event the
+  app already sent when it adopted AREA, and that fills no AREA event, now enters `.area/legacy.yaml`
+  with `own: true`. It keeps its name and its properties, naming checks flag it as `legacy`, and it
+  counts in no AREA KPI. Until now, such an event with a non-compliant name or property had to be
+  renamed or removed, against AREA's own guarantee. A list closed under an earlier version may add
+  these events once, when the app moves to 0.5.0. Existing lists stay valid and give the same types.
+- **Automatic outcomes** (Engagement, Retention): when the app produces the outcome of the core action
+  on its own, it counts only if it delivers the value the user set up, has its own
+  `core_action_type`, and is sent when the user sees new results in the open app. A sync, an import, a
+  restore or a migration alone never counts. The core usage rate and core retention are then also
+  read by type.
+
+### Changed
+
+- **An event whose meaning is wrong** (conventions) no longer has to disappear: the app sends the AREA
+  event, and may keep its own next to it, as an own event. Only an event that carries the name of an
+  AREA event with another meaning changes name.
+- **Verdicts of the core usage rate and of core retention**: partial when `core_action_completed` is
+  sent for a sync, an import, or an automatic outcome from the background.
+- **Type `LegacyEvent`** (npm package): it is now either an entry with `as` or an entry with
+  `own: true`. Code that reads `as` has to handle its absence.
+
 ## [0.4.1] - 2026-12-19
 
 ### Fixed

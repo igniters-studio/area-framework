@@ -1,6 +1,6 @@
 # Minimum Viable Tracking
 
-*Traduction de v0.4.1. La version anglaise fait référence : [English](../mvt.md).*
+*Traduction de v0.5.0. La version anglaise fait référence : [English](../mvt.md).*
 
 Le Minimum Viable Tracking est le tracking qu'AREA attend de toute app pour lire ses quatre piliers. Il se construit en trois couches : les Fondations, un socle d'events commun à toutes les apps, et les events des mécaniques que l'app contient. Pour une app courante, il compte une douzaine d'events, et il en tire plus d'une quinzaine de KPI.
 
@@ -55,7 +55,7 @@ Les mécaniques ajoutent leurs propres KPI : complétion de l'onboarding, abando
 
 Ces trois events sont les seuls dont dépendent les KPI de référence des piliers, à une exception près : celui de l'Advocacy part de l'aha moment, puis compte `invite_shared`, envoyé quand un utilisateur partage l'app (voir [les mécaniques](#les-mécaniques)).
 
-**Les utilisateurs actifs** d'une période sont ceux qui émettent au moins un `app_opened` ou un `core_action_completed`. Le second compte parce que l'action cœur peut se faire sans ouvrir l'app, depuis un widget, une action de notification ou une extension.
+**Les utilisateurs actifs** d'une période sont ceux qui émettent au moins un `app_opened` ou un `core_action_completed`. Le second compte parce que l'action cœur peut se faire sans ouvrir l'app, depuis un widget, une action de notification ou une extension. Un résultat que l'app produit seule ne rend jamais un utilisateur actif sans que l'app soit ouverte (voir [les résultats automatiques](pillars/engagement.md#les-résultats-automatiques)).
 
 **Les nouveaux utilisateurs** d'une période sont ceux dont le `app_opened` avec `is_first_launch` tombe dans cette période. Un utilisateur réinitialisé à la déconnexion, ou une app existante qui adopte AREA (voir [plus bas](#adopter-area-dans-une-app-existante)), ne crée donc pas de faux nouveaux utilisateurs.
 
@@ -75,10 +75,10 @@ Le jour où une version de l'app introduit AREA, ses utilisateurs ne sont pas no
 - **Les KPI de cohorte ne se lisent que sur les cohortes entrées après la bascule.** Les cohortes plus anciennes n'ont pas d'aha moment tracé.
 - **L'aha moment des utilisateurs existants n'est pas reconstitué.** Leur première action cœur après la bascule n'est pas leur aha moment : l'app n'envoie `aha_moment_reached` qu'aux utilisateurs entrés après la bascule.
 
-Ses events existants gardent leur nom. Avant la bascule, l'app écrit une fois sa **liste des events hérités** : `.area/legacy.yaml`, dans son repo et versionné avec lui. Pour chaque event qu'elle envoie déjà, la liste donne l'entrée AREA qu'il remplit, et la correspondance de ses propriétés et de leurs valeurs quand les noms diffèrent :
+Ses events existants gardent leur nom. Avant la bascule, l'app écrit une fois sa **liste des events hérités** : `.area/legacy.yaml`, dans son repo et versionné avec lui. Pour chaque event qu'elle envoie déjà, la liste donne l'entrée AREA qu'il remplit, et la correspondance de ses propriétés et de leurs valeurs quand les noms diffèrent. Un event propre à l'app, qui ne remplit aucune entrée AREA, est marqué `own: true` :
 
 ```yaml
-area_version: 0.4.1      # la version d'AREA que l'app suit à l'adoption
+area_version: 0.5.0      # la version d'AREA que l'app suit à l'adoption
 adopted_at: 2026-12-01   # le jour où la liste se ferme
 events:
   workout_saved:                       # le nom que l'app envoie déjà
@@ -91,9 +91,13 @@ events:
       source:                          # valeurs différentes : le nom et les valeurs
         as: entry_point
         values: { push: notification, home_icon: icon }
+  account_logout:                      # un event propre à l'app : il ne remplit aucune entrée AREA
+    own: true                          # il garde son nom et ses propriétés
 ```
 
-Une propriété se fait correspondre par son nom seul quand ses valeurs sont déjà celles d'AREA, ou par `as` et `values` quand elles diffèrent. À partir d'`adopted_at`, la liste est fermée : tout nouvel event suit AREA, et les seules lignes ajoutées ensuite sont les anciens noms des entrées qu'AREA renomme (voir [Renommer et faire évoluer](conventions.md#renommer-et-faire-évoluer) dans les conventions). Son historique dans le repo montre que rien d'autre n'a été ajouté.
+Une propriété se fait correspondre par son nom seul quand ses valeurs sont déjà celles d'AREA, ou par `as` et `values` quand elles diffèrent. Chaque event porte soit `as`, soit `own: true`, jamais les deux. Un event qui joue un rôle AREA se liste avec `as`, même si un autre nom lui irait mieux : marqué `own`, il ne compterait dans aucun KPI. Un event propre à l'app dont le nom et les propriétés suivent déjà les conventions n'a pas besoin de ligne.
+
+À partir d'`adopted_at`, la liste est fermée : tout nouvel event suit AREA, et les seules lignes ajoutées ensuite sont les anciens noms des entrées qu'AREA renomme et, une seule fois, pour une liste fermée avant AREA 0.5.0, les events propres à l'app qu'elle envoyait déjà (voir [Renommer et faire évoluer](conventions.md#renommer-et-faire-évoluer) dans les conventions). Son historique dans le repo montre que rien d'autre n'a été ajouté.
 
 ## Lire les KPI
 
@@ -166,7 +170,7 @@ Le plan de tracking est le document de l'app qui dit ce qu'elle trace et pourquo
 - **Les fenêtres et les seuils choisis** : la fenêtre d'activation, la lecture de la rétention par jour ou par fenêtre, le seuil des utilisateurs intensifs.
 - **Les mécaniques présentes dans l'app**, donc les events qui deviennent obligatoires.
 - **Les listes fermées propres à l'app** : `feature_name`, `screen_name`, `step_name`, `content_type`.
-- **La liste des events hérités** (`.area/legacy.yaml`) : les events existants, l'entrée AREA que chacun remplit, et la correspondance de leurs propriétés et de leurs valeurs.
+- **La liste des events hérités** (`.area/legacy.yaml`) : les events existants, l'entrée AREA que chacun remplit, avec la correspondance de ses propriétés et de leurs valeurs, ou la marque des events propres à l'app.
 - **Les changements de dispositif** qui touchent un KPI, comme les endroits où l'app propose de la partager, ou la fréquence de la question de satisfaction.
 - **Les questions propres à l'app**, et les events qui y répondent.
 
