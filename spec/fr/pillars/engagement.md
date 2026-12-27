@@ -40,6 +40,25 @@ Une synchronisation, un import, une restauration ou une migration seuls ne compt
 
 Avec un type automatique, le taux d'usage cœur et la rétention cœur se lisent aussi par `core_action_type`, pour distinguer les utilisateurs qui réalisent eux-mêmes l'action cœur de ceux qui viennent seulement en voir les résultats.
 
+### D'où part l'action
+
+`core_action_type` dit **ce que** l'utilisateur a fait. Il ne dit pas **d'où il l'a lancé** : de l'accueil, de ses favoris, d'une notification. Quand l'app a besoin de cette réponse, elle ajoute la propriété facultative `action_source` à `core_action_completed`, ainsi qu'à `aha_moment_reached` et `feature_used`, avec le même sens. Aucun KPI ne l'exige : elle sert à les découper.
+
+**Par défaut, sa valeur est le nom de l'écran où l'utilisateur a lancé l'action**, pas celui de l'écran qui envoie l'event. Dans une app de méditation, un utilisateur choisit une séance dans ses favoris et la termine dans le lecteur :
+
+| | Valeur | Ce qu'elle apprend |
+|---|---|---|
+| **Juste** | `action_source: favorites` | Les favoris mènent à des séances terminées |
+| **Faux** | `action_source: player` | Rien : toutes les séances se terminent dans le lecteur, donc la valeur ne change jamais |
+
+- **Une action faite sur place**, comme marquer une séance comme faite depuis une liste, part de l'écran courant : la liste, pas l'écran d'avant.
+- **Une action lancée hors des écrans de l'app** le dit : `notification`, `link`, `widget`.
+- **Un [résultat automatique](#les-résultats-automatiques)** ne porte pas la propriété : l'utilisateur ne l'a lancé de nulle part, et son `core_action_type` dit déjà qu'il est automatique.
+
+L'app peut remplacer ce défaut par sa propre liste fermée, plus fine ou plus large que ses écrans, écrite dans le plan de tracking : `home`, `favorites`, `program`, `search`, `notification`, `link`.
+
+`entry_point` répond à une autre question : ce qui a amené l'app au premier plan. Un utilisateur peut ouvrir l'app depuis son icône, puis lancer une séance depuis ses favoris.
+
 ## KPI de référence : le taux d'usage cœur
 
 | | |
@@ -72,8 +91,8 @@ Ce KPI répond directement à la question du pilier : parmi ceux qui viennent, c
 
 | Event | Quand | Propriétés | Obligatoire si |
 |---|---|---|---|
-| `core_action_completed` | À chaque réalisation de l'action cœur, première comprise, depuis toutes les surfaces où elle se fait | `core_action_type` | Toujours (socle) |
-| `feature_used` | Quand l'utilisateur se sert d'une feature identifiée dans le plan de tracking | `feature_name`, `user_plan` | L'app a des features distinctes de l'action cœur |
+| `core_action_completed` | À chaque réalisation de l'action cœur, première comprise, depuis toutes les surfaces où elle se fait | `core_action_type`. Facultative : `action_source` | Toujours (socle) |
+| `feature_used` | Quand l'utilisateur se sert d'une feature identifiée dans le plan de tracking | `feature_name`, et `user_plan` si l'app a une offre payante. Facultative : `action_source` | L'app a des features distinctes de l'action cœur |
 | `screen_viewed` | L'utilisateur affiche un écran | `screen_name` | L'app analyse ses parcours écran par écran |
 
 `screen_viewed` est le nom AREA de la vue d'écran. Certains outils ont leur propre event de vue d'écran, au nom réservé : la couche qui envoie les events peut traduire `screen_viewed` vers cet event natif, mais le plan de tracking ne connaît qu'un seul nom. Il ne sert à aucun KPI de référence : AREA mesure l'activité avec `app_opened`, pas avec des vues d'écran.
@@ -83,6 +102,7 @@ Ce KPI répond directement à la question du pilier : parmi ceux qui viennent, c
 | Propriété | Valeurs |
 |---|---|
 | `core_action_type` | Type d'action cœur, propre à l'app. Même propriété que sur `aha_moment_reached`. Un [résultat automatique](#les-résultats-automatiques) a son propre type |
+| `action_source` | D'où l'utilisateur a lancé l'action : par défaut, le nom de l'écran d'où il l'a lancée (voir [d'où part l'action](#doù-part-laction)). La liste est fermée et documentée dans le plan de tracking |
 | `feature_name` | Nom de la feature, propre à l'app : `export_pdf`, `set_goal`… La liste est fermée et documentée dans le plan de tracking |
 | `user_plan` | Palier de l'offre au moment où la feature est utilisée, si l'app en a une payante. C'est une copie de la propriété utilisateur des Fondations : elle garde la valeur au moment de l'usage, quand la propriété utilisateur affiche souvent la valeur actuelle |
 | `screen_name` | Nom de l'écran, propre à l'app. La liste est fermée et documentée dans le plan de tracking |
@@ -101,6 +121,7 @@ Ce KPI répond directement à la question du pilier : parmi ceux qui viennent, c
 - Envoyer `core_action_completed` depuis un seul écran, alors que l'action cœur se fait aussi depuis un widget, une notification ou une extension de partage. Sur mobile, ces surfaces comptent.
 - Envoyer `core_action_completed` pour une synchronisation ou un import, ou pour un résultat automatique que l'utilisateur n'a pas vu. L'app travaille, mais personne n'est revenu.
 - Envoyer `feature_used` à l'affichage d'un écran. Ça double `screen_viewed` et ne dit pas si la feature a servi.
+- Envoyer dans `action_source` l'écran qui envoie l'event au lieu de celui où l'utilisateur a lancé l'action. Une propriété qui a toujours la même valeur n'apprend rien.
 - Laisser `feature_name` ou `screen_name` libres. Sans liste fermée, chaque développeur invente ses valeurs et la même feature apparaît sous trois noms.
 - Envoyer un compteur en propriété (« Nième action cœur »). Il se calcule dans l'outil.
 - Lire le taux d'usage cœur sans son volume.

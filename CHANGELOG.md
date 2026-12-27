@@ -7,7 +7,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- **`action_source`** (Engagement, Activation, Minimum Viable Tracking): an optional property that says
+  where the user started the action, on `core_action_completed`, `aha_moment_reached` and
+  `feature_used`. By default, the name of the screen they started it from, never the screen that sends
+  the event. The app may write its own closed list in its tracking plan. An automatic outcome does not
+  carry it.
+- **`notification_name`** (Retention): an optional property that says which notification was opened, when
+  several share the same `notification_type`. The app writes its closed list in its tracking plan.
+  `notification_type` stays required, with its closed list.
+- **`query_id`** (conventions) joins the forbidden prefixes of event names. GA4 reserves it for web
+  streams.
+
+An app that sends neither property keeps the same KPIs and the same verdicts.
+
 ### Changed
+
+- **Incoming links** (Retention): the mechanic is present when links given out outside the app open it. A
+  URL scheme alone, which some frameworks require, no longer makes `deep_link_opened` required.
+- **`app_opened`** (Minimum Viable Tracking): the page now says that the system starting the app in the
+  background is not an opening.
+- **`onboarding_started`** (Activation): the common mistakes now include sending it each time the first
+  screen is displayed, or for a user who signs in from it.
 
 - **README**: the link to the other language sits right under the title, in English and in French.
 

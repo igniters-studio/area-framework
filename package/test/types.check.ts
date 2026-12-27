@@ -28,6 +28,18 @@ export const unknownEvent: EventName = 'paywall_shown';
 // An optional property may be left out.
 export const aha: PropertiesOf<'aha_moment_reached'> = { aha_version: 'v1' };
 
+// Where the action starts, and which notification: optional, with the app's own lists.
+type Sources = { action_source: 'home' | 'favorites'; notification_name: 'followed_author' | 'breaking_news' };
+export const started: PropertiesOf<'core_action_completed', Sources> = { core_action_type: 'run', action_source: 'favorites' };
+export const alert: PropertiesOf<'notification_opened', Sources> = {
+  notification_type: 'content_update',
+  delivery_type: 'push',
+  notification_name: 'followed_author',
+};
+export const unnamed: PropertiesOf<'notification_opened'> = { notification_type: 'content_update', delivery_type: 'push' };
+// @ts-expect-error a source outside the app's list
+export const wrongSource: PropertiesOf<'feature_used', Sources> = { feature_name: 'export', action_source: 'player' };
+
 // App-defined lists stay `string` by default…
 export const anyFeature: PropertiesOf<'feature_used'> = { feature_name: 'anything' };
 

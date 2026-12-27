@@ -38,6 +38,25 @@ A sync, an import, a restore or a migration alone never counts: it moves data, w
 
 With an automatic type, the core usage rate and core retention are also read by `core_action_type`, to tell the users who complete the core action themselves from those who only come to see its results.
 
+### Where the action starts
+
+`core_action_type` says **what** the user did. It does not say **where they started it**: from the home screen, from their favorites, from a notification. When the app needs that answer, it adds the optional property `action_source` to `core_action_completed`, and to `aha_moment_reached` and `feature_used` with the same meaning. No KPI requires it: it breaks them down.
+
+**By default, its value is the name of the screen where the user started the action**, not the screen that sends the event. In a meditation app, a user picks a session in their favorites and finishes it in the player:
+
+| | Value | What it tells |
+|---|---|---|
+| **Right** | `action_source: favorites` | Favorites lead to finished sessions |
+| **Wrong** | `action_source: player` | Nothing: every session ends in the player, so the value never changes |
+
+- **An action done on the spot**, such as marking a session as done from a list, starts on the current screen: the list, not the screen before it.
+- **An action started outside the app's screens** says so: `notification`, `link`, `widget`.
+- **An [automatic outcome](#automatic-outcomes)** does not carry the property: the user started it from nowhere, and its `core_action_type` already says that it is automatic.
+
+The app can replace this default with its own closed list, finer or coarser than its screens, written in the tracking plan: `home`, `favorites`, `program`, `search`, `notification`, `link`.
+
+`entry_point` answers another question: what brought the app to the foreground. A user can open the app from its icon, then start a session from their favorites.
+
 ## Reference KPI: core usage rate
 
 | | |
@@ -70,8 +89,8 @@ This KPI answers the pillar's question directly: among those who come, how many 
 
 | Event | When | Properties | Required if |
 |---|---|---|---|
-| `core_action_completed` | On each completion of the core action, the first one included, from every surface where it happens | `core_action_type` | Always (core) |
-| `feature_used` | When the user uses a feature listed in the tracking plan | `feature_name`, `user_plan` | The app has features beyond the core action |
+| `core_action_completed` | On each completion of the core action, the first one included, from every surface where it happens | `core_action_type`. Optional: `action_source` | Always (core) |
+| `feature_used` | When the user uses a feature listed in the tracking plan | `feature_name`, and `user_plan` if the app has a paid offer. Optional: `action_source` | The app has features beyond the core action |
 | `screen_viewed` | The user displays a screen | `screen_name` | The app analyzes its flows screen by screen |
 
 `screen_viewed` is the AREA name of the screen view. Some tools have their own screen view event, with a reserved name: the layer that sends events can translate `screen_viewed` into that native event, but the tracking plan knows only one name. No reference KPI uses it: AREA measures activity with `app_opened`, not with screen views.
@@ -81,6 +100,7 @@ This KPI answers the pillar's question directly: among those who come, how many 
 | Property | Values |
 |---|---|
 | `core_action_type` | Type of core action, specific to the app. Same property as on `aha_moment_reached`. An [automatic outcome](#automatic-outcomes) has its own type |
+| `action_source` | Where the user started the action: by default, the name of the screen they started it from (see [where the action starts](#where-the-action-starts)). The list is closed and documented in the tracking plan |
 | `feature_name` | Name of the feature, specific to the app: `export_pdf`, `set_goal`… The list is closed and documented in the tracking plan |
 | `user_plan` | Tier of the offer when the feature is used, if the app has a paid one. It is a copy of the Foundations user property: it keeps the value at the time of use, whereas the user property often shows the current value |
 | `screen_name` | Name of the screen, specific to the app. The list is closed and documented in the tracking plan |
@@ -99,6 +119,7 @@ This KPI answers the pillar's question directly: among those who come, how many 
 - Sending `core_action_completed` from a single screen, when the core action also happens from a widget, a notification or a share extension. On mobile, these surfaces count.
 - Sending `core_action_completed` for a sync or an import, or for an automatic outcome the user has not seen. The app works, but nobody came back.
 - Sending `feature_used` when a screen is displayed. It duplicates `screen_viewed` and does not say whether the feature was used.
+- Sending in `action_source` the screen that sends the event instead of the one where the user started the action. A property that always has the same value tells nothing.
 - Leaving `feature_name` or `screen_name` open. Without a closed list, each developer invents their own values and the same feature shows up under three names.
 - Sending a counter as a property ("Nth core action"). It is computed in the tool.
 - Reading the core usage rate without its volume.

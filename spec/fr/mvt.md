@@ -45,15 +45,18 @@ Les mécaniques ajoutent leurs propres KPI : complétion de l'onboarding, abando
 | Event | Ce qu'il signale | Propriétés |
 |---|---|---|
 | `app_opened` | L'app passe au premier plan : lancement ou retour depuis l'arrière-plan. Il définit les nouveaux utilisateurs et les canaux de retour, et entre dans la définition des utilisateurs actifs | `entry_point`, `is_first_launch` |
-| `aha_moment_reached` | L'utilisateur atteint l'aha moment, tel que l'app l'a défini (voir [l'aha moment](pillars/activation.md#laha-moment)) | `aha_version`, et `core_action_type` si l'aha porte sur une action cœur |
-| `core_action_completed` | Chaque réalisation de l'action cœur, première comprise, depuis toutes les surfaces où elle se fait (écran de l'app, widget, notification, extension de partage…) | `core_action_type` |
+| `aha_moment_reached` | L'utilisateur atteint l'aha moment, tel que l'app l'a défini (voir [l'aha moment](pillars/activation.md#laha-moment)) | `aha_version`, et `core_action_type` si l'aha porte sur une action cœur. Facultative : `action_source` |
+| `core_action_completed` | Chaque réalisation de l'action cœur, première comprise, depuis toutes les surfaces où elle se fait (écran de l'app, widget, notification, extension de partage…) | `core_action_type`. Facultative : `action_source` |
 
 | Propriété | Valeurs |
 |---|---|
 | `entry_point` | Ce qui a amené l'app au premier plan : `icon`, `notification`, `link`, `widget`, `shortcut`, `other` |
 | `is_first_launch` | `true` seulement pour le premier `app_opened` envoyé après l'installation. Il reste vrai tant que cet event n'a pas pu partir, par exemple avant le consentement. Quand le consentement est donné, l'app envoie aussitôt ce `app_opened`, avant `analytics_consent_granted` |
+| `action_source` | D'où l'utilisateur a lancé l'action, si l'app veut le savoir : par défaut, le nom de l'écran d'où il l'a lancée (voir [d'où part l'action](pillars/engagement.md#doù-part-laction)) |
 
 Ces trois events sont les seuls dont dépendent les KPI de référence des piliers, à une exception près : celui de l'Advocacy part de l'aha moment, puis compte `invite_shared`, envoyé quand un utilisateur partage l'app (voir [les mécaniques](#les-mécaniques)).
+
+**Le démarrage de l'app n'est pas une ouverture.** Le système peut la démarrer en arrière-plan sans utilisateur, pour une notification silencieuse ou une tâche de fond : `app_opened` attend alors que l'utilisateur amène l'app au premier plan. Envoyé plus tôt, il compterait des utilisateurs qui n'ont jamais ouvert l'app.
 
 **Les utilisateurs actifs** d'une période sont ceux qui émettent au moins un `app_opened` ou un `core_action_completed`. Le second compte parce que l'action cœur peut se faire sans ouvrir l'app, depuis un widget, une action de notification ou une extension. Un résultat que l'app produit seule ne rend jamais un utilisateur actif sans que l'app soit ouverte (voir [les résultats automatiques](pillars/engagement.md#les-résultats-automatiques)).
 
@@ -169,7 +172,7 @@ Le plan de tracking est le document de l'app qui dit ce qu'elle trace et pourquo
 - **L'aha moment**, avec son `aha_version` et l'historique de ses définitions.
 - **Les fenêtres et les seuils choisis** : la fenêtre d'activation, la lecture de la rétention par jour ou par fenêtre, le seuil des utilisateurs intensifs.
 - **Les mécaniques présentes dans l'app**, donc les events qui deviennent obligatoires.
-- **Les listes fermées propres à l'app** : `feature_name`, `screen_name`, `step_name`, `content_type`.
+- **Les listes fermées propres à l'app** : `feature_name`, `screen_name`, `step_name`, `content_type`, ainsi que `action_source` et `notification_name` si l'app les envoie.
 - **La liste des events hérités** (`.area/legacy.yaml`) : les events existants, l'entrée AREA que chacun remplit, avec la correspondance de ses propriétés et de leurs valeurs, ou la marque des events propres à l'app.
 - **Les changements de dispositif** qui touchent un KPI, comme les endroits où l'app propose de la partager, ou la fréquence de la question de satisfaction.
 - **Les questions propres à l'app**, et les events qui y répondent.
