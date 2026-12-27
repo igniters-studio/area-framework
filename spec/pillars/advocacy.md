@@ -49,7 +49,7 @@ It also depends on where the app offers the share: a button hidden in the settin
 | Verdict | Condition |
 |---|---|
 | **Measurable** | The aha moment is defined and versioned, the app lets users share it, `aha_moment_reached` and `invite_shared` (sent when the share starts) are sent from every surface where they can happen, `app_opened` is in place with `is_first_launch`, and the Foundations are met |
-| **Partial** | `aha_moment_reached` is sent but the aha moment it stands for is not written down, one of the two events is missing on some surfaces, `invite_shared` fires on something other than the start of the share (the invite screen opened, for example), `is_first_launch` or `aha_version` is missing, or one of the Foundations is incomplete |
+| **Partial** | `aha_moment_reached` is sent but the aha moment it stands for is not written down, one of the two events is missing on some surfaces, `aha_moment_reached` fires on something other than the aha moment, `invite_shared` fires on something other than the start of the share (the invite screen opened, for example), `is_first_launch` or `aha_version` is missing, or one of the Foundations is incomplete |
 | **Not measurable** | No event signals the aha moment or the share, the app does not let users share it, or `app_opened` is not sent. Content sharing, a satisfaction question, an NPS, co-creation or the review prompt alone are not enough |
 
 An app without accounts is not penalized: its verdict only states that it counts installs (see [identity](../foundations.md#1-identity) in the Foundations).

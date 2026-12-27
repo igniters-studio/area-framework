@@ -73,7 +73,7 @@ events:
     pillar: activation
     layer: mechanic
     mechanic: onboarding
-    when: All onboarding steps are completed.
+    when: The user reaches the end of the onboarding, whether they completed or skipped its steps.
     properties:
       required: [onboarding_version]
     stability: development

@@ -78,7 +78,7 @@ An app without accounts is not penalized: its verdict only states that it counts
 | `aha_moment_reached` | The user reaches the aha moment defined by the app | `aha_version`, `core_action_type` if the aha moment is about a core action. Optional: `action_source` | Always (core) |
 | `onboarding_started` | The user starts onboarding | `onboarding_version` | The app has an onboarding |
 | `onboarding_step_completed` | The user moves on from an onboarding step, by completing it or skipping it | `onboarding_version`, `step_name`, `step_index`, `step_total` | The onboarding has several steps |
-| `onboarding_completed` | All the steps are completed | `onboarding_version` | The app has an onboarding |
+| `onboarding_completed` | The user reaches the end of the onboarding, whether they completed or skipped its steps | `onboarding_version` | The app has an onboarding |
 | `permission_granted` | The user grants a permission | `permission_type`, and `permission_scope` if the platform exposes a scope | The app asks for permissions |
 | `permission_denied` | The user denies a permission | `permission_type` | The app asks for permissions |
 

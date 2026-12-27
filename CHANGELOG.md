@@ -32,10 +32,11 @@ An app that sends neither property keeps the same KPIs and the same verdicts.
   screen is displayed, or for a user who signs in from it.
 - **Verdicts of the four reference KPIs**: partial when the event is sent but the aha moment or the core
   action it stands for is not written down; not measurable when `app_opened` is not sent. The activation
-  and recommendation rates are also partial without `aha_version`, and the activation rate when
-  `aha_moment_reached` fires on something other than the aha moment. The calculation already needed all this.
+  and recommendation rates are also partial without `aha_version`, or when `aha_moment_reached` fires on
+  something other than the aha moment. The calculation already needed all this.
 - **`onboarding_step_completed`** (Activation): sent when the user moves on from a step, whether they
-  completed it or skipped it.
+  completed it or skipped it. `onboarding_completed` is sent when they reach the end, skipped steps
+  included.
 - **`environment`** (Foundations) is not needed when each environment sends to its own project.
 - **`referral_code_applied`** (Advocacy): the condition now says that the referral can come by code or by
   link, as its definition does.

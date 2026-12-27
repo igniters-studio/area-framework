@@ -79,8 +79,8 @@ Une app sans compte n'est pas pénalisée : son verdict précise seulement qu'il
 |---|---|---|---|
 | `aha_moment_reached` | L'utilisateur atteint l'aha moment défini par l'app | `aha_version`, `core_action_type` si l'aha porte sur une action cœur. Facultative : `action_source` | Toujours (socle) |
 | `onboarding_started` | L'utilisateur démarre l'onboarding | `onboarding_version` | L'app a un onboarding |
-| `onboarding_step_completed` | L'utilisateur quitte une étape de l'onboarding pour la suivante, en la remplissant ou en la passant | `onboarding_version`, `step_name`, `step_index`, `step_total` | L'onboarding a plusieurs étapes |
-| `onboarding_completed` | Toutes les étapes sont franchies | `onboarding_version` | L'app a un onboarding |
+| `onboarding_step_completed` | L'utilisateur quitte une étape de l'onboarding, en la remplissant ou en la passant | `onboarding_version`, `step_name`, `step_index`, `step_total` | L'onboarding a plusieurs étapes |
+| `onboarding_completed` | L'utilisateur arrive au bout de l'onboarding, qu'il en ait rempli ou passé les étapes | `onboarding_version` | L'app a un onboarding |
 | `permission_granted` | L'utilisateur accorde une autorisation | `permission_type`, et `permission_scope` si la plateforme expose une portée | L'app demande des autorisations |
 | `permission_denied` | L'utilisateur refuse une autorisation | `permission_type` | L'app demande des autorisations |
 
