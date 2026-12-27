@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- **README**: the link to the other language sits right under the title, in English and in French.
+
 ## [0.5.0] - 2026-12-26
 
 ### Added

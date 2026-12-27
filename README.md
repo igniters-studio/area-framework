@@ -2,11 +2,13 @@
 
 # AREA Framework
 
+🇬🇧 English · 🇫🇷 **[Lire en français](README.fr.md)**
+
 **The framework for measuring how a mobile app is used.**
 
 AREA starts from the team's goals. From them come the questions to ask, the KPIs that answer them, and the actions the app has to record to compute them: the events. One base shared by every mobile app, which each app completes with its own questions.
 
-`v0.5.0` · Text [CC BY 4.0](LICENSE), registry [CC0 1.0](registry/LICENSE) · English · [Français](README.fr.md)
+`v0.5.0` · Text [CC BY 4.0](LICENSE), registry [CC0 1.0](registry/LICENSE)
 
 ```mermaid
 flowchart LR
