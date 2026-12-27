@@ -75,8 +75,8 @@ Ce KPI répond directement à la question du pilier : parmi ceux qui viennent, c
 | Verdict | Condition |
 |---|---|
 | **Mesurable** | L'action cœur est définie, `core_action_completed` part à chaque réalisation et depuis toutes les surfaces où elle se fait, `app_opened` est en place, et les Fondations sont respectées |
-| **Partiel** | L'event manque sur une partie des surfaces (widget, action depuis une notification, extension de partage…), part sur autre chose qu'un résultat obtenu (une synchronisation, un import, un résultat automatique envoyé depuis l'arrière-plan), ou l'une des Fondations est incomplète |
-| **Non mesurable** | Aucune action cœur définie, ou aucun event qui la signale |
+| **Partiel** | L'event part, mais l'action cœur qu'il représente n'est écrite nulle part, il manque sur une partie des surfaces (widget, action depuis une notification, extension de partage…), part sur autre chose qu'un résultat obtenu (une synchronisation, un import, un résultat automatique envoyé depuis l'arrière-plan), ou l'une des Fondations est incomplète |
+| **Non mesurable** | Aucun event ne signale l'action cœur, souvent parce qu'elle n'a jamais été définie, ou `app_opened` n'est pas envoyé |
 
 ## KPI complémentaires
 

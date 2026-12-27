@@ -64,7 +64,7 @@ events:
     layer: mechanic
     mechanic: onboarding
     condition: The onboarding has several steps.
-    when: An onboarding step is completed.
+    when: The user moves on from an onboarding step, by completing it or skipping it.
     properties:
       required: [onboarding_version, step_name, step_index, step_total]
     stability: development

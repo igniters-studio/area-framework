@@ -27,8 +27,8 @@ kpis:
     requires_properties: [is_first_launch, aha_version]
     verdicts:
       measurable: The aha moment is defined and versioned, aha_moment_reached is sent from every surface where it can be reached, app_opened is in place with is_first_launch, and the foundations are met.
-      partial: The event is missing on some surfaces, is_first_launch is missing, or one of the foundations is incomplete.
-      not_measurable: No aha moment is defined, or no event signals it.
+      partial: The event is sent but the aha moment it stands for is not written down, it is missing on some surfaces or fires on something other than the aha moment, is_first_launch or aha_version is missing, or one of the foundations is incomplete.
+      not_measurable: No event signals the aha moment, often because it was never defined, or app_opened is not sent.
     notes: An app without accounts is not penalized; its verdict states that the KPI counts installs.
     stability: development
 
@@ -81,8 +81,8 @@ kpis:
     inputs: [app_opened, core_action_completed]
     verdicts:
       measurable: The core action is defined, core_action_completed is sent on every completion and from every surface where it happens, app_opened is in place, and the foundations are met.
-      partial: The event is missing on some surfaces (widget, notification action, share extension…), fires on something other than an outcome (a sync, an import, an automatic outcome sent from the background), or one of the foundations is incomplete.
-      not_measurable: No core action is defined, or no event signals it.
+      partial: The event is sent but the core action it stands for is not written down, it is missing on some surfaces (widget, notification action, share extension…), fires on something other than an outcome (a sync, an import, an automatic outcome sent from the background), or one of the foundations is incomplete.
+      not_measurable: No event signals the core action, often because it was never defined, or app_opened is not sent.
     notes: When a type of the core action is automatic, also read by core_action_type.
     stability: development
 
@@ -136,8 +136,8 @@ kpis:
     requires_properties: [is_first_launch]
     verdicts:
       measurable: The core action is defined, core_action_completed is sent from all its surfaces, app_opened is in place with is_first_launch, and the foundations are met.
-      partial: core_action_completed is missing on some surfaces or fires on something other than an outcome (a sync, an import, an automatic outcome sent from the background), is_first_launch is missing, or one of the foundations is incomplete.
-      not_measurable: No core action is defined, or retention can only be measured on app opens.
+      partial: core_action_completed is sent but the core action it stands for is not written down, it is missing on some surfaces or fires on something other than an outcome (a sync, an import, an automatic outcome sent from the background), is_first_launch is missing, or one of the foundations is incomplete.
+      not_measurable: No event signals the core action, so that retention can only be measured on app opens, or app_opened is not sent.
     notes: An app without accounts is not penalized; its verdict states that retention counts installs and is underestimated on each reinstall. When a type of the core action is automatic, also read by core_action_type.
     stability: development
 
@@ -193,8 +193,8 @@ kpis:
     requires_mechanics: { any_of: [referral] }
     verdicts:
       measurable: The aha moment is defined and versioned, the app lets users share it, aha_moment_reached and invite_shared (sent when the share starts) are sent from every surface where they can happen, app_opened is in place with is_first_launch, and the foundations are met.
-      partial: One of the two events is missing on some surfaces, invite_shared fires on something other than the start of the share (the invite screen opened, for example), is_first_launch is missing, or one of the foundations is incomplete.
-      not_measurable: No aha moment is defined, the app does not let users share it, or no event signals one of the two. Content sharing, a satisfaction question, an NPS, co-creation or the review prompt alone are not enough.
+      partial: aha_moment_reached is sent but the aha moment it stands for is not written down, one of the two events is missing on some surfaces, invite_shared fires on something other than the start of the share (the invite screen opened, for example), is_first_launch or aha_version is missing, or one of the foundations is incomplete.
+      not_measurable: No event signals the aha moment or the share, the app does not let users share it, or app_opened is not sent. Content sharing, a satisfaction question, an NPS, co-creation or the review prompt alone are not enough.
     stability: development
 
   - id: app_share_rate

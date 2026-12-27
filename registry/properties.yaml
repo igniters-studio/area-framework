@@ -21,7 +21,7 @@ properties:
     scope: common
     type: enum
     values: [production, staging, development]
-    description: Detected at runtime, not at build time. KPIs always filter on production.
+    description: Detected at runtime, not at build time. KPIs always filter on production. Not needed when each environment sends to its own project.
     stability: development
 
   # Foundations — user properties

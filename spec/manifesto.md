@@ -46,7 +46,7 @@ The pillars are not new: Activation, Retention and Referral, which became Advoca
 3. **A minimum, not a checklist.** Minimum Viable Tracking is short and applies to every app. Anything beyond it must answer a question specific to the app.
 4. **Outcomes, not taps.** An event describes what the user got, not the button they touched. That way it survives redesigns.
 5. **Foundations before pillars.** Identity, common properties and consent come first: if they are broken, every KPI is wrong.
-6. **Honest about what the app can see.** AREA relies only on events sent from the app. What the app cannot measure reliably is out of scope, and AREA says so. A correlation is presented as a correlation.
+6. **Honest about what the app can see.** AREA relies on what the user does in the app. Its events are sent from the app; a server may send only what it alone knows, such as a reward it grants. What the app cannot measure reliably is out of scope, and AREA says so. A correlation is presented as a correlation.
 7. **Portable from one tool to another.** AREA says what to track, not with which analytics tool, SDK or framework. Its naming constraints follow the strictest tool, so that a plan stays valid everywhere.
 8. **Versioned.** Each entry has a stability level, and AREA evolves through numbered versions. A tracking plan can state which version it follows.
 

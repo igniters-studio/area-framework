@@ -130,7 +130,7 @@ These events are not optional: they become required as soon as the mechanic exis
 | Satisfaction question | `satisfaction_prompt_answered` | Advocacy |
 | NPS | `nps_answered` | Advocacy |
 | Review prompt | `review_prompt_triggered` | Advocacy |
-| App sharing, invitation or referral | `invite_shared`, `referral_code_applied` if the app has a referral program, `referral_link_opened` if it has referral links | Advocacy |
+| App sharing, invitation or referral | `invite_shared`, `referral_code_applied` if the app has a referral program, by code or by link, `referral_link_opened` if it has referral links | Advocacy |
 | Content sharing | `content_shared` | Advocacy |
 | Co-creation | `co_creation_contributed` | Advocacy |
 | Rewards | `reward_received` | Advocacy |

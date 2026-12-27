@@ -57,8 +57,8 @@ The verdict says whether this KPI can be read reliably from the tracking in plac
 | Verdict | Condition |
 |---|---|
 | **Measurable** | The aha moment is defined and versioned, `aha_moment_reached` is sent from every surface where it can be reached (app screen, widget, notification…), `app_opened` is in place with `is_first_launch`, and the Foundations are met |
-| **Partial** | The event is missing on some surfaces, `is_first_launch` is missing, or one of the Foundations is incomplete |
-| **Not measurable** | No aha moment is defined, or no event signals it |
+| **Partial** | The event is sent but the aha moment it stands for is not written down, it is missing on some surfaces or fires on something other than the aha moment, `is_first_launch` or `aha_version` is missing, or one of the Foundations is incomplete |
+| **Not measurable** | No event signals the aha moment, often because it was never defined, or `app_opened` is not sent |
 
 An app without accounts is not penalized: its verdict only states that it counts installs (see [identity](../foundations.md#1-identity) in the Foundations).
 
@@ -77,7 +77,7 @@ An app without accounts is not penalized: its verdict only states that it counts
 |---|---|---|---|
 | `aha_moment_reached` | The user reaches the aha moment defined by the app | `aha_version`, `core_action_type` if the aha moment is about a core action. Optional: `action_source` | Always (core) |
 | `onboarding_started` | The user starts onboarding | `onboarding_version` | The app has an onboarding |
-| `onboarding_step_completed` | An onboarding step is completed | `onboarding_version`, `step_name`, `step_index`, `step_total` | The onboarding has several steps |
+| `onboarding_step_completed` | The user moves on from an onboarding step, by completing it or skipping it | `onboarding_version`, `step_name`, `step_index`, `step_total` | The onboarding has several steps |
 | `onboarding_completed` | All the steps are completed | `onboarding_version` | The app has an onboarding |
 | `permission_granted` | The user grants a permission | `permission_type`, and `permission_scope` if the platform exposes a scope | The app asks for permissions |
 | `permission_denied` | The user denies a permission | `permission_type` | The app asks for permissions |

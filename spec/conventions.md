@@ -18,7 +18,7 @@ This choice differs from the [Segment spec](https://www.twilio.com/docs/segment/
 |---|---|---|
 | `purchase_completed` | `buy_button_tapped` | The purchase can start from several buttons. The tap does not say whether the purchase went through |
 | `permission_granted` + `permission_type: "camera"` | `camera_permission_granted` | The value goes in a property, otherwise each new permission creates an event |
-| `request_submitted` + `screen_name: "home"` | `home_request_button_tapped` | The screen it came from is context, not an event |
+| `request_submitted` + `action_source: "home"` | `home_request_button_tapped` | The screen it came from is context, not an event |
 
 An interaction becomes an event only when it is itself what the KPI measures. Advocacy is such a case: the app cannot see whether the user actually recommended the app, so the share of the app started (`invite_shared`) is what is measured, without knowing whether it went through.
 

@@ -73,8 +73,8 @@ This KPI answers the pillar's question directly: among those who come, how many 
 | Verdict | Condition |
 |---|---|
 | **Measurable** | The core action is defined, `core_action_completed` is sent on every completion and from every surface where it happens, `app_opened` is in place, and the Foundations are met |
-| **Partial** | The event is missing on some surfaces (widget, notification action, share extension…), fires on something other than an outcome (a sync, an import, an automatic outcome sent from the background), or one of the Foundations is incomplete |
-| **Not measurable** | No core action is defined, or no event signals it |
+| **Partial** | The event is sent but the core action it stands for is not written down, it is missing on some surfaces (widget, notification action, share extension…), fires on something other than an outcome (a sync, an import, an automatic outcome sent from the background), or one of the Foundations is incomplete |
+| **Not measurable** | No event signals the core action, often because it was never defined, or `app_opened` is not sent |
 
 ## Secondary KPIs
 

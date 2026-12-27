@@ -39,8 +39,8 @@ La rétention au jour près mesure aussi la fréquence : une app utilisée une f
 | Verdict | Condition |
 |---|---|
 | **Mesurable** | L'action cœur est définie, `core_action_completed` part depuis toutes ses surfaces (écran de l'app, widget, notification…), `app_opened` est en place avec `is_first_launch`, et les Fondations sont respectées |
-| **Partiel** | `core_action_completed` manque sur une partie des surfaces ou part sur autre chose qu'un résultat obtenu (une synchronisation, un import, un résultat automatique envoyé depuis l'arrière-plan), `is_first_launch` est absent, ou l'une des Fondations est incomplète |
-| **Non mesurable** | Aucune action cœur définie, ou la rétention n'est mesurable que sur l'ouverture de l'app |
+| **Partiel** | `core_action_completed` part, mais l'action cœur qu'il représente n'est écrite nulle part, il manque sur une partie des surfaces ou part sur autre chose qu'un résultat obtenu (une synchronisation, un import, un résultat automatique envoyé depuis l'arrière-plan), `is_first_launch` est absent, ou l'une des Fondations est incomplète |
+| **Non mesurable** | Aucun event ne signale l'action cœur, et la rétention n'est alors mesurable que sur l'ouverture de l'app, ou `app_opened` n'est pas envoyé |
 
 Une app sans compte n'est pas pénalisée : son verdict précise seulement que la rétention porte sur des installations, et qu'elle est sous-estimée à chaque réinstallation.
 

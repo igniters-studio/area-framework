@@ -37,8 +37,8 @@ Day-by-day retention also measures frequency: an app used once a week looks bad 
 | Verdict | Condition |
 |---|---|
 | **Measurable** | The core action is defined, `core_action_completed` is sent from all its surfaces (app screen, widget, notification…), `app_opened` is in place with `is_first_launch`, and the Foundations are met |
-| **Partial** | `core_action_completed` is missing on some surfaces, or fires on something other than an outcome (a sync, an import, an automatic outcome sent from the background), `is_first_launch` is missing, or one of the Foundations is incomplete |
-| **Not measurable** | No core action is defined, or retention can only be measured on app opens |
+| **Partial** | `core_action_completed` is sent but the core action it stands for is not written down, it is missing on some surfaces or fires on something other than an outcome (a sync, an import, an automatic outcome sent from the background), `is_first_launch` is missing, or one of the Foundations is incomplete |
+| **Not measurable** | No event signals the core action, so that retention can only be measured on app opens, or `app_opened` is not sent |
 
 An app without accounts is not penalized: its verdict only states that retention counts installs, and that it is underestimated with each reinstall.
 

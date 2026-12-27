@@ -6,28 +6,28 @@ area_version: 0.5.0
 pillars:
   - id: activation
     name: Activation
-    question: Do new users reach the moment where the app proves its value?
+    question: Do new users reach the moment when the app proves its value?
     business_goal_example: Bring as many new users as possible to the value of the app, as fast as possible.
     reference_kpi: activation_rate
     stability: development
 
   - id: retention
     name: Retention
-    question: Do they come back to do what the app is for?
+    question: Do they come back to do what the app exists for?
     business_goal_example: Make users come back, for a long time, for what the app gives them.
     reference_kpi: core_retention
     stability: development
 
   - id: engagement
     name: Engagement
-    question: When they are here, do they use the app for its core purpose?
+    question: When they are there, do they use the app for what it does best?
     business_goal_example: Turn the core action into a habit, and know which features create value.
     reference_kpi: core_usage_rate
     stability: development
 
   - id: advocacy
     name: Advocacy
-    question: Are they willing to recommend it?
+    question: Are they ready to recommend it?
     business_goal_example: Turn satisfied users into a lever for organic growth and product improvement.
     reference_kpi: recommendation_rate
     stability: development

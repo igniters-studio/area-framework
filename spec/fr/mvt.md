@@ -132,7 +132,7 @@ Ces events ne sont pas facultatifs : ils deviennent obligatoires dès que la mé
 | Question de satisfaction | `satisfaction_prompt_answered` | Advocacy |
 | NPS | `nps_answered` | Advocacy |
 | Demande de note | `review_prompt_triggered` | Advocacy |
-| Partage de l'app, invitation ou parrainage | `invite_shared`, `referral_code_applied` si l'app a un parrainage, `referral_link_opened` si elle a des liens de parrainage | Advocacy |
+| Partage de l'app, invitation ou parrainage | `invite_shared`, `referral_code_applied` si l'app a un parrainage, par code ou par lien, `referral_link_opened` si elle a des liens de parrainage | Advocacy |
 | Partage de contenu | `content_shared` | Advocacy |
 | Co-création | `co_creation_contributed` | Advocacy |
 | Récompenses | `reward_received` | Advocacy |

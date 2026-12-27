@@ -20,7 +20,7 @@ Ce choix diffère de la [spec Segment](https://www.twilio.com/docs/segment/conne
 |---|---|---|
 | `purchase_completed` | `buy_button_tapped` | L'achat peut partir de plusieurs boutons. Le tap ne dit pas si l'achat a abouti |
 | `permission_granted` + `permission_type: "camera"` | `camera_permission_granted` | La valeur va dans une propriété, sinon chaque nouvelle autorisation crée un event |
-| `request_submitted` + `screen_name: "home"` | `home_request_button_tapped` | L'écran d'origine est un contexte, pas un event |
+| `request_submitted` + `action_source: "home"` | `home_request_button_tapped` | L'écran d'origine est un contexte, pas un event |
 
 Une interaction devient un event seulement quand elle est elle-même ce que mesure le KPI. C'est le cas de l'Advocacy : l'app ne peut pas voir si l'utilisateur a vraiment recommandé l'app, donc le partage de l'app lancé (`invite_shared`) est ce qu'on mesure, sans savoir s'il a abouti.
 

@@ -39,7 +39,7 @@ The table below is a minimum. Each app can add more as needed, following the con
 |---|---|---|---|
 | `app_version` | Common | Version of the app that sends the event | `2.4.1` |
 | `platform` | Common | The device's operating system | `ios`, `android` |
-| `environment` | Common | Runtime environment | `production`, `staging` for distributed test builds (TestFlight, Play Store internal testing), `development` for local builds and simulators |
+| `environment` | Common | Runtime environment | `production`, `staging` for distributed test builds (TestFlight, Play Store internal testing), `development` for local builds and simulators. Not needed when each environment sends to its own project ([§ 4](#4-separating-test-data)) |
 | `user_plan` | User | Tier of the offer, if the app has a paid one | `free`, `pro`… |
 | `is_trial` | User | The user is on a trial, if the app offers one | `true`, `false` |
 | `is_internal` | User | The user or the device belongs to the team | `true`, `false` |
@@ -63,7 +63,7 @@ A user property is updated every time the state changes, not only at launch. A `
 
 ## 4. Separating test data
 
-- **Development builds, test builds and simulators send nothing to production data.** The best option is a separate project or stream per environment. Failing that, the `environment` property is set everywhere, and the KPIs always filter on `production`.
+- **Development builds, test builds and simulators send nothing to production data.** The best option is a separate project per environment: test builds must reach another project than the store build. Failing that, the `environment` property is set everywhere, and the KPIs always filter on `production`.
 - **The environment is detected at runtime, not at build time.** A TestFlight build is the same binary as the App Store one, and a Play Store internal testing build is compiled like a production build. Read where the install actually comes from (the sandbox receipt on iOS, the install source on Android) or set the environment explicitly.
 - **The team is flagged** with `is_internal`, to be excluded from the KPIs without being removed from the data. The flag is set from the install, through a hidden setting or a dedicated build, not only when a team account signs in.
 
