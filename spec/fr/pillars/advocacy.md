@@ -51,8 +51,8 @@ Il dépend aussi de l'endroit où l'app propose le partage : un bouton caché da
 | Verdict | Condition |
 |---|---|
 | **Mesurable** | L'aha moment est défini et versionné, l'app permet de la partager, `aha_moment_reached` et `invite_shared` (envoyé quand le partage commence) partent depuis toutes les surfaces où ils peuvent se produire, `app_opened` est en place avec `is_first_launch`, et les Fondations sont respectées |
-| **Partiel** | L'un des deux events manque sur une partie des surfaces, `invite_shared` part sur autre chose que le début du partage (l'ouverture de l'écran d'invitation, par exemple), `is_first_launch` est absent, ou l'une des Fondations est incomplète |
-| **Non mesurable** | Aucun aha moment défini, l'app ne permet pas de la partager, ou aucun event ne signale l'un des deux. Le partage de contenu, une question de satisfaction, un NPS, la co-création ou la demande de note seuls ne suffisent pas |
+| **Partiel** | `aha_moment_reached` part, mais l'aha moment qu'il représente n'est écrit nulle part, l'un des deux events manque sur une partie des surfaces, `aha_moment_reached` part sur autre chose que l'aha moment, `invite_shared` part sur autre chose que le début du partage (l'ouverture de l'écran d'invitation, par exemple), `is_first_launch` ou `aha_version` est absent, ou l'une des Fondations est incomplète |
+| **Non mesurable** | Aucun event ne signale l'aha moment ou le partage, l'app ne permet pas de la partager, ou `app_opened` n'est pas envoyé. Le partage de contenu, une question de satisfaction, un NPS, la co-création ou la demande de note seuls ne suffisent pas |
 
 Une app sans compte n'est pas pénalisée : son verdict précise seulement qu'il porte sur des installations (voir [l'identité](../foundations.md#1-lidentité) dans les Fondations).
 
@@ -137,7 +137,7 @@ Un code saisi à la main se mesure sans aucun outil d'attribution. Un lien de pa
 | Event | Quand | Propriétés | Obligatoire si |
 |---|---|---|---|
 | `referral_link_opened` | L'app s'ouvre depuis un lien de parrainage, directement ou après l'installation par un lien différé | | L'app a des liens de parrainage |
-| `referral_code_applied` | Le parrainage est rattaché au compte du filleul, par un code tapé ou porté par le lien | `referral_source` | L'app a un programme de parrainage |
+| `referral_code_applied` | Le parrainage est rattaché au compte du filleul, par un code tapé ou porté par le lien | `referral_source` | L'app a un programme de parrainage, par code ou par lien |
 | `reward_received` | L'utilisateur reçoit une récompense de l'app | `reward_reason`, `reward_type` | L'app récompense ses utilisateurs |
 
 | Propriété | Valeurs |

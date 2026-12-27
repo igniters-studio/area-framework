@@ -21,7 +21,7 @@ properties:
     scope: common
     type: enum
     values: [production, staging, development]
-    description: Detected at runtime, not at build time. KPIs always filter on production.
+    description: Detected at runtime, not at build time. KPIs always filter on production. Not needed when each environment sends to its own project.
     stability: development
 
   # Foundations — user properties
@@ -75,6 +75,12 @@ properties:
     values: app_defined
     description: Type of core action. Same values on aha_moment_reached and core_action_completed. An automatic outcome has its own type.
     stability: development
+  - name: action_source
+    scope: event
+    type: string
+    values: app_defined
+    description: Where the user started the action. By default, the name of the screen they started it from, never the screen that sends the event; notification, link or widget when it starts outside the app's screens. Never sent for an automatic outcome.
+    stability: development
 
   # Activation
   - name: onboarding_version
@@ -127,6 +133,12 @@ properties:
     type: enum
     values: [reminder, re_engagement, streak_reminder, social, promotional, content_update, transactional]
     description: Set in the notification payload by whoever creates the notification, read by the app when it is tapped.
+    stability: development
+  - name: notification_name
+    scope: event
+    type: string
+    values: app_defined
+    description: Which notification of the app it is, e.g. followed_author, breaking_news, to tell apart two notifications of the same notification_type. Set in the payload like notification_type. Never the title of the notification, nor a name or an identifier taken from its content.
     stability: development
   - name: delivery_type
     scope: event

@@ -37,8 +37,8 @@ Day-by-day retention also measures frequency: an app used once a week looks bad 
 | Verdict | Condition |
 |---|---|
 | **Measurable** | The core action is defined, `core_action_completed` is sent from all its surfaces (app screen, widget, notification…), `app_opened` is in place with `is_first_launch`, and the Foundations are met |
-| **Partial** | `core_action_completed` is missing on some surfaces, or fires on something other than an outcome (a sync, an import, an automatic outcome sent from the background), `is_first_launch` is missing, or one of the Foundations is incomplete |
-| **Not measurable** | No core action is defined, or retention can only be measured on app opens |
+| **Partial** | `core_action_completed` is sent but the core action it stands for is not written down, it is missing on some surfaces or fires on something other than an outcome (a sync, an import, an automatic outcome sent from the background), `is_first_launch` is missing, or one of the Foundations is incomplete |
+| **Not measurable** | No event signals the core action, so that retention can only be measured on app opens, or `app_opened` is not sent |
 
 An app without accounts is not penalized: its verdict only states that retention counts installs, and that it is underestimated with each reinstall.
 
@@ -76,14 +76,17 @@ Retention is measured with the core events: `app_opened`, `aha_moment_reached` a
 
 | Event | When | Properties | Required if |
 |---|---|---|---|
-| `notification_opened` | The user taps a notification from the app, whether it opens the app or the app is already in the foreground | `notification_type`, `delivery_type` | The app sends notifications |
-| `deep_link_opened` | The app opens from an external link. A referral link sends [`referral_link_opened`](advocacy.md#referrals) instead | `link_source` | The app receives incoming links |
+| `notification_opened` | The user taps a notification from the app, whether it opens the app or the app is already in the foreground | `notification_type`, `delivery_type`. Optional: `notification_name` | The app sends notifications |
+| `deep_link_opened` | The app opens from an external link. A referral link sends [`referral_link_opened`](advocacy.md#referrals) instead | `link_source` | Links given out outside the app open it: a website, an email, a social post, a QR code |
+
+**A URL scheme alone is not an incoming link.** Some frameworks require one, and the app also uses it for its own needs, such as the return from a sign-in page. The event becomes required when the app gives out links that open it.
 
 ## Properties
 
 | Property | Values |
 |---|---|
 | `notification_type` | `reminder`, `re_engagement`, `streak_reminder`, `social`, `promotional`, `content_update`, `transactional`. The server or the code that creates the notification puts this value in it, so that the app can read it when the notification is opened |
+| `notification_name` | Which notification it is, specific to the app, when several share the same `notification_type`: `followed_author` and `breaking_news` are both `content_update`. Set in the notification like `notification_type`. The list is closed and documented in the tracking plan. Never the title of the notification, nor a name or an identifier taken from its content, such as the author's |
 | `delivery_type` | `local` (scheduled on the device), `push` (sent by a server) |
 | `link_source` | `email`, `social`, `qr_code`, `other`. No `push` value: a notification that opens a link sends `notification_opened`, so the same return is not counted twice. No `referral` value either: a referral link sends `referral_link_opened` |
 
@@ -103,4 +106,5 @@ Retention is measured with the core events: `app_opened`, `aha_moment_reached` a
 - Reading the retention of a low-frequency app day by day.
 - Presenting the gap between activated and non-activated users as a guaranteed gain.
 - Reading D30 retention on a cohort that entered less than 30 days ago.
+- Putting the app's own values in `notification_type`. Its list is closed: what sets two notifications apart goes in `notification_name`.
 - Counting sessions when tools do not measure them the same way from one app to another. Depending on the tool, sessions are captured automatically, configurable or absent.

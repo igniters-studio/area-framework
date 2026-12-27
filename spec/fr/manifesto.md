@@ -48,7 +48,7 @@ Les piliers ne sont pas nouveaux : l'Activation, la Rétention et le Referral, d
 3. **Un minimum, pas une checklist.** Le Minimum Viable Tracking est court et s'applique à toutes les apps. Tout ce qui va au-delà doit répondre à une question propre à l'app.
 4. **Des résultats, pas des taps.** Un event décrit ce que l'utilisateur a obtenu, pas le bouton qu'il a touché. Il survit ainsi aux redesigns.
 5. **Les fondations avant les piliers.** L'identité, les propriétés communes et le consentement passent en premier : s'ils sont cassés, tous les KPI sont faux.
-6. **Honnête sur ce que l'app peut voir.** AREA ne s'appuie que sur les events envoyés depuis l'app. Ce que l'app ne peut pas mesurer de façon fiable est hors périmètre, et c'est dit. Une corrélation est présentée comme une corrélation.
+6. **Honnête sur ce que l'app peut voir.** AREA s'appuie sur ce que l'utilisateur fait dans l'app. Ses events partent de l'app ; un serveur n'envoie que ce qu'il est seul à savoir, comme une récompense qu'il accorde. Ce que l'app ne peut pas mesurer de façon fiable est hors périmètre, et c'est dit. Une corrélation est présentée comme une corrélation.
 7. **Portable d'un outil à l'autre.** AREA dit quoi traquer, pas avec quel outil d'analytics, quel SDK ou quel framework. Ses contraintes de nommage sont calées sur l'outil le plus strict, pour qu'un plan reste valide partout.
 8. **Versionné.** Chaque entrée a un niveau de stabilité, et AREA évolue par versions numérotées. Un plan de tracking peut ainsi indiquer quelle version il suit.
 

@@ -7,7 +7,42 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- **`action_source`** (Engagement, Activation, Minimum Viable Tracking): an optional property that says
+  where the user started the action, on `core_action_completed`, `aha_moment_reached` and
+  `feature_used`. By default, the name of the screen they started it from, never the screen that sends
+  the event. The app may write its own closed list in its tracking plan. An automatic outcome does not
+  carry it.
+- **`notification_name`** (Retention): an optional property that says which notification was opened, when
+  several share the same `notification_type`. The app writes its closed list in its tracking plan.
+  `notification_type` stays required, with its closed list.
+- **`query_id`** (conventions) joins the forbidden prefixes of event names. GA4 reserves it for web
+  streams.
+
+An app that sends neither property keeps the same KPIs and the same verdicts.
+
 ### Changed
+
+- **Incoming links** (Retention): the mechanic is present when links given out outside the app open it. A
+  URL scheme alone, which some frameworks require, no longer makes `deep_link_opened` required.
+- **`app_opened`** (Minimum Viable Tracking): the page now says that the system starting the app in the
+  background is not an opening.
+- **`onboarding_started`** (Activation): the common mistakes now include sending it each time the first
+  screen is displayed, or for a user who signs in from it.
+- **Verdicts of the four reference KPIs**: partial when the event is sent but the aha moment or the core
+  action it stands for is not written down; not measurable when `app_opened` is not sent. The activation
+  and recommendation rates are also partial without `aha_version`, or when `aha_moment_reached` fires on
+  something other than the aha moment. The calculation already needed all this.
+- **`onboarding_step_completed`** (Activation): sent when the user moves on from a step, whether they
+  completed it or skipped it. `onboarding_completed` is sent when they reach the end, skipped steps
+  included.
+- **`environment`** (Foundations) is not needed when each environment sends to its own project.
+- **`referral_code_applied`** (Advocacy): the condition now says that the referral can come by code or by
+  link, as its definition does.
+- **Principle 6** (Manifesto) now allows the events that only a server knows about, such as
+  `reward_received`.
+- **The pillars' questions** in the registry now use the words of the pages.
 
 - **README**: the link to the other language sits right under the title, in English and in French.
 

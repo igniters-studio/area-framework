@@ -56,7 +56,7 @@ limits_checked_on: 2026-11-16
 
 reserved:   # union of the GA4 and Firebase lists, the strictest common tools
   event_names:
-    prefixes: [firebase_, google_, ga_]
+    prefixes: [firebase_, google_, ga_, query_id]   # query_id: GA4, web streams
     names:
       - ad_activeview
       - ad_click

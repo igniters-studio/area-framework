@@ -43,15 +43,18 @@ The mechanics add their own KPIs: onboarding completion, drop-off by step, permi
 | Event | What it signals | Properties |
 |---|---|---|
 | `app_opened` | The app comes to the foreground: launch or return from the background. It defines new users and return channels, and counts toward active users | `entry_point`, `is_first_launch` |
-| `aha_moment_reached` | The user reaches the aha moment, as the app defined it (see [the aha moment](pillars/activation.md#the-aha-moment)) | `aha_version`, and `core_action_type` if the aha moment is about a core action |
-| `core_action_completed` | Each completion of the core action, the first one included, from every surface where it happens (app screen, widget, notification, share extension…) | `core_action_type` |
+| `aha_moment_reached` | The user reaches the aha moment, as the app defined it (see [the aha moment](pillars/activation.md#the-aha-moment)) | `aha_version`, and `core_action_type` if the aha moment is about a core action. Optional: `action_source` |
+| `core_action_completed` | Each completion of the core action, the first one included, from every surface where it happens (app screen, widget, notification, share extension…) | `core_action_type`. Optional: `action_source` |
 
 | Property | Values |
 |---|---|
 | `entry_point` | What brought the app to the foreground: `icon`, `notification`, `link`, `widget`, `shortcut`, `other` |
 | `is_first_launch` | `true` only for the first `app_opened` sent after the install. It stays true until that event could be sent, for example before consent. When consent is given, the app sends this `app_opened` right away, before `analytics_consent_granted` |
+| `action_source` | Where the user started the action, if the app wants to know it: by default, the name of the screen they started it from (see [where the action starts](pillars/engagement.md#where-the-action-starts)) |
 
 These three events are the only ones the pillars' reference KPIs depend on, with one exception: Advocacy's starts from the aha moment, then counts `invite_shared`, sent when a user shares the app (see [mechanics](#mechanics)).
+
+**The start of the app is not an opening.** The system can start it in the background with no user, for a silent push or a background task: `app_opened` then waits until the user brings the app to the foreground. Sent earlier, it would count users who never opened the app.
 
 **Active users** of a period are those who emit at least one `app_opened` or one `core_action_completed`. The second one counts because the core action can happen without opening the app, from a widget, a notification action or an extension. An outcome the app produces on its own never makes a user active without the app open (see [automatic outcomes](pillars/engagement.md#automatic-outcomes)).
 
@@ -127,7 +130,7 @@ These events are not optional: they become required as soon as the mechanic exis
 | Satisfaction question | `satisfaction_prompt_answered` | Advocacy |
 | NPS | `nps_answered` | Advocacy |
 | Review prompt | `review_prompt_triggered` | Advocacy |
-| App sharing, invitation or referral | `invite_shared`, `referral_code_applied` if the app has a referral program, `referral_link_opened` if it has referral links | Advocacy |
+| App sharing, invitation or referral | `invite_shared`, `referral_code_applied` if the app has a referral program, by code or by link, `referral_link_opened` if it has referral links | Advocacy |
 | Content sharing | `content_shared` | Advocacy |
 | Co-creation | `co_creation_contributed` | Advocacy |
 | Rewards | `reward_received` | Advocacy |
@@ -167,7 +170,7 @@ The tracking plan is the app's document that says what it tracks and why. AREA d
 - **The aha moment**, with its `aha_version` and the history of its definitions.
 - **The windows and thresholds chosen**: the activation window, reading retention by day or by window, the power user threshold.
 - **The mechanics present in the app**, and so the events that become required.
-- **The app's own closed lists**: `feature_name`, `screen_name`, `step_name`, `content_type`.
+- **The app's own closed lists**: `feature_name`, `screen_name`, `step_name`, `content_type`, and `action_source` and `notification_name` if the app sends them.
 - **The legacy list** (`.area/legacy.yaml`): the existing events, the AREA entry each one fills, with the mapping of its properties and values, or the mark of the app's own events.
 - **Setup changes** that affect a KPI, such as where the app offers to share it, or how often the satisfaction question is asked.
 - **The app's own questions**, and the events that answer them.

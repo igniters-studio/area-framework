@@ -62,6 +62,13 @@ export const CASES: readonly BrokenCase[] = [
     expect: 'property session_id: reserved name',
   },
   {
+    name: 'an event name that starts with a prefix GA4 reserves for web streams',
+    file: 'events',
+    from: 'name: invite_shared',
+    to: 'name: query_id_shared',
+    expect: 'event query_id_shared: reserved prefix query_id',
+  },
+  {
     name: 'an event no KPI uses',
     file: 'kpis',
     from: 'inputs: [app_opened, core_action_completed, content_shared]',

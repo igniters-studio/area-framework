@@ -12,7 +12,7 @@ events:
     layer: core
     role: true
     when: The app comes to the foreground, at launch or when returning from the background.
-    notes: Defines new users (is_first_launch) and return channels, and counts toward active users.
+    notes: Defines new users (is_first_launch) and return channels, and counts toward active users. Never sent when the system starts the app in the background, with no user.
     properties:
       required: [entry_point, is_first_launch]
     stability: development
@@ -25,7 +25,7 @@ events:
     notes: KPIs read its first occurrence only, so a duplicate does no harm.
     properties:
       required: [aha_version]
-      optional: [core_action_type]   # when the aha moment is about a core action
+      optional: [core_action_type, action_source]   # when the aha moment is about a core action
     stability: development
 
   - name: core_action_completed
@@ -36,6 +36,7 @@ events:
     notes: An outcome the app produces on its own counts only when it delivers the value the user set up, has its own core_action_type, and is sent when the user sees new results in the open app, once for all of them. Never from the background, never when nothing is new. A sync, an import, a restore or a migration alone never counts.
     properties:
       required: [core_action_type]
+      optional: [action_source]   # when the app wants to know where its core action starts
     stability: development
 
   # ── Foundations ────────────────────────────────────────
@@ -63,7 +64,7 @@ events:
     layer: mechanic
     mechanic: onboarding
     condition: The onboarding has several steps.
-    when: An onboarding step is completed.
+    when: The user moves on from an onboarding step, by completing it or skipping it.
     properties:
       required: [onboarding_version, step_name, step_index, step_total]
     stability: development
@@ -72,7 +73,7 @@ events:
     pillar: activation
     layer: mechanic
     mechanic: onboarding
-    when: All onboarding steps are completed.
+    when: The user reaches the end of the onboarding, whether they completed or skipped its steps.
     properties:
       required: [onboarding_version]
     stability: development
@@ -114,7 +115,7 @@ events:
     when: The user uses a feature listed in the tracking plan.
     properties:
       required: [feature_name]
-      optional: [user_plan]   # when the app has a paid offer
+      optional: [user_plan, action_source]   # user_plan when the app has a paid offer, action_source when it wants to know where the feature is used from
     stability: development
 
   # ── Retention ──────────────────────────────────────────
@@ -125,6 +126,7 @@ events:
     when: The user taps a notification from the app, whether it opens the app or the app is already in the foreground.
     properties:
       required: [notification_type, delivery_type]
+      optional: [notification_name]   # when the app sends several notifications of the same type
     stability: development
 
   - name: deep_link_opened

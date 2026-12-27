@@ -49,8 +49,8 @@ It also depends on where the app offers the share: a button hidden in the settin
 | Verdict | Condition |
 |---|---|
 | **Measurable** | The aha moment is defined and versioned, the app lets users share it, `aha_moment_reached` and `invite_shared` (sent when the share starts) are sent from every surface where they can happen, `app_opened` is in place with `is_first_launch`, and the Foundations are met |
-| **Partial** | One of the two events is missing on some surfaces, `invite_shared` fires on something other than the start of the share (the invite screen opened, for example), `is_first_launch` is missing, or one of the Foundations is incomplete |
-| **Not measurable** | No aha moment is defined, the app does not let users share it, or no event signals one of the two. Content sharing, a satisfaction question, an NPS, co-creation or the review prompt alone are not enough |
+| **Partial** | `aha_moment_reached` is sent but the aha moment it stands for is not written down, one of the two events is missing on some surfaces, `aha_moment_reached` fires on something other than the aha moment, `invite_shared` fires on something other than the start of the share (the invite screen opened, for example), `is_first_launch` or `aha_version` is missing, or one of the Foundations is incomplete |
+| **Not measurable** | No event signals the aha moment or the share, the app does not let users share it, or `app_opened` is not sent. Content sharing, a satisfaction question, an NPS, co-creation or the review prompt alone are not enough |
 
 An app without accounts is not penalized: its verdict only states that it counts installs (see [identity](../foundations.md#1-identity) in the Foundations).
 
@@ -135,7 +135,7 @@ A code typed by hand can be measured without any attribution tool. A referral li
 | Event | When | Properties | Required if |
 |---|---|---|---|
 | `referral_link_opened` | The app opens from a referral link, directly or after an install through a deferred link | | The app has referral links |
-| `referral_code_applied` | The referral is attached to the referred user's account, through a code typed or carried by the link | `referral_source` | The app has a referral program |
+| `referral_code_applied` | The referral is attached to the referred user's account, through a code typed or carried by the link | `referral_source` | The app has a referral program, by code or by link |
 | `reward_received` | The user receives a reward from the app | `reward_reason`, `reward_type` | The app rewards its users |
 
 | Property | Values |

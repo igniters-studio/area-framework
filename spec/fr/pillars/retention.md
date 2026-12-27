@@ -39,8 +39,8 @@ La rétention au jour près mesure aussi la fréquence : une app utilisée une f
 | Verdict | Condition |
 |---|---|
 | **Mesurable** | L'action cœur est définie, `core_action_completed` part depuis toutes ses surfaces (écran de l'app, widget, notification…), `app_opened` est en place avec `is_first_launch`, et les Fondations sont respectées |
-| **Partiel** | `core_action_completed` manque sur une partie des surfaces ou part sur autre chose qu'un résultat obtenu (une synchronisation, un import, un résultat automatique envoyé depuis l'arrière-plan), `is_first_launch` est absent, ou l'une des Fondations est incomplète |
-| **Non mesurable** | Aucune action cœur définie, ou la rétention n'est mesurable que sur l'ouverture de l'app |
+| **Partiel** | `core_action_completed` part, mais l'action cœur qu'il représente n'est écrite nulle part, il manque sur une partie des surfaces ou part sur autre chose qu'un résultat obtenu (une synchronisation, un import, un résultat automatique envoyé depuis l'arrière-plan), `is_first_launch` est absent, ou l'une des Fondations est incomplète |
+| **Non mesurable** | Aucun event ne signale l'action cœur, et la rétention n'est alors mesurable que sur l'ouverture de l'app, ou `app_opened` n'est pas envoyé |
 
 Une app sans compte n'est pas pénalisée : son verdict précise seulement que la rétention porte sur des installations, et qu'elle est sous-estimée à chaque réinstallation.
 
@@ -78,14 +78,17 @@ La rétention se mesure avec les events du socle : `app_opened`, `aha_moment_rea
 
 | Event | Quand | Propriétés | Obligatoire si |
 |---|---|---|---|
-| `notification_opened` | L'utilisateur touche une notification de l'app, qu'elle ouvre l'app ou que l'app soit déjà au premier plan | `notification_type`, `delivery_type` | L'app envoie des notifications |
-| `deep_link_opened` | L'app s'ouvre depuis un lien externe. Un lien de parrainage envoie [`referral_link_opened`](advocacy.md#le-parrainage) à la place | `link_source` | L'app reçoit des liens entrants |
+| `notification_opened` | L'utilisateur touche une notification de l'app, qu'elle ouvre l'app ou que l'app soit déjà au premier plan | `notification_type`, `delivery_type`. Facultative : `notification_name` | L'app envoie des notifications |
+| `deep_link_opened` | L'app s'ouvre depuis un lien externe. Un lien de parrainage envoie [`referral_link_opened`](advocacy.md#le-parrainage) à la place | `link_source` | Des liens diffusés hors de l'app l'ouvrent : un site web, un email, une publication sur un réseau social, un QR code |
+
+**Un schéma d'URL seul n'est pas un lien entrant.** Certains frameworks en exigent un, et l'app s'en sert aussi pour ses propres besoins, comme le retour d'une page de connexion. L'event devient obligatoire quand l'app diffuse des liens qui l'ouvrent.
 
 ## Propriétés
 
 | Propriété | Valeurs |
 |---|---|
 | `notification_type` | `reminder`, `re_engagement`, `streak_reminder`, `social`, `promotional`, `content_update`, `transactional`. Le serveur ou le code qui crée la notification y place cette valeur, pour que l'app la lise à l'ouverture |
+| `notification_name` | De quelle notification il s'agit, propre à l'app, quand plusieurs partagent le même `notification_type` : `followed_author` et `breaking_news` sont toutes deux `content_update`. Placée dans la notification comme `notification_type`. La liste est fermée et documentée dans le plan de tracking. Jamais le titre de la notification, ni un nom ou un identifiant tiré de son contenu, comme celui de l'auteur |
 | `delivery_type` | `local` (planifiée sur l'appareil), `push` (envoyée par un serveur) |
 | `link_source` | `email`, `social`, `qr_code`, `other`. Pas de valeur `push` : une notification qui ouvre un lien envoie `notification_opened`, pour ne pas compter deux fois le même retour. Pas de valeur `referral` non plus : un lien de parrainage envoie `referral_link_opened` |
 
@@ -105,4 +108,5 @@ La rétention se mesure avec les events du socle : `app_opened`, `aha_moment_rea
 - Lire au jour près la rétention d'une app à usage peu fréquent.
 - Présenter l'écart entre activés et non activés comme un gain garanti.
 - Lire une rétention à J30 sur une cohorte entrée il y a moins de 30 jours.
+- Mettre des valeurs propres à l'app dans `notification_type`. Sa liste est fermée : ce qui distingue deux notifications va dans `notification_name`.
 - Compter des sessions alors que l'outil ne les mesure pas de la même façon d'une app à l'autre. Selon l'outil, les sessions sont capturées automatiquement, réglables ou absentes.

@@ -41,7 +41,7 @@ Le tableau ci-dessous est un minimum. Chaque app peut en ajouter selon ses besoi
 |---|---|---|---|
 | `app_version` | Commune | Version de l'app qui envoie l'event | `2.4.1` |
 | `platform` | Commune | Système de l'appareil | `ios`, `android` |
-| `environment` | Commune | Environnement d'exécution | `production`, `staging` pour les builds de test distribuées (TestFlight, tests internes du Play Store), `development` pour les builds locales et les simulateurs |
+| `environment` | Commune | Environnement d'exécution | `production`, `staging` pour les builds de test distribuées (TestFlight, tests internes du Play Store), `development` pour les builds locales et les simulateurs. Inutile quand chaque environnement envoie vers son propre projet ([§ 4](#4-la-séparation-des-données-de-test)) |
 | `user_plan` | Utilisateur | Palier de l'offre, si l'app en a une payante | `free`, `pro`… |
 | `is_trial` | Utilisateur | L'utilisateur est en période d'essai, si l'app en propose une | `true`, `false` |
 | `is_internal` | Utilisateur | L'utilisateur ou l'appareil appartient à l'équipe | `true`, `false` |
@@ -65,7 +65,7 @@ Une propriété utilisateur est mise à jour à chaque fois que l'état change, 
 
 ## 4. La séparation des données de test
 
-- **Les builds de développement, de test et les simulateurs n'envoient rien dans les données de production.** Le mieux est un projet ou un flux distinct par environnement. À défaut, la propriété `environment` est renseignée partout, et les KPI filtrent toujours sur `production`.
+- **Les builds de développement, de test et les simulateurs n'envoient rien dans les données de production.** Le mieux est un projet distinct par environnement : les builds de test doivent arriver dans un autre projet que celle du store. À défaut, la propriété `environment` est renseignée partout, et les KPI filtrent toujours sur `production`.
 - **L'environnement se détecte à l'exécution, pas à la compilation.** Une build TestFlight est le même binaire que celle de l'App Store, et une build de test interne du Play Store est compilée comme une build de production. Il faut lire la provenance réelle de l'installation (le reçu sandbox sur iOS, la source d'installation sur Android) ou configurer l'environnement explicitement.
 - **L'équipe est marquée** avec `is_internal`, pour être exclue des KPI sans être retirée des données. Le marquage se fait dès l'installation, par un réglage caché ou une build dédiée, et pas seulement à la connexion d'un compte de l'équipe.
 

@@ -59,8 +59,8 @@ Le verdict dit si ce KPI peut être lu de façon fiable à partir du tracking en
 | Verdict | Condition |
 |---|---|
 | **Mesurable** | L'aha moment est défini et versionné, `aha_moment_reached` part depuis toutes les surfaces où il peut être atteint (écran de l'app, widget, notification…), `app_opened` est en place avec `is_first_launch`, et les Fondations sont respectées |
-| **Partiel** | L'event manque sur une partie des surfaces, `is_first_launch` est absent, ou l'une des Fondations est incomplète |
-| **Non mesurable** | Aucun aha moment défini, ou aucun event qui le signale |
+| **Partiel** | L'event part, mais l'aha moment qu'il représente n'est écrit nulle part, il manque sur une partie des surfaces ou part sur autre chose que l'aha moment, `is_first_launch` ou `aha_version` est absent, ou l'une des Fondations est incomplète |
+| **Non mesurable** | Aucun event ne signale l'aha moment, souvent parce qu'il n'a jamais été défini, ou `app_opened` n'est pas envoyé |
 
 Une app sans compte n'est pas pénalisée : son verdict précise seulement qu'il porte sur des installations (voir [l'identité](../foundations.md#1-lidentité) dans les Fondations).
 
@@ -77,10 +77,10 @@ Une app sans compte n'est pas pénalisée : son verdict précise seulement qu'il
 
 | Event | Quand | Propriétés | Obligatoire si |
 |---|---|---|---|
-| `aha_moment_reached` | L'utilisateur atteint l'aha moment défini par l'app | `aha_version`, `core_action_type` si l'aha porte sur une action cœur | Toujours (socle) |
+| `aha_moment_reached` | L'utilisateur atteint l'aha moment défini par l'app | `aha_version`, `core_action_type` si l'aha porte sur une action cœur. Facultative : `action_source` | Toujours (socle) |
 | `onboarding_started` | L'utilisateur démarre l'onboarding | `onboarding_version` | L'app a un onboarding |
-| `onboarding_step_completed` | Une étape de l'onboarding est franchie | `onboarding_version`, `step_name`, `step_index`, `step_total` | L'onboarding a plusieurs étapes |
-| `onboarding_completed` | Toutes les étapes sont franchies | `onboarding_version` | L'app a un onboarding |
+| `onboarding_step_completed` | L'utilisateur quitte une étape de l'onboarding, en la remplissant ou en la passant | `onboarding_version`, `step_name`, `step_index`, `step_total` | L'onboarding a plusieurs étapes |
+| `onboarding_completed` | L'utilisateur arrive au bout de l'onboarding, qu'il en ait rempli ou passé les étapes | `onboarding_version` | L'app a un onboarding |
 | `permission_granted` | L'utilisateur accorde une autorisation | `permission_type`, et `permission_scope` si la plateforme expose une portée | L'app demande des autorisations |
 | `permission_denied` | L'utilisateur refuse une autorisation | `permission_type` | L'app demande des autorisations |
 
@@ -92,6 +92,7 @@ Une app sans compte n'est pas pénalisée : son verdict précise seulement qu'il
 |---|---|
 | `aha_version` | Version de la définition de l'aha moment : `v1`, `v2`… |
 | `core_action_type` | Type d'action cœur, propre à l'app. Même propriété que sur `core_action_completed` |
+| `action_source` | D'où l'utilisateur a lancé l'action qui atteint l'aha moment. Même propriété que sur `core_action_completed` (voir [d'où part l'action](engagement.md#doù-part-laction)) |
 | `onboarding_version` | Version du parcours d'onboarding, pour comparer deux versions : `v1`, `v2`… |
 | `step_name` | Nom de l'étape, propre à l'app : `profile_setup`, `goal_selection`… |
 | `step_index`, `step_total` | Position de l'étape et nombre total d'étapes |
@@ -114,6 +115,7 @@ La paywall et l'achat ne font pas partie des quatre piliers : toutes les apps n'
 ## Les erreurs classiques
 
 - Prendre la fin de l'onboarding pour l'aha moment.
+- Envoyer `onboarding_started` à chaque affichage du premier écran, ou pour un utilisateur qui s'y connecte à son compte. Le taux de complétion compte alors des utilisateurs qui n'ont jamais commencé l'onboarding.
 - Ne jamais vérifier l'aha moment, ou changer sa définition sans changer `aha_version`.
 - Ne tracer que les autorisations accordées. Sans les refus, aucun taux d'acceptation n'est calculable. Sur Android, après deux refus, le système refuse sans plus afficher de dialogue : `permission_denied` part quand même, et le taux mesure alors une décision, pas un affichage.
 - Envoyer le Time to Aha en propriété. C'est un KPI que l'outil calcule à partir des events.

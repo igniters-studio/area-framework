@@ -57,8 +57,8 @@ The verdict says whether this KPI can be read reliably from the tracking in plac
 | Verdict | Condition |
 |---|---|
 | **Measurable** | The aha moment is defined and versioned, `aha_moment_reached` is sent from every surface where it can be reached (app screen, widget, notification…), `app_opened` is in place with `is_first_launch`, and the Foundations are met |
-| **Partial** | The event is missing on some surfaces, `is_first_launch` is missing, or one of the Foundations is incomplete |
-| **Not measurable** | No aha moment is defined, or no event signals it |
+| **Partial** | The event is sent but the aha moment it stands for is not written down, it is missing on some surfaces or fires on something other than the aha moment, `is_first_launch` or `aha_version` is missing, or one of the Foundations is incomplete |
+| **Not measurable** | No event signals the aha moment, often because it was never defined, or `app_opened` is not sent |
 
 An app without accounts is not penalized: its verdict only states that it counts installs (see [identity](../foundations.md#1-identity) in the Foundations).
 
@@ -75,10 +75,10 @@ An app without accounts is not penalized: its verdict only states that it counts
 
 | Event | When | Properties | Required if |
 |---|---|---|---|
-| `aha_moment_reached` | The user reaches the aha moment defined by the app | `aha_version`, `core_action_type` if the aha moment is about a core action | Always (core) |
+| `aha_moment_reached` | The user reaches the aha moment defined by the app | `aha_version`, `core_action_type` if the aha moment is about a core action. Optional: `action_source` | Always (core) |
 | `onboarding_started` | The user starts onboarding | `onboarding_version` | The app has an onboarding |
-| `onboarding_step_completed` | An onboarding step is completed | `onboarding_version`, `step_name`, `step_index`, `step_total` | The onboarding has several steps |
-| `onboarding_completed` | All the steps are completed | `onboarding_version` | The app has an onboarding |
+| `onboarding_step_completed` | The user moves on from an onboarding step, by completing it or skipping it | `onboarding_version`, `step_name`, `step_index`, `step_total` | The onboarding has several steps |
+| `onboarding_completed` | The user reaches the end of the onboarding, whether they completed or skipped its steps | `onboarding_version` | The app has an onboarding |
 | `permission_granted` | The user grants a permission | `permission_type`, and `permission_scope` if the platform exposes a scope | The app asks for permissions |
 | `permission_denied` | The user denies a permission | `permission_type` | The app asks for permissions |
 
@@ -90,6 +90,7 @@ An app without accounts is not penalized: its verdict only states that it counts
 |---|---|
 | `aha_version` | Version of the aha moment definition: `v1`, `v2`… |
 | `core_action_type` | Type of core action, specific to the app. Same property as on `core_action_completed` |
+| `action_source` | Where the user started the action that reaches the aha moment. Same property as on `core_action_completed` (see [where the action starts](engagement.md#where-the-action-starts)) |
 | `onboarding_version` | Version of the onboarding flow, to compare two versions: `v1`, `v2`… |
 | `step_name` | Name of the step, specific to the app: `profile_setup`, `goal_selection`… |
 | `step_index`, `step_total` | Position of the step and total number of steps |
@@ -112,6 +113,7 @@ The paywall and purchases are not part of the four pillars: not every app has a 
 ## Common mistakes
 
 - Taking the end of onboarding for the aha moment.
+- Sending `onboarding_started` each time the first screen is displayed, or for a user who signs in from it. The completion rate then counts users who never started the onboarding.
 - Never checking the aha moment, or changing its definition without changing `aha_version`.
 - Tracking only granted permissions. Without the denials, no acceptance rate can be computed. On Android, after two denials, the system denies without showing a dialog anymore: `permission_denied` is still sent, and the rate then measures a decision, not a display.
 - Sending Time to Aha as a property. It is a KPI the tool computes from the events.

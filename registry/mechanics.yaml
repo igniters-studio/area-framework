@@ -38,7 +38,7 @@ mechanics:
     stability: development
   - id: deep_links
     name: Incoming links
-    description: The app can be opened from an external link.
+    description: The app is opened by links given out outside it (a website, an email, a social post, a QR code). A URL scheme alone, which some frameworks require, does not make the mechanic present.
     pillar: retention
     stability: development
   - id: satisfaction_prompt
