@@ -52,7 +52,7 @@ closes: every new event follows AREA, and only a rename by AREA adds a line. A l
 0.5.0 may add its own events once ([the rule](https://igniters-studio.github.io/area-framework/spec/conventions/#renaming-and-evolving)).
 
 ```yaml
-area_version: 0.5.0
+area_version: 0.6.0
 adopted_at: 2026-12-01
 events:
   workout_saved:

@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-30
+
 ### Added
 
 - **`action_source`** (Engagement, Activation, Minimum Viable Tracking): an optional property that says
@@ -20,7 +22,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **`query_id`** (conventions) joins the forbidden prefixes of event names. GA4 reserves it for web
   streams.
 
-An app that sends neither property keeps the same KPIs and the same verdicts.
+Neither property changes a KPI or a verdict. The verdicts that do change are listed below.
 
 ### Changed
 
@@ -43,7 +45,6 @@ An app that sends neither property keeps the same KPIs and the same verdicts.
 - **Principle 6** (Manifesto) now allows the events that only a server knows about, such as
   `reward_received`.
 - **The pillars' questions** in the registry now use the words of the pages.
-
 - **README**: the link to the other language sits right under the title, in English and in French.
 
 ## [0.5.0] - 2026-12-26
