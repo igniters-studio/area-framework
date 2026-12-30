@@ -360,8 +360,9 @@ export const fr = typeset({
     devTitle: "Pour les développeurs",
     devName: "area-core",
     devText:
-      "(en préparation) appliquera AREA au repo d'une app React Native ou Expo, en local, avec l'agent de code du développeur : des checks déterministes, des skills d'audit et un serveur MCP. Open source, sous licence Apache 2.0.",
-    devLink: "Suivre sur GitHub",
+      "applique AREA au repo d'une app React Native ou Expo, avec votre agent de code : des checks déterministes, des skills qui auditent le tracking et corrigent les manques, et un serveur MCP. Open source, sous licence Apache 2.0.",
+    devLink: "Installer area-core",
+    devUrl: "https://github.com/igniters-studio/area-core/blob/main/docs/fr/getting-started.md",
   },
   footer: {
     license: "texte sous licence CC BY 4.0, registre sous CC0 1.0, par",

@@ -505,7 +505,7 @@ export function Home({ lang, dict }: { lang: Lang; dict: Dictionary }) {
               <p>
                 <strong>{dict.cta.devName}</strong> {dict.cta.devText}
               </p>
-              <a href={REPO_URL} className="button button-light">
+              <a href={dict.cta.devUrl} className="button button-light">
                 {dict.cta.devLink}
               </a>
             </div>

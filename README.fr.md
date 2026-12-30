@@ -108,19 +108,23 @@ Il doit aussi beaucoup à d'autres travaux. Le North Star Framework a popularis�
 
 AREA est une base commune, et cette base n'est pas finie. La prochaine étape est une dimension transversale aux quatre piliers, qui permettra à chaque app d'ajouter ses propres objectifs : un parcours de conversion propre à son modèle économique (la paywall et l'achat, par exemple), le lancement d'une feature, un objectif fixé par l'équipe. Chacun s'y décrira dans la grammaire d'AREA, avec ses KPI et ses events, sur la même base.
 
-Côté outillage, une boîte à outils suivra cette première version. Elle commence par les apps React Native et Expo : c'est la stack où ses audits et ses correctifs peuvent être garantis justes. iOS natif, Android natif et Flutter suivront ; le framework, lui, ne dépend d'aucune stack.
-
-- **area-core** (en préparation) : une boîte à outils open source, sous licence Apache 2.0, qui applique AREA au repo d'une app, en local, avec l'agent de code du développeur. Elle apporte des checks déterministes, sans LLM (conventions de nommage, [Minimum Viable Tracking](spec/fr/mvt.md) et son score), des skills qui auditent le tracking et recommandent des corrections, et le serveur MCP qui sert le framework aux agents de code.
+area-core, présenté dans [Outillage](#outillage), commence par les apps React Native et Expo. iOS natif, Android natif et Flutter suivront ; le framework, lui, ne dépend d'aucune stack.
 
 ## Outillage
 
-AREA se vérifie sans outil particulier :
+**[area-core](https://github.com/igniters-studio/area-core/blob/main/README.fr.md)** applique AREA au repo d'une app React Native ou Expo. Développé par l'auteur d'AREA, il est open source, sous licence Apache 2.0, et a trois parties :
+
+- **Une ligne de commande**, sans LLM : elle contrôle le nommage et le [Minimum Viable Tracking](spec/fr/mvt.md), et donne à chaque KPI son verdict.
+- **Des skills pour votre agent de code** : ils écrivent le plan de tracking, auditent le tracking en place et corrigent les manques.
+- **Un serveur MCP**, qui sert le registre AREA aux agents de code.
+
+Pour l'installer, suivez son [guide de démarrage](https://github.com/igniters-studio/area-core/blob/main/docs/fr/getting-started.md).
+
+AREA ne dépend pas d'area-core : tout autre outil peut s'appuyer sur le registre, et AREA se vérifie aussi sans outil particulier :
 
 - **Les verdicts se vérifient à la main.** Chaque page de pilier liste les conditions de chaque verdict : mesurable, partiel, non mesurable.
 - **Le registre est sur npm**, sous le nom [`area-framework`](https://www.npmjs.com/package/area-framework) : le registre en JSON, et des types TypeScript générés depuis lui (events, propriétés et leurs listes fermées, KPI). Sa version est celle d'AREA : une app épingle la version qu'elle suit, et un renommage dans le registre est signalé dans son build : l'app garde son nom en le déclarant dans sa liste des events hérités, dont `npx area-framework types` tire ses types, ou adopte le nouveau.
 - **Le registre se valide avec ce même package** : `npx area-framework validate registry` depuis un clone de ce repo, ou `yarn check` dans `package/`. Il contrôle les clés et valeurs vides (signe d'un YAML mal formé), le nommage, les noms réservés, le vocabulaire de verbes et la cohérence entre les fichiers du registre, et tourne sur chaque pull request.
-
-L'auteur développe area-core, annoncé dans [La suite](#la-suite). AREA n'en dépend pas, et tout autre outil peut s'appuyer sur le registre.
 
 ## Contenu du repo
 

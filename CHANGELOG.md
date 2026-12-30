@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- **area-core is available** (README, home page of the website): both still announced it as in the works.
+  The README now presents it under Tooling, with a link to its getting started guide, and the
+  developer card of the home page links to that guide instead of this repo.
+
 ## [0.6.0] - 2026-12-30
 
 ### Added

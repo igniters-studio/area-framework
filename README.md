@@ -106,19 +106,23 @@ AREA also owes a lot to other work. The North Star Framework made popular the id
 
 AREA is a common base, and this base is not finished. The next step is a dimension that cuts across the four pillars, so that each app can add its own goals: a conversion flow specific to its business model (the paywall and purchases, for instance), a feature launch, a goal set by the team. Each will be described in AREA's grammar, with its KPIs and events, on the same base.
 
-On the tooling side, a toolkit will follow this first version. It starts with React Native and Expo apps: the stack where its audits and fixes can be guaranteed right. Native iOS, native Android and Flutter will follow; the framework itself depends on no stack.
-
-- **area-core** (in the works): an open-source toolkit, under Apache 2.0, that applies AREA to an app's repo, locally, with the developer's own coding agent. It brings deterministic checks that need no LLM (naming conventions, [Minimum Viable Tracking](spec/mvt.md) and its score), skills that audit the tracking and recommend fixes, and the MCP server that serves the framework to coding agents.
+area-core, presented in [Tooling](#tooling), starts with React Native and Expo apps. Native iOS, native Android and Flutter will follow; the framework itself depends on no stack.
 
 ## Tooling
 
-AREA can be checked without any particular tool:
+**[area-core](https://github.com/igniters-studio/area-core)** applies AREA to the repo of a React Native or Expo app. Built by the author of AREA, it is open source, under Apache 2.0, and comes in three parts:
+
+- **A command line**, with no LLM: it checks the names and the [Minimum Viable Tracking](spec/mvt.md), and gives each KPI its verdict.
+- **Skills for your coding agent**: they write the tracking plan, audit the tracking in place and fix the gaps.
+- **An MCP server**, which serves the AREA registry to coding agents.
+
+To install it, follow its [getting started guide](https://github.com/igniters-studio/area-core/blob/main/docs/getting-started.md).
+
+AREA does not depend on area-core: any other tool can build on the registry, and AREA can also be checked without any particular tool:
 
 - **Verdicts are checked by hand.** Each pillar page lists the conditions of each verdict: measurable, partial, not measurable.
 - **The registry is on npm**, as the package [`area-framework`](https://www.npmjs.com/package/area-framework): the registry as JSON, and TypeScript types generated from it (events, properties and their closed lists, KPIs). Its version is the version of AREA, so an app pins the version it follows, and a rename in the registry is flagged in its build: the app keeps its name by declaring it in its legacy list, which `npx area-framework types` turns into its types, or adopts the new one.
 - **The registry is validated by the same package**: `npx area-framework validate registry` from a clone of this repo, or `yarn check` in `package/`. It checks empty keys and values (a sign of malformed YAML), naming, reserved names, the verb vocabulary and consistency between the registry files, and runs on every pull request.
-
-The author builds area-core, announced in [What comes next](#what-comes-next). AREA does not depend on it, and any other tool can build on the registry.
 
 ## Repository contents
 
