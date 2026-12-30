@@ -338,8 +338,9 @@ export const en: Dictionary = {
     devTitle: "For developers",
     devName: "area-core",
     devText:
-      "(in the works) will apply AREA to the repo of a React Native or Expo app, locally, with the developer's own coding agent: deterministic checks, audit skills and an MCP server. Open source, under Apache 2.0.",
-    devLink: "Follow on GitHub",
+      "applies AREA to the repo of a React Native or Expo app, with your own coding agent: deterministic checks, skills that audit the tracking and fix the gaps, and an MCP server. Open source, under Apache 2.0.",
+    devLink: "Install area-core",
+    devUrl: "https://github.com/igniters-studio/area-core/blob/main/docs/getting-started.md",
   },
   footer: {
     license: "text under CC BY 4.0, registry under CC0 1.0, by",
