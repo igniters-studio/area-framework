@@ -31,6 +31,8 @@ The three core events are thus enough, on their own, to compute a good share of 
 | Power user ratio | Engagement | `app_opened`, `core_action_completed` |
 | Core retention at D1, D7, D30 | Retention | `app_opened`, `core_action_completed` |
 | Core retention of activated and non-activated users | Retention | `app_opened`, `aha_moment_reached`, `core_action_completed` |
+| Current user retention | Retention | `app_opened`, `core_action_completed` |
+| Returned users | Retention | `core_action_completed` |
 | Returns by channel | Retention | `app_opened` |
 | Open retention, to compare with the market | Retention | `app_opened` |
 

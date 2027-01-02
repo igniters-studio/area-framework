@@ -33,6 +33,8 @@ Les trois events du socle suffisent ainsi à calculer, à eux seuls, une bonne p
 | Part d'utilisateurs intensifs | Engagement | `app_opened`, `core_action_completed` |
 | Rétention cœur à J1, J7, J30 | Rétention | `app_opened`, `core_action_completed` |
 | Rétention des activés et des non activés | Rétention | `app_opened`, `aha_moment_reached`, `core_action_completed` |
+| Rétention des utilisateurs actuels | Rétention | `app_opened`, `core_action_completed` |
+| Utilisateurs revenus | Rétention | `core_action_completed` |
 | Retours par canal | Rétention | `app_opened` |
 | Rétention d'ouverture, à comparer au marché | Rétention | `app_opened` |
 

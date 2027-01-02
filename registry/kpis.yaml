@@ -9,6 +9,7 @@ definitions:
   new_users: Users whose app_opened with is_first_launch = true falls in the period. They enter the cohort at that event.
   active_users: Users who emit at least one app_opened or core_action_completed in the period.
   day: 24 hours from the first launch.
+  current_users: Users who emitted core_action_completed in the previous period and whose first launch came before that period. New users of the previous period are not current users. A user without a recorded first launch was there before the app adopted AREA.
   activated_users: New users who emit aha_moment_reached within the activation window. Only the first occurrence counts.
   maturity: A cohort KPI is read only once the cohort has lived long enough, e.g. 30 days for D30.
 
@@ -161,6 +162,27 @@ kpis:
     notes: "read_at is for the default 7-day window. The KPI is read after the activation window closes."
     inputs: [app_opened, aha_moment_reached, core_action_completed]
     requires_properties: [is_first_launch, aha_version]
+    stability: development
+
+  - id: current_user_retention
+    pillar: retention
+    name: Current user retention
+    definition: Share of current users who emit core_action_completed again in the period. The others lapsed.
+    population: current_users
+    window: { default: week, notes: Same period as core_usage_rate. Month for a low-frequency app. }
+    volume: Number of current users who stay.
+    inputs: [app_opened, core_action_completed]
+    requires_properties: [is_first_launch]
+    notes: New users of the previous period are left out, core_retention follows them. An app that adopts AREA waits two full periods. An app without accounts sees a reinstall as a new user.
+    stability: development
+
+  - id: returned_users
+    pillar: retention
+    name: Returned users
+    definition: Number of users who emit core_action_completed in the period, did not in the previous one, and had already done so before.
+    window: { default: week, notes: Same period as core_usage_rate. Month for a low-frequency app. }
+    inputs: [core_action_completed]
+    notes: Goes back as far as the data does. Underestimated at first in an app that adopts AREA without a legacy event for the core action.
     stability: development
 
   - id: return_channels
