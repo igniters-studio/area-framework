@@ -64,12 +64,42 @@ Les deux cohortes partent du même jour, et la rétention se lit après la fin d
 
 **Les benchmarks du marché ne mesurent pas la même chose.** Ils comptent les utilisateurs qui ouvrent l'app au jour N, rapportés aux installations. Pour s'y comparer, AREA calcule une rétention d'ouverture (voir [les KPI complémentaires](#kpi-complémentaires)). La rétention cœur, elle, est toujours plus basse, puisqu'un retour sans action cœur ne compte pas : la comparer aux benchmarks donnerait une inquiétude injustifiée. À l'inverse, comparer la cohorte des activés, structurellement plus haute, donnerait une satisfaction trompeuse.
 
+## Les utilisateurs actuels
+
+La rétention cœur suit les nouveaux utilisateurs à partir de leur premier lancement. Une app en ligne depuis deux ans vit surtout des autres : ceux qui s'en servent déjà depuis un moment. Ils peuvent décrocher pendant que les cohortes de nouveaux restent stables, et aucune courbe de nouveaux utilisateurs ne le montre.
+
+**Un utilisateur actuel** a réalisé l'action cœur à la période précédente, et il était entré dans l'app avant elle. Les nouveaux de la période précédente n'en font pas partie : la rétention cœur les suit déjà, et une campagne d'acquisition ne doit pas faire bouger ce KPI.
+
+On compare deux périodes qui se suivent, la semaine par défaut, le mois pour une app à usage peu fréquent. C'est la même période que celle du [taux d'usage cœur](engagement.md#kpi-de-référence--le-taux-dusage-cœur).
+
+| L'utilisateur… | Période précédente | Cette période |
+|---|---|---|
+| **actuel, qui reste** | a réalisé l'action cœur | la refait |
+| **actuel, qui décroche** | a réalisé l'action cœur | ne la refait pas |
+| **revenu** | ne l'a pas réalisée, mais l'avait fait avant | la refait |
+
+La **rétention des utilisateurs actuels** est la part de ceux qui restent. Dans une app de course, sur 1 000 utilisateurs actuels, qui ont donc enregistré une course la semaine dernière, 620 en enregistrent une cette semaine : 62 %. Les 380 autres ont décroché. Les **utilisateurs revenus** se comptent à part.
+
+| Ce qu'on observe | Ce que ça suggère | Hypothèse à tester en premier |
+|---|---|---|
+| Les utilisateurs actuels décrochent, la rétention cœur des nouveaux est stable | L'app plaît à l'arrivée et s'use ensuite | Regarder ce qui a changé pour eux : une version récente, une feature retirée, un contenu qui ne se renouvelle plus |
+| Les utilisateurs actuels restent, la rétention cœur des nouveaux est basse | La base est solide, les pertes sont à l'entrée | Travailler le chemin jusqu'à l'aha moment (voir [Activation](activation.md#laha-moment)) |
+| Beaucoup d'utilisateurs décrochent, et presque autant reviennent | La période est peut-être trop courte pour le rythme de l'app | Lire au mois plutôt qu'à la semaine |
+
+**Trois limites à connaître :**
+
+- **Une app qui adopte AREA** attend deux périodes complètes après la bascule avant la première lecture. Si un event hérité jouait déjà le rôle de `core_action_completed`, son historique compte pour repérer les utilisateurs revenus. Sinon, leur nombre est sous-estimé au début.
+- **Une app sans compte** voit une réinstallation comme un nouvel utilisateur. Celui qui réinstalle compte comme décroché, jamais comme revenu.
+- **Une période n'est pas une autre.** Une semaine de vacances peut faire baisser le KPI sans que l'app y soit pour rien. On regarde la tendance sur plusieurs périodes, pas un point isolé.
+
 ## KPI complémentaires
 
 | KPI | Définition |
 |---|---|
 | **Rétention d'ouverture** | Part de la cohorte qui émet au moins un `app_opened` le jour N. C'est le chiffre à comparer aux benchmarks du marché, avec deux écarts connus : la cohorte ne compte pas les installations jamais ouvertes, et elle ne contient que les utilisateurs qui ont accepté la mesure (voir [le consentement](../foundations.md#3-le-consentement)) |
 | **Rétention des activés et des non activés** | La rétention cœur des deux cohortes, lue après la fin de la fenêtre d'activation (J7 et J30 pour la fenêtre par défaut) |
+| **Rétention des utilisateurs actuels** | Part des utilisateurs actuels qui refont l'action cœur dans la période : ils l'avaient réalisée à la période précédente et étaient entrés dans l'app avant elle. Elle se lit avec le nombre d'utilisateurs qui restent |
+| **Utilisateurs revenus** | Nombre d'utilisateurs qui réalisent l'action cœur dans la période, ne l'avaient pas réalisée à la précédente, et l'avaient déjà réalisée avant |
 | **Retours par canal** | Répartition des `app_opened` qui ne sont pas un premier lancement, par `entry_point` : l'icône, un widget ou un raccourci, une notification, un lien. Une part d'ouvertures depuis l'icône qui grandit suggère que l'app devient une habitude, sans qu'on ait besoin de la rappeler |
 
 ## Events
@@ -96,6 +126,7 @@ La rétention se mesure avec les events du socle : `app_opened`, `aha_moment_rea
 
 - Quelle part de mes utilisateurs revient à J1, J7, J30, et lesquels ?
 - Les utilisateurs activés reviennent-ils plus que les autres ?
+- Mes utilisateurs actuels restent-ils ? Combien sont revenus après une absence ?
 - Par quels canaux reviennent-ils ?
 - Quelle part des retours passe par une notification ? Pour savoir si une notification fait réellement revenir, il faut un groupe témoin qui ne la reçoit pas.
 
@@ -103,6 +134,7 @@ La rétention se mesure avec les events du socle : `app_opened`, `aha_moment_rea
 
 - Piloter la rétention sur l'ouverture de l'app ou sur des sessions. La rétention d'ouverture sert à se comparer au marché, pas à décider.
 - Lire une seule courbe, sans séparer activés et non activés.
+- Ne suivre que les nouveaux utilisateurs. Une base d'utilisateurs actuels qui s'érode ne se voit dans aucune de leurs courbes.
 - Comparer les activés à l'ensemble des utilisateurs, ou faire partir leur courbe de l'aha moment.
 - Comparer la rétention cœur, ou la cohorte des activés, aux benchmarks du marché, qui comptent des ouvertures d'app depuis l'installation.
 - Lire au jour près la rétention d'une app à usage peu fréquent.

@@ -62,12 +62,42 @@ Both cohorts start on the same day, and retention is read after the activation w
 
 **Market benchmarks do not measure the same thing.** They count the users who open the app on day N, over installs. To compare with them, AREA computes an open retention (see [the secondary KPIs](#secondary-kpis)). Core retention is always lower, since a return without a core action does not count: comparing it with benchmarks would cause needless worry. Conversely, comparing the activated cohort, which is higher by construction, would give false comfort.
 
+## Current users
+
+Core retention follows new users from their first launch. An app that has been live for two years mostly lives on the others: those who have been using it for a while. They can lapse while the cohorts of new users stay stable, and no curve of new users shows it.
+
+**A current user** completed the core action in the previous period, and had entered the app before it. The new users of the previous period are left out: core retention already follows them, and an acquisition campaign must not move this KPI.
+
+Two consecutive periods are compared, the week by default, the month for a low-frequency app. It is the same period as the [core usage rate](engagement.md#reference-kpi-core-usage-rate).
+
+| The user is… | Previous period | This period |
+|---|---|---|
+| **current, and stays** | completed the core action | completes it again |
+| **current, and lapses** | completed the core action | does not complete it |
+| **returned** | did not complete it, but had done so before | completes it again |
+
+**Current user retention** is the share of those who stay. In a running app, out of 1,000 current users, who therefore recorded a run last week, 620 record one this week: 62%. The other 380 lapsed. **Returned users** are counted separately.
+
+| What you see | What it suggests | Hypothesis to test first |
+|---|---|---|
+| Current users lapse, the core retention of new users is stable | The app appeals at first, then wears off | Look at what changed for them: a recent version, a removed feature, content that is no longer renewed |
+| Current users stay, the core retention of new users is low | The base is solid, the losses are at the entrance | Work on the path to the aha moment (see [Activation](activation.md#the-aha-moment)) |
+| Many users lapse, and almost as many return | The period may be too short for the rhythm of the app | Read by month rather than by week |
+
+**Three limits to know:**
+
+- **An app that adopts AREA** waits two full periods after the switch before the first reading. If a legacy event already played the role of `core_action_completed`, its history counts to spot returned users. Otherwise, their number is underestimated at first.
+- **An app without accounts** sees a reinstall as a new user. Someone who reinstalls counts as lapsed, never as returned.
+- **No two periods are alike.** A holiday week can lower the KPI through no fault of the app. Look at the trend over several periods, not at a single point.
+
 ## Secondary KPIs
 
 | KPI | Definition |
 |---|---|
 | **Open retention** | Share of the cohort that emits at least one `app_opened` on day N. This is the figure to compare with market benchmarks, with two known gaps: the cohort does not count installs that were never opened, and it only contains the users who accepted measurement (see [consent](../foundations.md#3-consent)) |
 | **Core retention of activated and non-activated users** | The core retention of both cohorts, read after the activation window closes (D7 and D30 for the default window) |
+| **Current user retention** | Share of current users who complete the core action again in the period: they had completed it in the previous period and had entered the app before it. Read with the number of users who stay |
+| **Returned users** | Number of users who complete the core action in the period, had not in the previous one, and had already done so before |
 | **Returns by channel** | Split of the `app_opened` that are not a first launch, by `entry_point`: the icon, a widget or a shortcut, a notification, a link. A growing share of opens from the icon suggests the app is becoming a habit, with no need for reminders |
 
 ## Events
@@ -94,6 +124,7 @@ Retention is measured with the core events: `app_opened`, `aha_moment_reached` a
 
 - What share of my users comes back at D1, D7, D30, and which ones?
 - Do activated users come back more than the others?
+- Do my current users stay? How many returned after an absence?
 - Through which channels do they come back?
 - What share of returns goes through a notification? To know whether a notification really brings users back, you need a control group that does not receive it.
 
@@ -101,6 +132,7 @@ Retention is measured with the core events: `app_opened`, `aha_moment_reached` a
 
 - Steering retention on app opens or on sessions. Open retention is for comparing with the market, not for deciding.
 - Reading a single curve, without separating activated and non-activated users.
+- Following only new users. A base of current users that erodes shows in none of their curves.
 - Comparing activated users with all users, or starting their curve at the aha moment.
 - Comparing core retention, or the activated cohort, with market benchmarks, which count app opens since install.
 - Reading the retention of a low-frequency app day by day.

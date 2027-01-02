@@ -7,6 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- **Current users** (Retention, Minimum Viable Tracking): two secondary KPIs follow the users core
+  retention leaves out. `current_user_retention` is the share of those who completed the core action in
+  the previous period, and had entered the app before it, who complete it again. `returned_users`
+  counts those who come back to it after at least one period without. Both are read by week, or by
+  month for a low-frequency app. No new event, no reference KPI and no verdict changes.
+
 ### Changed
 
 - **area-core is available** (README, home page of the website): both still announced it as in the works.
